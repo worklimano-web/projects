@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0A1224">
+<title>Проекты — TECH-OM HH DESIGN</title>
+<meta name="description" content="Проекты TECH-OM HH DESIGN: визуализации, 3D-прогулки и рабочие чертежи объектов.">
+<meta name="claude:search" content="Общий сайт проектов TECH-OM HH DESIGN (tools/site/hub): карусель кадров, поиск по ключевым словам, галерея проектов слева направо, просмотр визуализаций проекта, ссылки на сайты объектов.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Проекты — TECH-OM HH DESIGN">
+<meta property="og:description" content="Визуализации, 3D-прогулки и чертежи объектов.">
+<meta property="og:image" content="https://worklimano-web.github.io/projects/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Проекты">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/medcentr/lounge_l.webp" fetchpriority="high">
+<link rel="stylesheet" href="hub.css?v=202612221950">
+</head>
+<body>
+<header class="hdr" id="hdr">
+  <a class="brand" href="#top" aria-label="TECH-OM HH DESIGN">
+    <span class="mark">TECH-OM <b>HH</b> <i>DESIGN</i></span>
+    <span class="proj"><b class="dual"><span data-l="ru">Проекты</span><span data-l="en">Projects</span></b><span class="dual"><span data-l="ru">портфолио</span><span data-l="en">portfolio</span></span></span>
+  </a>
+  <nav class="nav" aria-label="Разделы">
+    <a href="#gallery"><span class="dual"><span data-l="ru">Все проекты</span><span data-l="en">All projects</span></span></a>
+    <a href="#find"><span class="dual"><span data-l="ru">Поиск</span><span data-l="en">Search</span></span></a>
+  </nav>
+  <div class="right">
+    <button class="hb ico" id="sbtn" type="button" aria-label="Поиск"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
+    <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="ru">RU</button><button type="button" data-lang="en">EN</button></div>
+  </div>
+</header>
+
+<main>
+  <!-- карусель: кадры проектов по очереди -->
+  <section class="hero" id="top" aria-roledescription="carousel">
+    <div class="slides" id="slides"></div>
+    <div class="shade"></div>
+    <div class="hero-in">
+      <div class="kick"><span class="dual"><span data-l="ru">TECH-OM HH DESIGN · портфолио</span><span data-l="en">TECH-OM HH DESIGN · portfolio</span></span></div>
+      <h1 class="dual"><span data-l="ru">Наши <i>проекты</i></span><span data-l="en">Our <i>projects</i></span></h1>
+      <p class="lead dual"><span data-l="ru">Интерьеры, инженерия и рабочая документация. У каждого объекта — визуализации, 3D-прогулка и чертежи в одном месте.</span><span data-l="en">Interiors, engineering and working documentation. Every project has renders, a 3D walk-through and drawings in one place.</span></p>
+      <div class="cta">
+        <a class="btn solid" href="#gallery"><span class="dual"><span data-l="ru">Смотреть проекты</span><span data-l="en">View projects</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <button class="btn" type="button" id="hfind"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span class="dual"><span data-l="ru">Поиск</span><span data-l="en">Search</span></span></button>
+      </div>
+      <div class="stats" id="stats"></div>
+    </div>
+    <div class="cap" id="cap" aria-live="polite"></div>
+    <div class="ctrl">
+      <button class="arr" type="button" id="hprev" aria-label="Назад"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
+      <div class="bars" id="bars"></div>
+      <button class="arr" type="button" id="hnext" aria-label="Вперёд"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+    </div>
+    <a class="cue" href="#find" aria-label="Ниже"><span></span></a>
+  </section>
+
+  <!-- поиск по ключевым словам -->
+  <section class="find" id="find">
+    <div class="find-in">
+      <label class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+        <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Поиск: офис, клиника, ГКЛ, терраса…" aria-label="Поиск по проектам">
+        <button type="button" id="qx" aria-label="Очистить" hidden>×</button>
+      </label>
+      <div class="chips" id="chips"></div>
+      <div class="count" id="count"></div>
+    </div>
+  </section>
+
+  <!-- галерея проектов слева направо -->
+  <section class="gal" id="gallery">
+    <div class="gal-top">
+      <div>
+        <div class="kick"><span class="dual"><span data-l="ru">Портфолио</span><span data-l="en">Portfolio</span></span></div>
+        <h2 class="dual"><span data-l="ru">Все <i>проекты</i></span><span data-l="en">All <i>projects</i></span></h2>
+      </div>
+      <div class="gal-nav">
+        <button class="arr" type="button" id="gprev" aria-label="Назад"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
+        <button class="arr" type="button" id="gnext" aria-label="Вперёд"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <div class="track" id="track" tabindex="0" aria-label="Проекты"></div>
+    <div class="rail"><span id="rail"></span></div>
+    <div class="empty" id="empty" hidden>
+      <b class="dual"><span data-l="ru">Ничего не нашлось</span><span data-l="en">Nothing found</span></b>
+      <span class="dual"><span data-l="ru">Попробуйте другое слово или сбросьте поиск</span><span data-l="en">Try another word or clear the search</span></span>
+      <button class="btn" type="button" id="reset"><span class="dual"><span data-l="ru">Показать все проекты</span><span data-l="en">Show all projects</span></span></button>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span class="mark">TECH-OM <b>HH</b> <i>DESIGN</i></span>
+    <span id="fcount"></span>
+    <span id="fupd"></span>
+  </footer>
+</main>
+
+<!-- просмотр проекта: визуализации, описание, ссылки -->
+<div class="pv" id="pv" role="dialog" aria-modal="true" aria-labelledby="pv-h" hidden>
+  <div class="pv-bg" id="pv-bg"></div>
+  <div class="pv-box">
+    <div class="pv-stage" id="pv-stage">
+      <img id="pv-img" alt="">
+      <button class="arr pv-prev" type="button" id="pv-prev" aria-label="Назад"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
+      <button class="arr pv-next" type="button" id="pv-next" aria-label="Вперёд"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+      <div class="pv-cap"><span class="pv-n" id="pv-n"></span><b id="pv-vt"></b><span id="pv-vd"></span></div>
+    </div>
+    <div class="pv-thumbs" id="pv-thumbs"></div>
+    <aside class="pv-info" id="pv-info"></aside>
+    <button class="pv-x" type="button" id="pv-x" aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+</div>
+
+<script src="hub.js?v=202612221950"></script>
+</body>
+</html>
