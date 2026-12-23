@@ -4,9 +4,9 @@
 // 3D-прогулка (модель грузится при первом открытии), чертежи (листы и PDF).
 // Надписи — сразу на двух языках в одной ячейке (видна одна): смена языка ничего не сдвигает и не обрезает.
 // Приложение: manifest.webmanifest + sw.js — «Установить» (Android, ПК) или «На экран „Домой“» (iPhone): открывается без адресной строки.
-import { createWalk } from './walk.js?v=202612231624';
-import { createWork } from './work.js?v=202612231624';
-const VER = '202612231624';                       // версия сборки: браузер не берёт старые файлы из кэша
+import { createWalk } from './walk.js?v=202612231759';
+import { createWork } from './work.js?v=202612231759';
+const VER = '202612231759';                       // версия сборки: браузер не берёт старые файлы из кэша
 
 const pl = (n, a, b, c) => n % 10 === 1 && n % 100 !== 11 ? a : n % 10 > 1 && n % 10 < 5 && (n % 100 < 11 || n % 100 > 14) ? b : c;   // 1 лист, 2 листа, 5 листов
 const T = {
@@ -26,7 +26,7 @@ const T = {
     lightOn: r => `Свет включён · ${r}`, lightOff: r => `Свет выключен · ${r}`,
     noWebgl: 'Браузер не показывает 3D (нет WebGL). Визуализации и чертежи — в соседних вкладках.', fail: 'Модель не загрузилась. Обновите страницу.',
     d_h: 'Рабочие чертежи',
-    sheets_sub: (n, d) => `${n} ${pl(n, 'лист', 'листа', 'листов')} A3, редакция ${d}`, dl_sheet: 'Скачать лист', dl_file: 'Скачать файл',
+    sheets_sub: (n, d, f) => `${n} ${pl(n, 'лист', 'листа', 'листов')}${f ? ' ' + f : ''}${d ? `, редакция ${d}` : ''}`, dl_sheet: 'Скачать лист', dl_file: 'Скачать файл',
     dsw_work: 'Рабочие чертежи', dsw_src: 'Чертежи здания', s_back: 'Назад', s_page: (i, n) => `стр.\u00a0${i}\u00a0из\u00a0${n}`,
     s_n: n => `${n}\u00a0${pl(n, 'чертёж', 'чертежа', 'чертежей')}`, s_all: (n, f) => `${n} ${pl(n, 'чертёж', 'чертежа', 'чертежей')} в ${f} ${f % 10 === 1 && f % 100 !== 11 ? 'папке' : 'папках'}`,
     sheetOf: (i, n) => `Лист ${i} / ${n}`, pdf: 'Скачать PDF', foot: d => `редакция ${d}`, gfoot: n => `${n} визуализаций`,
@@ -50,7 +50,7 @@ const T = {
     lightOn: r => `Light on · ${r}`, lightOff: r => `Light off · ${r}`,
     noWebgl: 'This browser cannot show 3D (no WebGL). Renders and drawings are in the other tabs.', fail: 'The model did not load. Please reload the page.',
     d_h: 'Working drawings',
-    sheets_sub: (n, d) => `${n} A3 ${n === 1 ? 'sheet' : 'sheets'}, revision ${d}`, dl_sheet: 'Download sheet', dl_file: 'Download file',
+    sheets_sub: (n, d, f) => `${n} ${f ? f + ' ' : ''}${n === 1 ? 'sheet' : 'sheets'}${d ? `, revision ${d}` : ''}`, dl_sheet: 'Download sheet', dl_file: 'Download file',
     dsw_work: 'Working drawings', dsw_src: 'Building drawings', s_back: 'Back', s_page: (i, n) => `page\u00a0${i}\u00a0of\u00a0${n}`,
     s_n: n => `${n}\u00a0${n === 1 ? 'drawing' : 'drawings'}`, s_all: (n, f) => `${n} ${n === 1 ? 'drawing' : 'drawings'} in ${f} ${f === 1 ? 'folder' : 'folders'}`,
     sheetOf: (i, n) => `Sheet ${i} / ${n}`, pdf: 'Download PDF', foot: d => `revision ${d}`, gfoot: n => `${n} renders`,
@@ -131,7 +131,7 @@ function tabRow() {                                         // больше тр
 }
 function setTab(name, fromHash) {
   if (name === 'building') { dmode = 'src'; name = 'drawings'; if (site) buildSheets(); }
-  if (!tabOn(name)) name = TABS.find(tabOn);
+  if (!tabOn(name)) name = TABS.find(tabOn) || '';               // раздела ещё нет (данные идут) — пустая страница, без ошибки
   const changed = name !== tab;
   if (lb.open) closeLB(changed);                // нажали вкладку при открытом просмотре — назад к галерее
   if (!changed && !fromHash) return;
@@ -150,6 +150,10 @@ function setTab(name, fromHash) {
 for (const b of document.querySelectorAll('.tabs button')) b.addEventListener('click', () => {
   if (lb.open && b.dataset.tab === tab) return userClose();
   setTab(b.dataset.tab);
+});
+$('home').addEventListener('click', e => {                   // «Назад» — на шаг: из просмотра — к плашкам, из папки — к папкам, иначе — ко всем проектам
+  if (lb.open) { e.preventDefault(); userClose(); }
+  else if (tab === 'drawings' && dmode === 'src' && fold >= 0) { e.preventDefault(); if (history.state && history.state.fold != null) history.back(); else goDraw('src', -1); }
 });
 addEventListener('hashchange', () => setTab(location.hash.slice(1), true));
 document.fonts && document.fonts.ready.then(() => { WW.clear(); layoutGallery(); });
@@ -385,7 +389,7 @@ function drawHead() {                                      // переключа
     box.append(b);
   }
   const ymd = s => s.split('.').reverse().join('-'), n = site.sheets.length, d = site.sheets.map(s => s.date || '').sort((a, b) => ymd(a).localeCompare(ymd(b))).pop() || '';   // редакция — по самому свежему листу
-  const sub = L => F ? `${F[L]}, ${T[L].s_n(F.items.length)}` : on ? T[L].s_all(srcF().reduce((a, x) => a + x.items.length, 0), srcF().length) : T[L].sheets_sub(n, d);   // счёт — по листам: сколько плашек, столько и чертежей
+  const sub = L => F ? `${F[L]}, ${T[L].s_n(F.items.length)}` : on ? T[L].s_all(srcF().reduce((a, x) => a + x.items.length, 0), srcF().length) : T[L].sheets_sub(n, d, site.fmt);   // счёт — по листам: сколько плашек, столько и чертежей
   dual(info, sub('ru'), sub('en')); box.append(info);
   const f = F ? F.set : on ? site.source_set : site.pdf, a = $('pdf');       // рабочие — комплект, здание — все чертежи или папка
   a.hidden = !(f && f.file); if (a.hidden) return;
@@ -713,5 +717,5 @@ setTab(location.hash.slice(1) || 'renders', true);
     } catch (e) { console.warn(n, e.message); }
   }));
   tabRow(); applyLang();
-  if (want !== tab && tabOn(want)) setTab(want, true);
+  if (!tabOn(tab) || want !== tab && tabOn(want)) setTab(want, true);
 })();

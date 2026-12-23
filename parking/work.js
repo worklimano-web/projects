@@ -24,10 +24,10 @@ export function createWork({ el, dual, icon }) {
     const n = W.length, ok = W.filter(w => w.done).length, sub = el('div', 'sub'), list = el('div', 'mkl');
     sub.append(two('span', '', `${n} ${pl(n, 'работа', 'работы', 'работ')} · ${ok} окончено`, `${n} ${n === 1 ? 'job' : 'jobs'} · ${ok} completed`));
     if (D.end) sub.append(two('b', '', `Окончание ${day(D.end)}`, `Completion ${day(D.end)}`));
-    for (const w of W) {
+    for (const w of W) {                                    // вида работ может не быть: пустая ячейка — исполнитель встаёт на её место
       const p = w.done ? 100 : Math.max(0, Math.min(100, Math.round(+w.pct || 0))), r = el('div', 'wr'), bar = el('span', 'b'), i = el('i');
       i.style.width = p + '%'; bar.append(i);
-      r.append(two('span', 'k', ...pair(w.kind)), two('span', 'n', ...pair(w.name)), two('span', 'w', ...pair(w.who)),
+      r.append(w.kind ? two('span', 'k', ...pair(w.kind)) : el('span', 'k'), two('span', 'n', ...pair(w.name)), two('span', 'w', ...pair(w.who)),
         w.done ? two('span', 'd', `Окончено ${day(w.done)}`, `Completed ${day(w.done)}`) : w.due ? two('span', 'd', `До ${day(w.due)}`, `By ${day(w.due)}`) : el('span', 'd'),
         w.done ? el('span', 's') : p ? two('span', 's', 'Идёт', 'In progress') : two('span', 's', 'Не начато', 'Not started'), bar, el('span', 'p', p + '\u00a0%'));
       list.append(r);
@@ -50,7 +50,8 @@ export function createWork({ el, dual, icon }) {
     else if (+D.due > 0) B.push(box('pay', 'Платежи по месяцам', 'Payments by month', [row('q', two('span', '', 'Разбивка уточняется', 'Breakdown to be confirmed'), el('b', '', eur(D.due)))]));   // долг есть, помесячно не разложен
     if ((D.invoices || []).length) B.push(box('inv', 'Инвойсы', 'Invoices', D.invoices.map(x => row('i', el('span', '', x.no), el('span', '', day(x.date)), el('b', '', eur(x.sum)), load(x)))));
     if ((D.docs || []).length) B.push(box('doc', 'Документы по ходу работ', 'Work documents', D.docs.map(x => row('o', two('span', '', ...pair(x.name)), el('span', '', day(x.date)), load(x)))));
-    const fc = el('div', 'fc'), sw = el('div', 'dsw fsw'); fc.append(...B);
+    const long = Math.max(0, ...P.map(x => eur(x.sum).length), eur(P.reduce((a, x) => a + (+x.sum || 0), 0)).length);     // столбец сумм одной ширины: имена — ровно друг под другом
+    const fc = el('div', 'fc'), sw = el('div', 'dsw fsw'); fc.append(...B); fc.style.setProperty('--sum', `calc(${long} * .62em)`);
     const pick = k => { for (const b of fc.children) b.classList.toggle('on', b.dataset.k === k); for (const b of sw.children) b.setAttribute('aria-pressed', b.dataset.k === k); };
     const N = { pay: ['Платежи', 'Payments'], inv: ['Инвойсы', 'Invoices'], doc: ['Документы', 'Documents'] };
     for (const b of B) { const x = two('button', '', ...N[b.dataset.k]); x.type = 'button'; x.dataset.k = b.dataset.k; x.addEventListener('click', () => pick(b.dataset.k)); sw.append(x); }

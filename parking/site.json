@@ -110,6 +110,7 @@
   "mb": 0.4
  },
  "model": false,
+ "fmt": "A3",
  "data": {},
  "source": [],
  "source_set": null
