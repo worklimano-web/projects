@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="hub.css?v=202612231925">
+<link rel="stylesheet" href="hub.css?v=202612231958">
 </head>
 <body>
 <header class="hdr" id="hdr">
@@ -32,6 +32,7 @@
     <span class="proj"><b class="dual"><span data-l="ru">Проекты</span><span data-l="en">Projects</span></b><span class="dual"><span data-l="ru">портфолио</span><span data-l="en">portfolio</span></span></span>
   </a>
   <div class="right">
+    <button id="install" class="hb" type="button" aria-label="Установить" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7.5v7m0 0 3-3m-3 3-3-3M10.5 18.5h3"/></svg><span class="dual"><span data-l="ru">Установить</span><span data-l="en">Install app</span></span></button>
     <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="ru">RU</button><button type="button" data-lang="en">EN</button></div>
   </div>
 </header>
@@ -82,6 +83,14 @@
   </div>
 </div>
 
-<script src="hub.js?v=202612231925"></script>
+<!-- как приложение: если браузер сам не предложил установку -->
+<div id="scrim" class="scrim" hidden></div>
+<div id="apphint" class="sheetdlg" hidden role="dialog" aria-modal="true">
+  <h3 class="dual"><span data-l="ru">Как приложение</span><span data-l="en">As an app</span></h3>
+  <ol id="apphint-list"></ol>
+  <button id="apphint-ok" type="button" class="btn solid"><span class="dual"><span data-l="ru">Понятно</span><span data-l="en">Got it</span></span></button>
+</div>
+
+<script src="hub.js?v=202612231958"></script>
 </body>
 </html>

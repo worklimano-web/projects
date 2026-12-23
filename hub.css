@@ -36,6 +36,14 @@ h1.dual,h2.dual,p.dual,b.dual{display:grid}
 .lang{display:flex;gap:4px;padding:3px;border:1px solid var(--frame);border-radius:999px;background:var(--panel)}
 .lang button{min-height:36px;padding:0 14px;border:0;border-radius:999px;background:none;cursor:pointer}
 .lang button.on{background:var(--gold);color:var(--bg)}
+.hb{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid var(--frame);border-radius:999px;background:var(--panel);color:var(--ink);white-space:nowrap;cursor:pointer}
+.hb svg{width:20px;height:20px;flex:none}
+.sheetdlg{position:fixed;z-index:120;left:50%;top:50%;transform:translate(-50%,-50%);width:min(460px,92vw);border-radius:16px;padding:22px 24px;background:var(--bg);border:1px solid var(--line)}
+.sheetdlg h3{margin:0;font-size:var(--f1);line-height:1.15}
+.sheetdlg ol{margin:12px 0 18px;padding:0;list-style:none;counter-reset:h}
+.sheetdlg li{counter-increment:h;display:grid;grid-template-columns:24px 1fr;gap:6px;padding:9px 0;border-top:1px solid var(--line)}
+.sheetdlg li::before{content:counter(h);color:var(--gold)}
+.scrim{position:fixed;inset:0;z-index:110;background:rgba(4,8,18,.6)}
 
 /* ---------------------------------------------------------------- общие */
 .kick{display:flex;align-items:center;gap:14px;color:var(--gold)}
@@ -158,6 +166,7 @@ main{flex:1;min-height:0;display:flex;flex-direction:column}
 @media (max-width:860px){
   :root{--f1:18px;--f2:12px;--hdr:calc(60px + var(--sat))}
   .lang button{padding:0 11px}
+  .hb{width:44px;padding:0}.hb .dual{display:none}
   .proj{display:none}
   .find{padding:10px var(--pad)}
   .find-in{gap:10px}

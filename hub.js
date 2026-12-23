@@ -310,3 +310,26 @@ fetch('hub.json', { cache: 'no-cache' }).then(r => r.json()).then(h => {
   const ps = u.searchParams.get('p');
   if (ps && P[ps]) { history.replaceState({ pv: ps }, '', u); pushed = false; open(ps, 0, false); }
 }).catch(err => { $('count').textContent = 'hub.json: ' + err.message; });
+
+// ------------------------------------------------------------------ как приложение: установка (то же, что на сайтах объектов)
+const standalone = matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches || navigator.standalone === true;
+const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const phone = isIOS || /Android/i.test(navigator.userAgent);           // на телефоне кнопка есть всегда, пока сайт открыт в браузере
+const HOW = isIOS
+  ? [['Нажмите «Поделиться» в Safari (квадрат со стрелкой)', 'Tap Share in Safari (the square with an arrow)'], ['Выберите «На экран „Домой“»', 'Choose “Add to Home Screen”']]
+  : [['Откройте меню браузера (три точки)', 'Open the browser menu (three dots)'], ['Выберите «Установить приложение» или «Добавить на главный экран»', 'Choose “Install app” or “Add to Home screen”']];
+HOW.push(['Откройте значок — сайт откроется как приложение, без адресной строки', 'Open the icon — the site opens as an app, without the address bar']);
+for (const [r, e] of HOW) $('apphint-list').append(el('li', '', dual(r, e)));
+let installEv = null;
+$('install').hidden = !(phone && !standalone);
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEv = e; $('install').hidden = false; });
+addEventListener('appinstalled', () => { installEv = null; $('install').hidden = true; });
+const hint = on => { $('apphint').hidden = $('scrim').hidden = !on; if (on) $('apphint-ok').focus(); };
+$('install').addEventListener('click', async () => {
+  if (!installEv) return hint(true);
+  installEv.prompt();
+  try { await installEv.userChoice; } catch { }
+  installEv = null; $('install').hidden = !phone;
+});
+$('apphint-ok').addEventListener('click', () => hint(false));
+$('scrim').addEventListener('click', () => hint(false));
