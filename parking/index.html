@@ -313,9 +313,10 @@ html[lang=ru] .dual>[data-l=en],html[lang=en] .dual>[data-l=ru]{visibility:hidde
 @media (min-width:901px) and (max-width:1180px){.many .home:not([hidden])~.brand{display:none}}
 @media (max-width:950px) and (max-height:520px) and (orientation:landscape){.many .home:not([hidden])~.brand,.hdr:has(.var:not([hidden])) .home:not([hidden])~.brand{display:none}}
 @media (max-width:740px) and (max-height:520px) and (orientation:landscape){.hdr .right #fs{display:none}.hdr{gap:8px}.many .tabs{gap:3px}.many .tabs button{padding:0 5px}.many .hdr .left .home{padding:0 8px 0 3px}.many .hdr:has(.var:not([hidden])) .home span{display:none}.many .hdr:has(.var:not([hidden])) .left .home{width:40px;padding:0}}
-@media (max-width:405px){.home:not([hidden])~.brand{display:none}}
-@media (max-width:480px){.hdr:has(.var:not([hidden])) .home:not([hidden])~.brand{display:none}}      /* два переключателя — вместо знака «Назад» */
+@media (max-width:440px){.home:not([hidden])~.brand{display:none}}
+@media (max-width:525px){.hdr:has(.var:not([hidden])) .home:not([hidden])~.brand{display:none}}      /* два переключателя — вместо знака «Назад» */
 @media (max-width:389px){.right:has(.var:not([hidden])) :is(.lang button,.var a){padding:0 7px}}
+@media (max-width:340px){.hdr:has(.var:not([hidden])) .home span{display:none}.hdr:has(.var:not([hidden])) .left .home{width:40px;padding:0}}
 /* телефон лёжа: вкладки в шапке, низ — под картинку */
 @media (max-width:950px) and (max-height:520px) and (orientation:landscape){
   :root{--f1:16px;--f2:11px;--hdr:calc(52px + var(--sat));--bar:0px}
@@ -481,6 +482,6 @@ html[lang=ru] .dual>[data-l=en],html[lang=en] .dual>[data-l=ru]{visibility:hidde
   <button id="apphint-ok" type="button" class="btn solid" data-t="ok">Понятно</button>
 </div>
 
-<script type="module" src="app.js?v=202612231759"></script>
+<script type="module" src="app.js?v=202612232001"></script>
 </body>
 </html>

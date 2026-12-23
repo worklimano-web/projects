@@ -4,9 +4,9 @@
 // 3D-прогулка (модель грузится при первом открытии), чертежи (листы и PDF).
 // Надписи — сразу на двух языках в одной ячейке (видна одна): смена языка ничего не сдвигает и не обрезает.
 // Приложение: manifest.webmanifest + sw.js — «Установить» (Android, ПК) или «На экран „Домой“» (iPhone): открывается без адресной строки.
-import { createWalk } from './walk.js?v=202612231759';
-import { createWork } from './work.js?v=202612231759';
-const VER = '202612231759';                       // версия сборки: браузер не берёт старые файлы из кэша
+import { createWalk } from './walk.js?v=202612232001';
+import { createWork } from './work.js?v=202612232001';
+const VER = '202612232001';                       // версия сборки: браузер не берёт старые файлы из кэша
 
 const pl = (n, a, b, c) => n % 10 === 1 && n % 100 !== 11 ? a : n % 10 > 1 && n % 10 < 5 && (n % 100 < 11 || n % 100 > 14) ? b : c;   // 1 лист, 2 листа, 5 листов
 const T = {
@@ -32,7 +32,8 @@ const T = {
     sheetOf: (i, n) => `Лист ${i} / ${n}`, pdf: 'Скачать PDF', foot: d => `редакция ${d}`, gfoot: n => `${n} визуализаций`,
     install: 'Установить', fs: 'Во весь экран', fsx: 'Выйти из полноэкранного режима',
     ios_h: 'Как приложение', ok: 'Понятно',
-    ios: ['Нажмите «Поделиться» в Safari (квадрат со стрелкой)', 'Выберите «На экран „Домой“»', 'Откройте значок — сайт откроется как приложение, без адресной строки']
+    ios: ['Нажмите «Поделиться» в Safari (квадрат со стрелкой)', 'Выберите «На экран „Домой“»', 'Откройте значок — сайт откроется как приложение, без адресной строки'],
+    and: ['Откройте меню браузера (три точки)', 'Выберите «Установить приложение» или «Добавить на главный экран»', 'Откройте значок — сайт откроется как приложение, без адресной строки']
   },
   en: {
     tab_renders: 'Renders', tab_walk: '3D walk', tab_drawings: 'Drawings', tab_walk_s: '3D', tab_plan: 'Work plan', tab_fin: 'Finance',
@@ -56,11 +57,13 @@ const T = {
     sheetOf: (i, n) => `Sheet ${i} / ${n}`, pdf: 'Download PDF', foot: d => `revision ${d}`, gfoot: n => `${n} renders`,
     install: 'Install app', fs: 'Full screen', fsx: 'Exit full screen',
     ios_h: 'As an app', ok: 'Got it',
-    ios: ['Tap Share in Safari (the square with an arrow)', 'Choose “Add to Home Screen”', 'Open the icon — the site opens as an app, without the address bar']
+    ios: ['Tap Share in Safari (the square with an arrow)', 'Choose “Add to Home Screen”', 'Open the icon — the site opens as an app, without the address bar'],
+    and: ['Open the browser menu (three dots)', 'Choose “Install app” or “Add to Home screen”', 'Open the icon — the site opens as an app, without the address bar']
   }
 };
 const LANGS = ['ru', 'en'];
 const $ = id => document.getElementById(id);
+const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch { } } };
 let lang = store.get('mdr-lang') || 'ru';
 let site = null, web = null, walk = null, tab = 'renders', pendingView = null, started3d = false;
@@ -111,7 +114,7 @@ function applyLang() {
   }
   helpList();
   const al = $('apphint-list'); al.textContent = '';
-  for (const s of t('ios')) al.append(el('li', '', s));
+  for (const s of t(isIOS ? 'ios' : 'and')) al.append(el('li', '', s));
   for (const [id, k] of [['lb-x', 'close'], ['lb-prev', 'prev'], ['lb-next', 'next'], ['lb-in', 'zin'], ['lb-out', 'zout'], ['install', 'install']]) $(id).setAttribute('aria-label', t(k));
   fsLabel();
   if (site) { buildGallery(); buildSheets(); renderChips(); }
@@ -658,14 +661,14 @@ document.addEventListener('keydown', e => {
 // ------------------------------------------------------------ как приложение: установка, полный экран
 const standalone = matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches || navigator.standalone === true;
 if (standalone) document.documentElement.classList.add('app');
-const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 let installEv = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEv = e; $('install').hidden = false; });
 addEventListener('appinstalled', () => { installEv = null; $('install').hidden = true; });
-if (isIOS && !standalone) $('install').hidden = false;
+const phone = isIOS || /Android/i.test(navigator.userAgent);              // на телефоне кнопка есть всегда, пока сайт открыт в браузере (Олег 23.12); браузер сам не предложил — подсказка
+if (phone && !standalone) $('install').hidden = false;
 function hideHint() { $('apphint').hidden = true; $('scrim').hidden = true; }
 $('install').addEventListener('click', async () => {
-  if (installEv) { installEv.prompt(); try { await installEv.userChoice; } catch { } installEv = null; $('install').hidden = true; }
+  if (installEv) { installEv.prompt(); try { await installEv.userChoice; } catch { } installEv = null; $('install').hidden = !phone; }
   else { $('apphint').hidden = false; $('scrim').hidden = false; $('apphint-ok').focus(); }
 });
 $('apphint-ok').addEventListener('click', hideHint);

@@ -1,6 +1,6 @@
 // Сайт объекта как приложение (TECH-OM HH DESIGN): сначала сеть, без сети — что уже открывали.
 // Кэш — по версии сборки: новая сборка удаляет старый.
-const PRE = 'hh-site-PACparking-', CACHE = PRE + '202612231759';      // свой кэш у каждого варианта сайта (v2/ — подпапка)
+const PRE = 'hh-site-PACparking-', CACHE = PRE + '202612232001';      // свой кэш у каждого варианта сайта (v2/ — подпапка)
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil((async () => {
   for (const k of await caches.keys()) if (k.startsWith('hh-site-') && k !== CACHE && (k.startsWith(PRE) || !/^hh-site-\w+-\d+$/.test(k))) await caches.delete(k);
