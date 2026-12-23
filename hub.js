@@ -1,11 +1,10 @@
 // Общий сайт проектов TECH-OM HH DESIGN — шаблон tools/site/hub, данные — hub.json (tools/site/build_hub.py)
-// Карусель кадров проектов, поиск по ключевым словам и тегам, галерея проектов слева направо, просмотр проекта.
+// Сразу галерея проектов слева направо (Олег 23.12: без заставки) и поиск; у карточки — свои кадры стрелками; просмотр проекта.
 'use strict';
 const $ = id => document.getElementById(id);
 const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const DUR = 7000;                                   // кадр карусели, мс
 let H = null, P = {}, lang = 'ru';
 try { lang = localStorage.getItem('hh-lang') === 'en' ? 'en' : 'ru'; } catch (e) { }
 
@@ -48,84 +47,7 @@ function setLang(l) {
 for (const b of document.querySelectorAll('.lang button')) b.addEventListener('click', () => setLang(b.dataset.lang));
 
 // ------------------------------------------------------------------ шапка, переходы
-addEventListener('scroll', () => document.body.classList.toggle('scrolled', scrollY > 30), { passive: true });
-const toFind = () => { $('find').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); setTimeout(() => $('q').focus({ preventScroll: true }), reduce ? 0 : 500); };
-$('sbtn').addEventListener('click', toFind);
-$('hfind').addEventListener('click', toFind);
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
-
-// ------------------------------------------------------------------ карусель
-let slides = [], cur = -1;
-function hero() {
-  slides = H.slides.map(s => ({ p: P[s.p], v: P[s.p].views.find(v => v.key === s.v) })).filter(s => s.p && s.v);
-  const S = $('slides'), B = $('bars');
-  slides.forEach((s, i) => {
-    const d = el('div', 'slide');
-    const im = el('img');
-    im.alt = `${s.p.title.ru} — ${s.v.ru}`;
-    im.decoding = 'async';
-    if (i === 0) { im.src = s.v.l; im.fetchPriority = 'high'; } else im.dataset.src = s.v.l;
-    d.append(im);
-    S.append(d);
-    s.el = d;
-    s.img = im;
-    const b = el('button');
-    b.type = 'button';
-    b.setAttribute('aria-label', `${i + 1} / ${slides.length}`);
-    b.append(el('i'));
-    b.addEventListener('click', () => go(i));
-    B.append(b);
-    s.bar = b;
-  });
-  B.style.setProperty('--dur', DUR + 'ms');
-  $('hprev').addEventListener('click', () => go(cur - 1));
-  $('hnext').addEventListener('click', () => go(cur + 1));
-  const hr = $('top');
-  hr.addEventListener('mouseenter', () => hr.classList.add('paused'));
-  hr.addEventListener('mouseleave', () => hr.classList.remove('paused'));
-  document.addEventListener('visibilitychange', () => hr.classList.toggle('paused', document.hidden));
-  B.addEventListener('animationend', e => { if (!reduce && e.target.parentElement === slides[cur].bar) go(cur + 1); }, true);
-  let x0 = null;                                                     // свайп по карусели
-  hr.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') x0 = e.clientX; }, { passive: true });
-  hr.addEventListener('pointerup', e => { if (x0 != null && Math.abs(e.clientX - x0) > 50) go(cur + (e.clientX < x0 ? 1 : -1)); x0 = null; });
-  go(0);
-}
-function load(s) { if (s && s.img.dataset.src) { s.img.src = s.img.dataset.src; delete s.img.dataset.src; } }
-function go(i) {
-  if (!slides.length) return;
-  i = (i + slides.length) % slides.length;
-  const prev = slides[cur];
-  if (prev) prev.el.classList.remove('on');
-  cur = i;
-  const s = slides[i];
-  load(s);
-  load(slides[(i + 1) % slides.length]);                             // следующий кадр — заранее
-  s.el.classList.add('on');
-  slides.forEach((x, k) => { x.bar.classList.toggle('done', k < i); x.bar.classList.remove('on'); });
-  void s.bar.offsetWidth;                                            // полоска заново
-  s.bar.classList.add('on');
-  const c = $('cap');
-  c.classList.remove('swap');
-  void c.offsetWidth;
-  c.classList.add('swap');
-  c.innerHTML = `<div class="row"><span class="chipc">${esc(s.p.code)}</span><span class="glass">${dual(esc(s.p.kind.ru || s.p.floor.ru), esc(s.p.kind.en || s.p.floor.en))}</span></div>
-    <div class="t">${dual(s.p.h.ru, s.p.h.en)}</div>
-    <div class="v">${dual(esc(s.v.ru), esc(s.v.en))}</div>
-    <div class="btns"><button class="btn sm" type="button" data-look>${dual(T.ru.look, T.en.look)}</button><a class="btn sm solid" href="${esc(s.p.url)}">${dual(T.ru.open, T.en.open)}</a></div>`;
-  c.querySelector('[data-look]').addEventListener('click', () => open(s.p.slug, s.p.views.indexOf(s.v)));
-}
-
-// ------------------------------------------------------------------ цифры
-function stats() {
-  const ps = H.projects, nv = ps.reduce((a, p) => a + p.n_views, 0), ns = ps.reduce((a, p) => a + p.n_sheets, 0);
-  const sq = ps.reduce((a, p) => a + (p.area || 0), 0);
-  const items = [[ps.length, T.ru.projects(ps.length), T.en.projects(ps.length)], [nv, T.ru.views(nv), T.en.views(nv)],
-                 [ns, T.ru.sheets(ns), T.en.sheets(ns)]];
-  if (sq) items.push([fmt(sq), T.ru.area, T.en.area]);
-  $('stats').innerHTML = items.map(([v, r, e]) => `<div><b>${v}</b>${dual(r, e)}</div>`).join('');
-  $('fcount').innerHTML = dual(`${ps.length} ${T.ru.projects(ps.length)} · ${nv} ${T.ru.views(nv)}`, `${ps.length} ${T.en.projects(ps.length)} · ${nv} ${T.en.views(nv)}`);
-  $('fupd').innerHTML = dual(`${T.ru.updated} ${esc(H.updated)}`, `${T.en.updated} ${esc(H.updated)}`);
-}
 
 // ------------------------------------------------------------------ галерея проектов слева направо
 const track = $('track');
@@ -145,13 +67,12 @@ function cards() {
     const a = el('article', 'pc rv');
     a.dataset.slug = p.slug;
     const cov = p.views.find(v => v.key === p.cover) || p.views[0];
-    const strip = p.views.slice(0, 5).map((v, i) => `<span data-i="${p.views.indexOf(v)}" class="${v === cov ? 'on' : ''}"><img src="${esc(v.t)}" alt="" loading="lazy" decoding="async"></span>`).join('');
-    a.innerHTML = `<button class="media" type="button" aria-label="${esc(p.title.ru)}">
-        <img src="${esc(cov.m)}" alt="${esc(p.title.ru)}" loading="lazy" decoding="async">
-        <span class="chipc">${esc(p.code)}</span>
-        <span class="glass">${dual(`${p.n_views} ${T.ru.nviews}`, `${p.n_views} ${T.en.nviews}`)}</span>
-        <span class="strip">${strip}</span>
-      </button>
+    a.innerHTML = `<div class="media">
+        <img src="${esc(cov.m)}" alt="${esc(p.title.ru)}" decoding="async" draggable="false">
+        <span class="chipc">${esc(p.code)}</span><span class="glass n"></span>
+        <button class="arr vp" type="button" aria-label="${T.ru.prev}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
+        <button class="arr vn" type="button" aria-label="${T.ru.next}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
       <div class="body">
         <div class="k">${kick(p)}</div>
         <h3>${dual(p.h.ru, p.h.en)}</h3>
@@ -165,22 +86,21 @@ function cards() {
       </div>`;
     const media = a.querySelector('.media'), mimg = media.querySelector('img');
     let shown = p.views.indexOf(cov);
-    media.addEventListener('click', e => {
-      if (dragged) return;
-      const s = e.target.closest('.strip span');
-      open(p.slug, s ? +s.dataset.i : shown);
-    });
-    for (const s of a.querySelectorAll('.strip span')) {
-      s.addEventListener('mouseenter', () => {                         // быстрый просмотр: кадр под курсором — в карточку
-        const v = p.views[+s.dataset.i];
-        shown = +s.dataset.i;
-        a.querySelectorAll('.strip span').forEach(x => x.classList.toggle('on', x === s));
-        mimg.classList.add('fade');
-        const im = new Image();
-        im.onload = () => { mimg.src = v.m; mimg.classList.remove('fade'); };
-        im.src = v.m;
-      });
-    }
+    const N = p.views.length, num = media.querySelector('.n');
+    const turn = d => {                                              // кадры проекта прямо в карточке
+      shown = (shown + d + N) % N;
+      const v = p.views[shown], im = new Image(), k = shown;
+      num.textContent = `${k + 1} / ${N}`;
+      if (!d) return;
+      mimg.classList.add('fade');
+      im.onload = () => { if (k === shown) { mimg.src = v.m; mimg.classList.remove('fade'); } };
+      im.src = v.m;
+      new Image().src = p.views[(shown + d + N) % N].m;
+    };
+    turn(0);
+    media.querySelector('.vp').addEventListener('click', () => turn(-1));
+    media.querySelector('.vn').addEventListener('click', () => turn(1));
+    media.addEventListener('click', e => { if (!dragged && !e.target.closest('.arr')) open(p.slug, shown); });
     a.querySelector('[data-look]').addEventListener('click', () => open(p.slug, shown));
     for (const g of a.querySelectorAll('.tag')) g.addEventListener('click', () => toggleTag(g.dataset.tag));
     track.append(a);
@@ -205,6 +125,7 @@ function rail() {
   const r = $('rail');
   r.style.width = (w * 100) + '%';
   r.style.left = (max > 0 ? (track.scrollLeft / max) * (1 - w) * 100 : 0) + '%';
+  $('gnav').hidden = max < 4;                                        // все проекты уже видны — листать нечего
   $('gprev').disabled = track.scrollLeft < 4;
   $('gnext').disabled = track.scrollLeft > max - 4;
 }
@@ -213,7 +134,7 @@ let dragged = false;
 (function () {
   let x0 = 0, s0 = 0, on = false;
   track.addEventListener('pointerdown', e => {
-    if (e.pointerType !== 'mouse' || e.button !== 0 || e.target.closest('a,.act button,.tag')) return;
+    if (e.pointerType !== 'mouse' || e.button !== 0 || e.target.closest('a,button')) return;
     on = true; dragged = false; x0 = e.clientX; s0 = track.scrollLeft;
   });
   addEventListener('pointermove', e => {
@@ -257,7 +178,6 @@ function toggleTag(g) {
   chips();
   apply();
   if (!$('pv').hidden) close();
-  $('find').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
 }
 let qt = 0;
 $('q').addEventListener('input', () => { clearTimeout(qt); qt = setTimeout(apply, 120); });
@@ -298,7 +218,7 @@ function open(slug, i = 0, push = true) {
   info.innerHTML = `<div class="row"><span class="chipc">${esc(p.code)}</span>${year}<span class="glass">${dual(`${T.ru.updated} ${esc(p.updated)}`, `${T.en.updated} ${esc(p.updated)}`)}</span></div>
     <div class="k">${kick(p)}</div>
     <h2 id="pv-h">${dual(p.h.ru, p.h.en)}</h2>
-    ${p.status && p.status.ru ? `<div class="k" style="color:var(--mute)">${dual(esc(p.status.ru), esc(p.status.en))}</div>` : ''}
+    ${p.status && p.status.ru ? `<div class="k" style="color:var(--ink)">${dual(esc(p.status.ru), esc(p.status.en))}</div>` : ''}
     <p>${dual(esc(p.desc.ru), esc(p.desc.en))}</p>
     <div class="pfacts">${factsHTML(p)}</div>
     <div class="tags">${p.tags.ru.map((g, k) => `<button class="tag${sel.has(g) ? ' on' : ''}" type="button" data-tag="${esc(g)}">${dual(esc(g), esc(p.tags.en[k]))}</button>`).join('')}</div>
@@ -323,8 +243,6 @@ function open(slug, i = 0, push = true) {
     th.append(b);
   });
   $('pv').hidden = false;
-  document.documentElement.style.overflow = 'hidden';
-  $('top').classList.add('paused');
   show(i, true);
   $('pv-x').focus({ preventScroll: true });
   if (push) {
@@ -357,8 +275,6 @@ function show(i, first) {
 }
 function hide() {
   $('pv').hidden = true;
-  document.documentElement.style.overflow = '';
-  $('top').classList.remove('paused');
   pv = null;
   if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
 }
@@ -408,14 +324,11 @@ fetch('hub.json', { cache: 'no-cache' }).then(r => r.json()).then(h => {
       ...p.views.flatMap(v => [v.ru, v.en, v.d_ru, v.d_en])].join(' '));
     P[p.slug] = p;
   }
-  stats();
-  hero();
   cards();
   const u = new URL(location.href);
   if (u.searchParams.get('q')) $('q').value = u.searchParams.get('q');
   chips();
   apply(false);
-  document.querySelectorAll('.gal-top, .foot').forEach(x => { x.classList.add('rv'); io.observe(x); });
   const ps = u.searchParams.get('p');
   if (ps && P[ps]) { history.replaceState({ pv: ps }, '', u); pushed = false; open(ps, 0, false); }
-}).catch(err => { $('stats').textContent = 'hub.json: ' + err.message; });
+}).catch(err => { $('count').textContent = 'hub.json: ' + err.message; });
