@@ -1,0 +1,116 @@
+{
+ "code": "PAC",
+ "project": {
+  "ru": {
+   "title": "Кондиционирование паркинга",
+   "short": "Кондиционирование паркинга",
+   "floor": "Технический проект",
+   "hero_h": "Кондиционирование паркинга",
+   "hero_kick": "Технический проект",
+   "hero_p": "Электропитание кондиционеров паркинга: план трасс, схемы трёх щитов, подключение блоков.",
+   "facts": []
+  },
+  "en": {
+   "title": "Car park air conditioning",
+   "short": "Car park air conditioning",
+   "floor": "Technical project",
+   "hero_h": "Car park air conditioning",
+   "hero_kick": "Technical project",
+   "hero_p": "Power supply of the car park air conditioning: cable routes, three panel diagrams, unit wiring.",
+   "facts": []
+  }
+ },
+ "start": {},
+ "variants": [],
+ "sheets": [
+  {
+   "n": 1,
+   "code": "PAC-E-001-1",
+   "name": "План щитов и трасс",
+   "title": "План щитов и трасс",
+   "scale": "",
+   "date": "14.12.2026",
+   "kind": "E",
+   "kind_en": "Wall elevation",
+   "en": "Panels and cable routes",
+   "file": "sheets/01.webp",
+   "thumb": "sheets/01_t.webp",
+   "pdf": "sheets/01.pdf",
+   "w": 3400,
+   "h": 2405
+  },
+  {
+   "n": 2,
+   "code": "PAC-E-001-2",
+   "name": "Щит MDB-AC-1",
+   "title": "Щит MDB-AC-1",
+   "scale": "",
+   "date": "14.12.2026",
+   "kind": "E",
+   "kind_en": "Wall elevation",
+   "en": "Panel MDB-AC-1",
+   "file": "sheets/02.webp",
+   "thumb": "sheets/02_t.webp",
+   "pdf": "sheets/02.pdf",
+   "w": 3400,
+   "h": 2405
+  },
+  {
+   "n": 3,
+   "code": "PAC-E-001-3",
+   "name": "Щит MDB-AC-2",
+   "title": "Щит MDB-AC-2",
+   "scale": "",
+   "date": "14.12.2026",
+   "kind": "E",
+   "kind_en": "Wall elevation",
+   "en": "Panel MDB-AC-2",
+   "file": "sheets/03.webp",
+   "thumb": "sheets/03_t.webp",
+   "pdf": "sheets/03.pdf",
+   "w": 3400,
+   "h": 2405
+  },
+  {
+   "n": 4,
+   "code": "PAC-E-001-4",
+   "name": "Щит MDB-AC-3",
+   "title": "Щит MDB-AC-3",
+   "scale": "",
+   "date": "14.12.2026",
+   "kind": "E",
+   "kind_en": "Wall elevation",
+   "en": "Panel MDB-AC-3",
+   "file": "sheets/04.webp",
+   "thumb": "sheets/04_t.webp",
+   "pdf": "sheets/04.pdf",
+   "w": 3400,
+   "h": 2405
+  },
+  {
+   "n": 5,
+   "code": "PAC-E-001-6",
+   "name": "Подключение линии C1.4",
+   "title": "Подключение линии C1.4",
+   "scale": "",
+   "date": "14.12.2026",
+   "kind": "E",
+   "kind_en": "Wall elevation",
+   "en": "Line C1.4 wiring",
+   "file": "sheets/05.webp",
+   "thumb": "sheets/05_t.webp",
+   "pdf": "sheets/05.pdf",
+   "w": 3400,
+   "h": 2405
+  }
+ ],
+ "views": [],
+ "pdf": {
+  "file": "PAC_komplekt_2026-12-14.pdf",
+  "mb": 0.4
+ },
+ "model": false,
+ "data": {},
+ "source": [],
+ "source_set": null
+}

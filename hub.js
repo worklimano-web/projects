@@ -13,6 +13,7 @@ const T = {
   ru: {
     projects: n => pl(n, 'проект', 'проекта', 'проектов'), views: n => pl(n, 'визуализация', 'визуализации', 'визуализаций'),
     sheets: n => pl(n, 'лист чертежей', 'листа чертежей', 'листов чертежей'), area: 'м² в проектах',
+    works: n => pl(n, 'работа', 'работы', 'работ'), end: 'окончание',
     found: (n, all) => n === all ? `<b>${n}</b> ${pl(n, 'проект', 'проекта', 'проектов')}` : `найдено <b>${n}</b> из ${all}`,
     ph: 'Поиск: офис, клиника, ГКЛ, терраса…', open: 'Открыть проект', look: 'Просмотр', renders: 'Визуализации', walk: '3D-прогулка',
     drawings: 'Чертежи', updated: 'обновлено', year: 'год', all: 'Все', close: 'Закрыть', prev: 'Назад', next: 'Вперёд',
@@ -21,6 +22,7 @@ const T = {
   en: {
     projects: n => n === 1 ? 'project' : 'projects', views: n => n === 1 ? 'render' : 'renders',
     sheets: n => n === 1 ? 'drawing sheet' : 'drawing sheets', area: 'm² designed',
+    works: n => n === 1 ? 'job' : 'jobs', end: 'completion',
     found: (n, all) => n === all ? `<b>${n}</b> ${n === 1 ? 'project' : 'projects'}` : `<b>${n}</b> of ${all} found`,
     ph: 'Search: office, clinic, drywall, terrace…', open: 'Open project', look: 'Preview', renders: 'Renders', walk: '3D walk',
     drawings: 'Drawings', updated: 'updated', year: 'year', all: 'All', close: 'Close', prev: 'Back', next: 'Next',
@@ -53,8 +55,10 @@ const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting
 const track = $('track');
 function factsHTML(p) {
   const f = p.facts.map(x => [x.v, x.ru, x.en]);
-  f.push([p.n_views, T.ru.views(p.n_views), T.en.views(p.n_views)]);
+  if (p.n_views) f.push([p.n_views, T.ru.views(p.n_views), T.en.views(p.n_views)]);
   if (p.n_sheets) f.push([p.n_sheets, T.ru.sheets(p.n_sheets), T.en.sheets(p.n_sheets)]);
+  if (p.works) f.push([p.works, T.ru.works(p.works), T.en.works(p.works)]);                // технический проект: работы и срок
+  if (p.end) f.push([String(p.end).slice(0, 10).split('-').reverse().join('.'), T.ru.end, T.en.end]);
   return f.map(([v, r, e]) => `<div><b>${esc(v)}</b>${dual(esc(r), esc(e))}</div>`).join('');
 }
 function kick(p) {
@@ -225,9 +229,9 @@ function open(slug, i = 0, push = true) {
     <div class="pv-go">
       <a class="btn solid" href="${lnk('')}">${dual(T.ru.open, T.en.open)}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
       <div class="two">
-        <a class="btn" href="${lnk('#renders')}">${dual(T.ru.renders, T.en.renders)}</a>
-        <a class="btn" href="${lnk('#walk')}">${dual(T.ru.walk, T.en.walk)}</a>
-        <a class="btn" href="${lnk('#drawings')}">${dual(T.ru.drawings, T.en.drawings)}</a>
+        ${p.n_views ? `<a class="btn" href="${lnk('#renders')}">${dual(T.ru.renders, T.en.renders)}</a>` : ''}
+        ${p.n_views && p.walk !== false ? `<a class="btn" href="${lnk('#walk')}">${dual(T.ru.walk, T.en.walk)}</a>` : ''}
+        ${p.n_sheets ? `<a class="btn" href="${lnk('#drawings')}">${dual(T.ru.drawings, T.en.drawings)}</a>` : ''}
       </div>
       ${(p.links || []).map(l => `<a class="btn" href="${esc(l.href)}">${dual(esc(l.ru), esc(l.en))}</a>`).join('')}
     </div>`;
@@ -242,6 +246,7 @@ function open(slug, i = 0, push = true) {
     b.addEventListener('click', () => show(k));
     th.append(b);
   });
+  $('pv-stage').classList.toggle('doc', !p.n_views);                  // чертёж — целиком, не обрезать
   $('pv').hidden = false;
   show(i, true);
   $('pv-x').focus({ preventScroll: true });
