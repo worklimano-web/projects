@@ -29,7 +29,8 @@ const T = {
   }
 };
 const t = k => T[lang][k];
-const dual = (ru, en, tag = 'span', cls = 'dual') => `<${tag} class="${cls}"><span data-l="ru">${ru}</span><span data-l="en">${en == null ? ru : en}</span></${tag}>`;
+const unit = x => String(x).replace(/[мm]²/g, '<span class="u">$&</span>');      // надписи заглавные, единицы — строчные
+const dual = (ru, en, tag = 'span', cls = 'dual') => `<${tag} class="${cls}"><span data-l="ru">${unit(ru)}</span><span data-l="en">${unit(en == null ? ru : en)}</span></${tag}>`;
 const L = o => (o && (o[lang] || o.ru)) || '';
 const norm = s => String(s || '').toLowerCase().replace(/ё/g, 'е').replace(/<[^>]+>/g, ' ').replace(/[^\p{L}\p{N}²]+/gu, ' ').trim();
 const fmt = n => Math.round(n).toLocaleString('ru-RU').replace(/\u00a0/g, ' ');
