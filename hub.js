@@ -15,8 +15,8 @@ const T = {
     sheets: n => pl(n, 'лист чертежей', 'листа чертежей', 'листов чертежей'), area: 'м² в проектах',
     works: n => pl(n, 'работа', 'работы', 'работ'), end: 'окончание',
     found: (n, all) => n === all ? `<b>${n}</b> ${pl(n, 'проект', 'проекта', 'проектов')}` : `найдено <b>${n}</b> из ${all}`,
-    ph: 'Поиск: офис, клиника, ГКЛ, терраса…', open: 'Открыть проект', look: 'Просмотр', renders: 'Визуализации', walk: '3D-прогулка',
-    drawings: 'Чертежи', updated: 'обновлено', year: 'год', all: 'Все', close: 'Закрыть', prev: 'Назад', next: 'Вперёд',
+    ph: 'Введите ключевое слово для поиска', open: 'Открыть проект', look: 'Просмотр', renders: 'Визуализации', walk: '3D-прогулка',
+    drawings: 'Чертежи', updated: 'обновлено', year: 'год', close: 'Закрыть', prev: 'Назад', next: 'Вперёд',
     nviews: 'визуализаций', nsheets: 'листов', search: 'Поиск по проектам'
   },
   en: {
@@ -24,8 +24,8 @@ const T = {
     sheets: n => n === 1 ? 'drawing sheet' : 'drawing sheets', area: 'm² designed',
     works: n => n === 1 ? 'job' : 'jobs', end: 'completion',
     found: (n, all) => n === all ? `<b>${n}</b> ${n === 1 ? 'project' : 'projects'}` : `<b>${n}</b> of ${all} found`,
-    ph: 'Search: office, clinic, drywall, terrace…', open: 'Open project', look: 'Preview', renders: 'Renders', walk: '3D walk',
-    drawings: 'Drawings', updated: 'updated', year: 'year', all: 'All', close: 'Close', prev: 'Back', next: 'Next',
+    ph: 'Enter a keyword to search', open: 'Open project', look: 'Preview', renders: 'Renders', walk: '3D walk',
+    drawings: 'Drawings', updated: 'updated', year: 'year', close: 'Close', prev: 'Back', next: 'Next',
     nviews: 'renders', nsheets: 'sheets', search: 'Search projects'
   }
 };
@@ -44,7 +44,7 @@ function setLang(l) {
   for (const b of document.querySelectorAll('.lang button')) b.classList.toggle('on', b.dataset.lang === l);
   $('q').placeholder = t('ph');
   $('q').setAttribute('aria-label', t('search'));
-  if (H) { chips(); apply(false); }
+  if (H) apply(false);
 }
 for (const b of document.querySelectorAll('.lang button')) b.addEventListener('click', () => setLang(b.dataset.lang));
 
@@ -72,22 +72,22 @@ function cards() {
     a.dataset.slug = p.slug;
     const cov = p.views.find(v => v.key === p.cover) || p.views[0];
     a.innerHTML = `<div class="media">
-        <img src="${esc(cov.m)}" alt="${esc(p.title.ru)}" decoding="async" draggable="false">
-        <span class="chipc">${esc(p.code)}</span><span class="glass n"></span>
+        <img src="${esc(cov ? cov.m : 'icons/icon-512.png')}" alt="${esc(p.title.ru)}" decoding="async" draggable="false">
+        <span class="chipc">${esc(p.code)}</span>${p.views.length > 1 ? `<span class="glass n"></span>
         <button class="arr vp" type="button" aria-label="${T.ru.prev}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
-        <button class="arr vn" type="button" aria-label="${T.ru.next}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+        <button class="arr vn" type="button" aria-label="${T.ru.next}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>` : ''}
       </div>
       <div class="body">
         <div class="k">${kick(p)}</div>
         <h3>${dual(p.h.ru, p.h.en)}</h3>
-        ${dual(esc(p.desc.ru), esc(p.desc.en), 'p')}
+        ${p.desc.ru ? dual(esc(p.desc.ru), esc(p.desc.en), 'p') : ''}
         <div class="pfacts">${factsHTML(p)}</div>
-        <div class="tags">${p.tags.ru.map((g, i) => `<button class="tag" type="button" data-tag="${esc(g)}">${dual(esc(g), esc(p.tags.en[i]))}</button>`).join('')}</div>
         <div class="act">
-          <button class="btn" type="button" data-look>${dual(T.ru.look, T.en.look)}</button>
+          ${cov ? `<button class="btn" type="button" data-look>${dual(T.ru.look, T.en.look)}</button>` : ''}
           <a class="btn solid" href="${esc(p.url)}">${dual(T.ru.open, T.en.open)}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
         </div>
       </div>`;
+    a.querySelector('.media').classList.toggle('none', !cov);            // чертежей ещё нет — значок компании, листать и смотреть нечего
     const media = a.querySelector('.media'), mimg = media.querySelector('img');
     let shown = p.views.indexOf(cov);
     const N = p.views.length, num = media.querySelector('.n');
@@ -101,12 +101,13 @@ function cards() {
       im.src = v.m;
       new Image().src = p.views[(shown + d + N) % N].m;
     };
-    turn(0);
-    media.querySelector('.vp').addEventListener('click', () => turn(-1));
-    media.querySelector('.vn').addEventListener('click', () => turn(1));
-    media.addEventListener('click', e => { if (!dragged && !e.target.closest('.arr')) open(p.slug, shown); });
-    a.querySelector('[data-look]').addEventListener('click', () => open(p.slug, shown));
-    for (const g of a.querySelectorAll('.tag')) g.addEventListener('click', () => toggleTag(g.dataset.tag));
+    if (N > 1) {
+      turn(0);
+      media.querySelector('.vp').addEventListener('click', () => turn(-1));
+      media.querySelector('.vn').addEventListener('click', () => turn(1));
+    }
+    if (N) media.addEventListener('click', e => { if (!dragged && !e.target.closest('.arr')) open(p.slug, shown); });
+    if (cov) a.querySelector('[data-look]').addEventListener('click', () => open(p.slug, shown));
     track.append(a);
     p.card = a;
     io.observe(a);
@@ -157,44 +158,18 @@ let dragged = false;
   });
 })();
 
-// ------------------------------------------------------------------ поиск по ключевым словам и тегам
-const sel = new Set();
-let pairs = [];
-function chips() {
-  const cnt = new Map();
-  for (const p of H.projects) p.tags.ru.forEach((g, i) => { const k = g; if (!cnt.has(k)) cnt.set(k, { ru: g, en: p.tags.en[i], n: 0 }); cnt.get(k).n++; });
-  pairs = [...cnt.values()].sort((a, b) => b.n - a.n || a.ru.localeCompare(b.ru, 'ru'));
-  const C = $('chips');
-  C.textContent = '';
-  const all = el('button', 'chip' + (sel.size ? '' : ' on'), esc(t('all')));
-  all.type = 'button';
-  all.addEventListener('click', () => { sel.clear(); apply(); chips(); });
-  C.append(all);
-  for (const g of pairs) {
-    const b = el('button', 'chip' + (sel.has(g.ru) ? ' on' : ''), esc(lang === 'en' ? g.en : g.ru));
-    b.type = 'button';
-    b.addEventListener('click', () => toggleTag(g.ru));
-    C.append(b);
-  }
-}
-function toggleTag(g) {
-  if (sel.has(g)) sel.delete(g); else sel.add(g);
-  chips();
-  apply();
-  if (!$('pv').hidden) close();
-}
+// ------------------------------------------------------------------ поиск по ключевым словам
 let qt = 0;
 $('q').addEventListener('input', () => { clearTimeout(qt); qt = setTimeout(apply, 120); });
 $('qx').addEventListener('click', () => { $('q').value = ''; apply(); $('q').focus(); });
-$('reset').addEventListener('click', () => { $('q').value = ''; sel.clear(); chips(); apply(); });
+$('reset').addEventListener('click', () => { $('q').value = ''; apply(); });
 function apply(url = true) {
   const words = norm($('q').value).split(' ').filter(Boolean);
   $('qx').hidden = !$('q').value;
   let n = 0;
   for (const p of H.projects) {
-    const ok = words.every(w => p.hay.includes(w)) && [...sel].every(g => p.tags.ru.includes(g));
+    const ok = words.every(w => p.hay.includes(w));
     p.card.hidden = !ok;
-    p.card.querySelectorAll('.tag').forEach(x => x.classList.toggle('on', sel.has(x.dataset.tag)));
     if (ok) { n++; p.card.classList.add('in'); }
   }
   $('count').innerHTML = T[lang].found(n, H.projects.length);
@@ -213,7 +188,7 @@ function apply(url = true) {
 let pv = null, pvi = 0, pushed = false, lastFocus = null;
 function open(slug, i = 0, push = true) {
   const p = P[slug];
-  if (!p) return;
+  if (!p || !p.views.length) return;
   pv = p;
   lastFocus = document.activeElement;
   const info = $('pv-info');
@@ -225,7 +200,6 @@ function open(slug, i = 0, push = true) {
     ${p.status && p.status.ru ? `<div class="k" style="color:var(--ink)">${dual(esc(p.status.ru), esc(p.status.en))}</div>` : ''}
     <p>${dual(esc(p.desc.ru), esc(p.desc.en))}</p>
     <div class="pfacts">${factsHTML(p)}</div>
-    <div class="tags">${p.tags.ru.map((g, k) => `<button class="tag${sel.has(g) ? ' on' : ''}" type="button" data-tag="${esc(g)}">${dual(esc(g), esc(p.tags.en[k]))}</button>`).join('')}</div>
     <div class="pv-go">
       <a class="btn solid" href="${lnk('')}">${dual(T.ru.open, T.en.open)}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
       <div class="two">
@@ -235,7 +209,6 @@ function open(slug, i = 0, push = true) {
       </div>
       ${(p.links || []).map(l => `<a class="btn" href="${esc(l.href)}">${dual(esc(l.ru), esc(l.en))}</a>`).join('')}
     </div>`;
-  info.querySelectorAll('.tag').forEach(g => g.addEventListener('click', () => toggleTag(g.dataset.tag)));
   info.scrollTop = 0;
   const th = $('pv-thumbs');
   th.textContent = '';
@@ -322,7 +295,8 @@ setLang(lang);
 fetch('hub.json', { cache: 'no-cache' }).then(r => r.json()).then(h => {
   H = h;
   for (const p of H.projects) {
-    p.kind = p.kind || {}; p.place = p.place || {}; p.status = p.status || {};
+    for (const k of ['kind', 'place', 'status', 'floor', 'desc', 'title']) p[k] = p[k] || {};       // у проекта из панели части полей может не быть
+    p.h = p.h || p.title; p.facts = p.facts || []; p.views = p.views || []; p.links = p.links || [];
     p.tags = p.tags && p.tags.ru ? p.tags : { ru: [], en: [] };
     p.hay = norm([p.code, p.slug, p.title.ru, p.title.en, p.h.ru, p.h.en, p.desc.ru, p.desc.en, p.floor.ru, p.floor.en,
       p.kind.ru, p.kind.en, p.place.ru, p.place.en, p.status.ru, p.status.en, p.year, ...p.tags.ru, ...p.tags.en,
@@ -332,7 +306,6 @@ fetch('hub.json', { cache: 'no-cache' }).then(r => r.json()).then(h => {
   cards();
   const u = new URL(location.href);
   if (u.searchParams.get('q')) $('q').value = u.searchParams.get('q');
-  chips();
   apply(false);
   const ps = u.searchParams.get('p');
   if (ps && P[ps]) { history.replaceState({ pv: ps }, '', u); pushed = false; open(ps, 0, false); }
