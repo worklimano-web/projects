@@ -1,0 +1,31 @@
+{
+ "id": "./",
+ "name": "Новый офис ALKIRA — TECH-OM HH",
+ "short_name": "ALKIRA",
+ "description": "3 этажа здания ALKIRA. На каждом: открытый офис с ресепшн, офис, кухня, санузлы, серверная и открытая терраса; будущие кабинеты за стеклянными перегородками. Пол — ковровая плитка 50 × 50.",
+ "lang": "ru",
+ "start_url": "./#renders",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#F3EEE3",
+ "theme_color": "#F3EEE3",
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
