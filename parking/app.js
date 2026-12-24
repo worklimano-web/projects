@@ -4,9 +4,9 @@
 // 3D-прогулка (модель грузится при первом открытии), чертежи (листы и PDF).
 // Надписи — сразу на двух языках в одной ячейке (видна одна): смена языка ничего не сдвигает и не обрезает.
 // Приложение: manifest.webmanifest + sw.js — «Установить» (Android, ПК) или «На экран „Домой“» (iPhone): открывается без адресной строки.
-import { createWalk } from './walk.js?v=202612232001';
-import { createWork } from './work.js?v=202612232001';
-const VER = '202612232001';                       // версия сборки: браузер не берёт старые файлы из кэша
+import { createWalk } from './walk.js?v=202612241347';
+import { createWork } from './work.js?v=202612241347';
+const VER = '202612241347';                       // версия сборки: браузер не берёт старые файлы из кэша
 
 const pl = (n, a, b, c) => n % 10 === 1 && n % 100 !== 11 ? a : n % 10 > 1 && n % 10 < 5 && (n % 100 < 11 || n % 100 > 14) ? b : c;   // 1 лист, 2 листа, 5 листов
 const T = {
@@ -27,7 +27,7 @@ const T = {
     noWebgl: 'Браузер не показывает 3D (нет WebGL). Визуализации и чертежи — в соседних вкладках.', fail: 'Модель не загрузилась. Обновите страницу.',
     d_h: 'Рабочие чертежи',
     sheets_sub: (n, d, f) => `${n} ${pl(n, 'лист', 'листа', 'листов')}${f ? ' ' + f : ''}${d ? `, редакция ${d}` : ''}`, dl_sheet: 'Скачать лист', dl_file: 'Скачать файл',
-    dsw_work: 'Рабочие чертежи', dsw_src: 'Чертежи здания', s_back: 'Назад', s_page: (i, n) => `стр.\u00a0${i}\u00a0из\u00a0${n}`,
+    dsw_work: 'Рабочие чертежи', dsw_src: 'Чертежи здания', dsw_up: 'Загруженные', dsw_work_s: 'Рабочие', dsw_src_s: 'Здание', dsw_up_s: 'Загруженные', up_n: n => `${n}\u00a0${pl(n, 'файл', 'файла', 'файлов')}`, s_back: 'Назад', s_page: (i, n) => `стр.\u00a0${i}\u00a0из\u00a0${n}`,
     s_n: n => `${n}\u00a0${pl(n, 'чертёж', 'чертежа', 'чертежей')}`, s_all: (n, f) => `${n} ${pl(n, 'чертёж', 'чертежа', 'чертежей')} в ${f} ${f % 10 === 1 && f % 100 !== 11 ? 'папке' : 'папках'}`,
     sheetOf: (i, n) => `Лист ${i} / ${n}`, pdf: 'Скачать PDF', foot: d => `редакция ${d}`, gfoot: n => `${n} визуализаций`,
     install: 'Установить', fs: 'Во весь экран', fsx: 'Выйти из полноэкранного режима',
@@ -52,7 +52,7 @@ const T = {
     noWebgl: 'This browser cannot show 3D (no WebGL). Renders and drawings are in the other tabs.', fail: 'The model did not load. Please reload the page.',
     d_h: 'Working drawings',
     sheets_sub: (n, d, f) => `${n} ${f ? f + ' ' : ''}${n === 1 ? 'sheet' : 'sheets'}${d ? `, revision ${d}` : ''}`, dl_sheet: 'Download sheet', dl_file: 'Download file',
-    dsw_work: 'Working drawings', dsw_src: 'Building drawings', s_back: 'Back', s_page: (i, n) => `page\u00a0${i}\u00a0of\u00a0${n}`,
+    dsw_work: 'Working drawings', dsw_src: 'Building drawings', dsw_up: 'Uploaded', dsw_work_s: 'Working', dsw_src_s: 'Building', dsw_up_s: 'Uploaded', up_n: n => `${n}\u00a0${n === 1 ? 'file' : 'files'}`, s_back: 'Back', s_page: (i, n) => `page\u00a0${i}\u00a0of\u00a0${n}`,
     s_n: n => `${n}\u00a0${n === 1 ? 'drawing' : 'drawings'}`, s_all: (n, f) => `${n} ${n === 1 ? 'drawing' : 'drawings'} in ${f} ${f === 1 ? 'folder' : 'folders'}`,
     sheetOf: (i, n) => `Sheet ${i} / ${n}`, pdf: 'Download PDF', foot: d => `revision ${d}`, gfoot: n => `${n} renders`,
     install: 'Install app', fs: 'Full screen', fsx: 'Exit full screen',
@@ -133,7 +133,7 @@ function tabRow() {                                         // больше тр
   const w = $('t-walk').querySelector('[data-t]'); w.dataset.t = many ? 'tab_walk_s' : 'tab_walk';
 }
 function setTab(name, fromHash) {
-  if (name === 'building') { dmode = 'src'; name = 'drawings'; if (site) buildSheets(); }
+  if (name === 'building' || name === 'uploaded') { dmode = name === 'building' ? 'src' : 'up'; name = 'drawings'; if (site) buildSheets(); }
   if (!tabOn(name)) name = TABS.find(tabOn) || '';               // раздела ещё нет (данные идут) — пустая страница, без ошибки
   const changed = name !== tab;
   if (lb.open) closeLB(changed);                // нажали вкладку при открытом просмотре — назад к галерее
@@ -146,7 +146,7 @@ function setTab(name, fromHash) {
     if (on && changed) { s.classList.remove('in'); void s.offsetWidth; s.classList.add('in'); }
     $('t-' + n).setAttribute('aria-selected', on);
   }
-  if (!fromHash && location.hash !== '#' + name) history.replaceState(null, '', '#' + (name === 'drawings' && dmode === 'src' ? 'building' : name));
+  if (!fromHash && location.hash !== '#' + name) history.replaceState(null, '', '#' + (name === 'drawings' ? DHASH[dmode] : name));
   if (name === 'walk') start3d();
   if (name !== 'walk') requestAnimationFrame(layoutGallery);
 }
@@ -269,10 +269,12 @@ function fitSheets(g, n, ar, caps) {
 }
 function layoutGallery() {                               // у объекта может не быть листов (ALKIRA 22.12: PDF не выпускали)
   if (cards && site && site.views.length) fitGrid($('ggrid'), cards.length, site.views[0].w / site.views[0].h);
-  if (sheetEls && sheetEls.length) fitSheets($('sgrid'), sheetEls.length, sheetEls.ratio, sheetEls.caps);
+  if (dmode === 'up' && upFit) upFit();
+  else if (sheetEls && sheetEls.length) fitSheets($('sgrid'), sheetEls.length, sheetEls.ratio, sheetEls.caps);
 }
 new ResizeObserver(layoutGallery).observe($('ggrid'));
 new ResizeObserver(layoutGallery).observe($('sgrid'));
+new ResizeObserver(layoutGallery).observe($('ulist'));
 function open3d(key) { pendingView = key; if (lb.open) closeLB(true); setTab('walk'); if (walk) { walk.goView(key); pendingView = null; } }
 
 // ------------------------------------------------------------ 3D-прогулка
@@ -366,6 +368,11 @@ function sheetTitle(s, L) {
 let sheetEls = null;
 // чертежи здания от собственника (site.json → source: папки с файлами; Олег 23.12) — второй раздел вкладки «Чертежи»
 let dmode = 'work', fold = -1;
+const DHASH = { work: 'drawings', src: 'building', up: 'uploaded' };
+let upF = [], upFit = null;                                // загруженные чертежи — только с сервера PD, за входом (site.json → data.files; Олег 24.12)
+const dhas = m => !!site && (m === 'work' ? site.sheets.length > 0 : m === 'src' ? srcF().length > 0 : upF.length > 0);
+const dmodes = () => ['work', 'src', 'up'].filter(dhas);
+const narrow = matchMedia('(max-width:900px)');
 const srcF = () => (site && site.source) || [];
 const srcLB = () => fold < 0 ? [] : srcF()[fold].items.filter(x => x.thumb);          // просмотр — только то, что есть картинкой (DWG — скачать)
 const setItems = set => set === 'source' ? srcLB() : site[set];
@@ -377,13 +384,13 @@ function goDraw(mode, f) {                                 // «назад» т�
   if (mode === dmode && f === fold) return;
   const push = f >= 0;
   dmode = mode; fold = f;
-  if (push) history.pushState({ fold: f }, ''); else history.replaceState(null, '', mode === 'src' ? '#building' : '#drawings');
+  if (push) history.pushState({ fold: f }, ''); else history.replaceState(null, '', '#' + DHASH[mode]);
   buildSheets();
 }
 function drawHead() {                                      // переключатель и «Скачать» стоят на местах, меняется только текст между ними
-  const src = srcF().length > 0, on = dmode === 'src', F = fold >= 0 ? srcF()[fold] : null, box = $('dinfo'), info = el('span');
+  const M = dmodes(), src = M.includes('src') || M.includes('up'), up = dmode === 'up', on = dmode === 'src', F = fold >= 0 ? srcF()[fold] : null, box = $('dinfo'), info = el('span');
   $('dsw').hidden = !src; $('d-h').hidden = src;           // разделов нет — вместо переключателя заголовок
-  for (const b of $('dsw').children) { const k = b.dataset.m; b.setAttribute('aria-pressed', k === dmode); dual(b, T.ru['dsw_' + k], T.en['dsw_' + k]); }
+  for (const b of $('dsw').children) { const k = b.dataset.m, q = 'dsw_' + k + (M.length > 2 && narrow.matches ? '_s' : ''); b.hidden = !dhas(k); b.setAttribute('aria-pressed', k === dmode); dual(b, T.ru[q], T.en[q]); }      // три кнопки на телефоне — короткие слова
   box.textContent = '';
   if (F) {
     const b = el('button', 'dback'); b.type = 'button'; b.innerHTML = ICON.back;
@@ -392,9 +399,9 @@ function drawHead() {                                      // переключа
     box.append(b);
   }
   const ymd = s => s.split('.').reverse().join('-'), n = site.sheets.length, d = site.sheets.map(s => s.date || '').sort((a, b) => ymd(a).localeCompare(ymd(b))).pop() || '';   // редакция — по самому свежему листу
-  const sub = L => F ? `${F[L]}, ${T[L].s_n(F.items.length)}` : on ? T[L].s_all(srcF().reduce((a, x) => a + x.items.length, 0), srcF().length) : T[L].sheets_sub(n, d, site.fmt);   // счёт — по листам: сколько плашек, столько и чертежей
+  const sub = L => up ? T[L].up_n(upF.length) : F ? `${F[L]}, ${T[L].s_n(F.items.length)}` : on ? T[L].s_all(srcF().reduce((a, x) => a + x.items.length, 0), srcF().length) : T[L].sheets_sub(n, d, site.fmt);   // счёт — по листам: сколько плашек, столько и чертежей
   dual(info, sub('ru'), sub('en')); box.append(info);
-  const f = F ? F.set : on ? site.source_set : site.pdf, a = $('pdf');       // рабочие — комплект, здание — все чертежи или папка
+  const f = up ? null : F ? F.set : on ? site.source_set : site.pdf, a = $('pdf');       // рабочие — комплект, здание — все чертежи или папка
   a.hidden = !(f && f.file); if (a.hidden) return;
   a.href = f.file; if (f.name) a.setAttribute('download', f.name); else a.setAttribute('download', '');
   a.innerHTML = ICON.dl;
@@ -406,11 +413,13 @@ const code1 = s => String(s).replace(/-/g, '\u2011').replace(/([^,]) /g, '$1\u00
 const capOf = (c, ...t) => t.map(x => ({ c, t: x }));
 function buildSheets() {
   if (!site) return;
-  if (dmode === 'src' && !srcF().length) { dmode = 'work'; fold = -1; }
+  if (!dhas(dmode)) { dmode = dmodes()[0] || 'work'; fold = -1; }
+  $('sgrid').hidden = dmode === 'up'; $('ulist').hidden = dmode !== 'up';
   const key = dmode + fold;
   if (sheetEls && sheetEls.key === key) return;
   drawHead();
   if (dmode === 'src') return buildSource(key);
+  if (dmode === 'up') { sheetEls = Object.assign([], { key }); return layoutGallery(); }
   sheetEls = Object.assign([], { key, ratio: site.sheets.length ? site.sheets[0].w / site.sheets[0].h : 1.41, caps: site.sheets.flatMap(s => capOf(code1(s.code), sheetShort(s, 'ru'), sheetShort(s, 'en'))) });
   const g = $('sgrid'); g.textContent = '';
   site.sheets.forEach((s, i) => {                          // плашка: лист и короткая подпись под ним (код, название)
@@ -458,6 +467,7 @@ function buildSource(key) {                               // папки → фа
   layoutGallery();
 }
 for (const b of $('dsw').children) b.addEventListener('click', () => goDraw(b.dataset.m, -1));
+narrow.addEventListener('change', () => { if (site) drawHead(); });
 
 // ------------------------------------------------------------ просмотр во весь экран: раскрывается из карточки, назад — в неё
 // (колесо, щипок, двойной щелчок — увеличение; перетаскивание — сдвиг; свайп, стрелки и ‹ › — соседний вид)
@@ -712,13 +722,23 @@ setTab(location.hash.slice(1) || 'renders', true);
   applyLang();
   if (tab === 'walk') start3d();
   const D = site.data || {}, work = createWork({ el, dual, icon: ICON });
-  await Promise.all([['plan', D.plan, work.plan], ['fin', D.finance, work.finance]].map(async ([n, url, draw]) => {
-    if (!url) return;
-    try {
-      const r = await fetch(url, { credentials: 'include', cache: 'no-store' }); if (!r.ok) return;      // не вошёл или нет права — кнопки просто нет
-      if (draw($('tab-' + n), await r.json())) $('t-' + n).hidden = false;
-    } catch (e) { console.warn(n, e.message); }
-  }));
+  const get = async (n, url) => {
+    if (!url) return null;
+    try { const r = await fetch(url, { credentials: 'include', cache: 'no-store' }); return r.ok ? await r.json() : null; }      // не вошёл или нет права — кнопки просто нет
+    catch (e) { console.warn(n, e.message); return null; }
+  };
+  const own = u => { try { const x = new URL(u, location.href); return x.origin === location.origin && /^https?:$/.test(x.protocol) ? x.href : ''; } catch (e) { return ''; } };
+  const filesOf = (F, k) => (F && F.folders && F.folders[k] && F.folders[k].files || []).map(x => ({ ...x, url: own(x.url) }));
+  const show = (n, draw, d) => { try { if (draw($('tab-' + n), d)) $('t-' + n).hidden = false; } catch (e) { console.warn(n, e.message); } };
+  const files = get('files', D.files);
+  await Promise.all([
+    get('plan', D.plan).then(d => show('plan', work.plan, d)),
+    Promise.all([get('fin', D.finance), files]).then(([d, F]) => { const up = filesOf(F, 'finance'); show('fin', work.finance, up.length ? { ...d, docs: [...up, ...(d && d.docs || [])] } : d); }),
+    files.then(F => {
+      upF = filesOf(F, 'drawings'); if (!upF.length) return;
+      upFit = work.uploaded($('ulist'), upF); $('t-drawings').hidden = false; buildSheets(); drawHead();
+    })
+  ]);
   tabRow(); applyLang();
-  if (!tabOn(tab) || want !== tab && tabOn(want)) setTab(want, true);
+  if (!tabOn(tab) || want !== tab && tabOn(want) || want === 'uploaded' && dhas('up') && location.hash === '#uploaded') setTab(want, true);
 })();
