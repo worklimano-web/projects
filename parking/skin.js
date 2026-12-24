@@ -17,6 +17,12 @@
     if (b) b.setAttribute('aria-label', skin === 'sand' ? 'Оформление: песочное / Skin: sand' : 'Оформление: морское / Skin: sea');
   }
   paint();
+  // подписи для экранных читалок — на языке страницы (html lang)
+  const EN = { 'Назад': 'Back', 'Вперёд': 'Next', 'Закрыть': 'Close', 'Загрузить': 'Upload', 'Скачать': 'Download', 'Повторить': 'Retry', 'Разделы': 'Sections', 'Вариант': 'Option', 'Проекты': 'Projects', 'План': 'Plan', 'Очистить': 'Clear', 'Установить': 'Install' };
+  const RU = Object.fromEntries(Object.entries(EN).map(([r, e]) => [e, r]));
+  let raf = 0;
+  const aria = () => { raf = 0; const D = root.lang === 'en' ? EN : RU; for (const e of document.querySelectorAll('[aria-label]')) { const x = D[e.getAttribute('aria-label')]; if (x) e.setAttribute('aria-label', x); } };
+  new MutationObserver(() => { raf = raf || requestAnimationFrame(aria); }).observe(root, { attributes: true, attributeFilter: ['lang'], childList: true, subtree: true });
   addEventListener('storage', e => { if (e.key === KEY && BG[e.newValue]) { skin = e.newValue; paint(); } });
   addEventListener('pageshow', e => { if (!e.persisted) return; try { skin = BG[localStorage.getItem(KEY)] ? localStorage.getItem(KEY) : skin; } catch (x) { } paint(); });
   document.addEventListener('click', e => {
