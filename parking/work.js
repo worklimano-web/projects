@@ -12,7 +12,7 @@ const pair = v => v && typeof v === 'object' ? [v.ru ?? v.en ?? '', v.en ?? v.ru
 const day = s => String(s || '').slice(0, 10).split('-').reverse().join('.');
 const month = s => { const [y, m] = String(s || '').split('-'); return m ? [`${MON.ru[m - 1]} ${y}`, `${MON.en[m - 1]} ${y}`] : ['Без срока', 'No date']; };
 const eur = n => { const s = String(Math.abs(Math.round(+n || 0))).replace(/\B(?=(\d{3})+$)/g, '\u00a0'); return (Math.round(+n || 0) < 0 ? '−' : '') + s + '\u00a0€'; };
-const safe = u => { try { const x = new URL(u, location.href); return /^https?:$/.test(x.protocol) ? x.href : ''; } catch { return ''; } };
+const safe = u => { if (typeof u !== 'string' || !u) return ''; try { const x = new URL(u, location.href); return /^https?:$/.test(x.protocol) ? x.href : ''; } catch { return ''; } };       // нет адреса — нет кнопки «Скачать»
 const pl = (n, a, b, c) => n % 10 === 1 && n % 100 !== 11 ? a : n % 10 > 1 && n % 10 < 5 && (n % 100 < 11 || n % 100 > 14) ? b : c;
 
 const size = n => { const mb = n / 1048576, k = Math.max(1, Math.round(n / 1024)), f = x => x < 10 ? x.toFixed(1) : String(Math.round(x)); return mb >= .1 ? [f(mb).replace('.', ',') + '\u00a0МБ', f(mb) + '\u00a0MB'] : [k + '\u00a0КБ', k + '\u00a0KB']; };

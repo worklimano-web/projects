@@ -1,0 +1,797 @@
+{
+ "code": "ALK",
+ "project": {
+  "ru": {
+   "title": "Новый офис ALKIRA",
+   "short": "ALKIRA",
+   "floor": "3 этажа",
+   "hero_kick": "3D-модель · 3-й этаж",
+   "hero_h": "Новый офис <i>ALKIRA</i>",
+   "hero_p": "3 этажа здания ALKIRA. На каждом: открытый офис с ресепшн, офис, кухня, санузлы, серверная и открытая терраса; будущие кабинеты за стеклянными перегородками. Пол — ковровая плитка 50 × 50.",
+   "facts": [
+    {
+     "v": "area",
+     "label": "м² на каждом этаже"
+    },
+    {
+     "v": "39,92",
+     "label": "м² терраса на этаже"
+    }
+   ]
+  },
+  "en": {
+   "title": "ALKIRA new office",
+   "short": "ALKIRA",
+   "floor": "3 floors",
+   "hero_kick": "3D model · 3rd floor",
+   "hero_h": "ALKIRA <i>new office</i>",
+   "hero_p": "3 floors of the ALKIRA building. Each has an open-plan office with reception, an office, kitchen, WCs, server room and an open terrace; future offices behind glass partitions. Floor finish — 50 × 50 carpet tiles.",
+   "facts": [
+    {
+     "v": "area",
+     "label": "m² on each floor"
+    },
+    {
+     "v": "39.92",
+     "label": "m² terrace per floor"
+    }
+   ]
+  }
+ },
+ "start": {
+  "rooms": [
+   301
+  ],
+  "view": "office",
+  "walk": {
+   "pos": [
+    19.8,
+    23.0
+   ],
+   "look": [
+    20.8,
+    12.5
+   ],
+   "look_z": 1.3,
+   "note": "вход в 3D — у лифтового холла, взгляд на открытый офис и косой витраж (координаты как у камер viz.json)"
+  }
+ },
+ "variants": [],
+ "sheets": [
+  {
+   "n": 1,
+   "code": "ALK-A-001",
+   "name": "План 1-го этажа",
+   "title": "План 1-го этажа",
+   "scale": "1:78",
+   "date": "23.12.2026",
+   "kind": "A",
+   "kind_en": "Plan",
+   "file": "sheets/01.webp",
+   "thumb": "sheets/01_t.webp",
+   "pdf": "sheets/01.pdf",
+   "w": 3400,
+   "h": 2405,
+   "floor": 1
+  },
+  {
+   "n": 2,
+   "code": "ALK-A-002",
+   "name": "План 2-го этажа",
+   "title": "План 2-го этажа",
+   "scale": "1:78",
+   "date": "23.12.2026",
+   "kind": "A",
+   "kind_en": "Plan",
+   "file": "sheets/02.webp",
+   "thumb": "sheets/02_t.webp",
+   "pdf": "sheets/02.pdf",
+   "w": 3400,
+   "h": 2405,
+   "floor": 2
+  },
+  {
+   "n": 3,
+   "code": "ALK-A-003",
+   "name": "План 3-го этажа",
+   "title": "План 3-го этажа",
+   "scale": "1:78",
+   "date": "23.12.2026",
+   "kind": "A",
+   "kind_en": "Plan",
+   "file": "sheets/03.webp",
+   "thumb": "sheets/03_t.webp",
+   "pdf": "sheets/03.pdf",
+   "w": 3400,
+   "h": 2405,
+   "floor": 3
+  },
+  {
+   "n": 4,
+   "code": "ALK-A-004",
+   "name": "План 1-го этажа — будущие кабинеты",
+   "title": "План 1-го этажа — будущие кабинеты",
+   "scale": "1:78",
+   "date": "23.12.2026",
+   "kind": "A",
+   "kind_en": "Plan",
+   "file": "sheets/04.webp",
+   "thumb": "sheets/04_t.webp",
+   "pdf": "sheets/04.pdf",
+   "w": 3400,
+   "h": 2405,
+   "floor": 1
+  },
+  {
+   "n": 5,
+   "code": "ALK-A-005",
+   "name": "План 2-го этажа — будущие кабинеты",
+   "title": "План 2-го этажа — будущие кабинеты",
+   "scale": "1:78",
+   "date": "23.12.2026",
+   "kind": "A",
+   "kind_en": "Plan",
+   "file": "sheets/05.webp",
+   "thumb": "sheets/05_t.webp",
+   "pdf": "sheets/05.pdf",
+   "w": 3400,
+   "h": 2405,
+   "floor": 2
+  },
+  {
+   "n": 6,
+   "code": "ALK-A-006",
+   "name": "План 3-го этажа — будущие кабинеты",
+   "title": "План 3-го этажа — будущие кабинеты",
+   "scale": "1:78",
+   "date": "23.12.2026",
+   "kind": "A",
+   "kind_en": "Plan",
+   "file": "sheets/06.webp",
+   "thumb": "sheets/06_t.webp",
+   "pdf": "sheets/06.pdf",
+   "w": 3400,
+   "h": 2405,
+   "floor": 3
+  },
+  {
+   "n": 7,
+   "code": "ALK-F-001",
+   "name": "План укладки ковровой плитки, 1-й этаж",
+   "title": "План укладки ковровой плитки, 1-й этаж",
+   "scale": "1:78",
+   "date": "23.12.2026",
+   "kind": "F",
+   "kind_en": "Floor finish",
+   "file": "sheets/07.webp",
+   "thumb": "sheets/07_t.webp",
+   "pdf": "sheets/07.pdf",
+   "w": 3400,
+   "h": 2405,
+   "floor": 1
+  },
+  {
+   "n": 8,
+   "code": "ALK-F-002",
+   "name": "План укладки ковровой плитки, 2-й этаж",
+   "title": "План укладки ковровой плитки, 2-й этаж",
+   "scale": "1:78",
+   "date": "23.12.2026",
+   "kind": "F",
+   "kind_en": "Floor finish",
+   "file": "sheets/08.webp",
+   "thumb": "sheets/08_t.webp",
+   "pdf": "sheets/08.pdf",
+   "w": 3400,
+   "h": 2405,
+   "floor": 2
+  },
+  {
+   "n": 9,
+   "code": "ALK-F-003",
+   "name": "План укладки ковровой плитки, 3-й этаж",
+   "title": "План укладки ковровой плитки, 3-й этаж",
+   "scale": "1:78",
+   "date": "23.12.2026",
+   "kind": "F",
+   "kind_en": "Floor finish",
+   "file": "sheets/09.webp",
+   "thumb": "sheets/09_t.webp",
+   "pdf": "sheets/09.pdf",
+   "w": 3400,
+   "h": 2405,
+   "floor": 3
+  },
+  {
+   "n": 10,
+   "code": "ALK-P-01",
+   "name": "План 3-го этажа с размерами",
+   "title": "План 3-го этажа с размерами",
+   "scale": "1:100",
+   "date": "23.12.2026",
+   "kind": "P",
+   "kind_en": "Plan",
+   "file": "sheets/10.webp",
+   "thumb": "sheets/10_t.webp",
+   "pdf": "sheets/10.pdf",
+   "w": 3400,
+   "h": 2404,
+   "floor": 3
+  },
+  {
+   "n": 11,
+   "code": "ALK-S-01",
+   "name": "Разрезы 1-1 и 2-2",
+   "title": "Разрезы 1-1 и 2-2",
+   "scale": "1:50, 1:75",
+   "date": "23.12.2026",
+   "kind": "S",
+   "kind_en": "Section",
+   "file": "sheets/11.webp",
+   "thumb": "sheets/11_t.webp",
+   "pdf": "sheets/11.pdf",
+   "w": 3400,
+   "h": 2404,
+   "floor": 3
+  },
+  {
+   "n": 12,
+   "code": "ALK-E-01",
+   "name": "Перегородка ГКЛ 100 у вентшахты — план и развёртки",
+   "title": "Перегородка ГКЛ 100 у вентшахты — план и развёртки",
+   "scale": "1:40",
+   "date": "23.12.2026",
+   "kind": "E",
+   "kind_en": "Wall elevation",
+   "file": "sheets/12.webp",
+   "thumb": "sheets/12_t.webp",
+   "pdf": "sheets/12.pdf",
+   "w": 3400,
+   "h": 2404,
+   "floor": 3
+  }
+ ],
+ "views": [
+  {
+   "key": "office",
+   "ru": "Открытый офис",
+   "en": "Open-plan office",
+   "d_ru": "Ресепшн и рабочая зона: косой витраж, круглые колонны, стеклянные перегородки будущих кабинетов",
+   "d_en": "Reception and work area: slanted glazing, round columns, glass partitions of future offices",
+   "room": 301,
+   "file": "views/office.webp",
+   "thumb": "views/office_t.webp",
+   "w": 1600,
+   "h": 1000
+  },
+  {
+   "key": "cab312",
+   "ru": "Кабинет 312",
+   "en": "Office 312",
+   "d_ru": "Будущий кабинет у косого витража",
+   "d_en": "Future office by the slanted glazing",
+   "room": 312,
+   "file": "views/cab312.webp",
+   "thumb": "views/cab312_t.webp",
+   "w": 1600,
+   "h": 1000
+  },
+  {
+   "key": "office302",
+   "ru": "Офис 302",
+   "en": "Office 302",
+   "d_ru": "Южный витраж от пола до потолка",
+   "d_en": "Floor-to-ceiling south glazing",
+   "room": 302,
+   "file": "views/office302.webp",
+   "thumb": "views/office302_t.webp",
+   "w": 1600,
+   "h": 1000
+  },
+  {
+   "key": "terrace",
+   "ru": "Терраса",
+   "en": "Terrace",
+   "d_ru": "Открытая терраса со стеклянным ограждением",
+   "d_en": "Open terrace with glass balustrade",
+   "room": 308,
+   "file": "views/terrace.webp",
+   "thumb": "views/terrace_t.webp",
+   "w": 1600,
+   "h": 1000
+  },
+  {
+   "key": "office_n",
+   "ru": "Офис — северная сторона",
+   "en": "Office — north side",
+   "d_ru": "Окна северного фасада и ядро здания",
+   "d_en": "North facade windows and the building core",
+   "room": 301,
+   "file": "views/office_n.webp",
+   "thumb": "views/office_n_t.webp",
+   "w": 1600,
+   "h": 1000
+  },
+  {
+   "key": "shaft",
+   "ru": "Помещение у вентшахты",
+   "en": "Room by the shaft",
+   "d_ru": "Перегородка ГКЛ, дверь 900",
+   "d_en": "Drywall partition, 900 door",
+   "file": "views/shaft.webp",
+   "thumb": "views/shaft_t.webp",
+   "w": 1600,
+   "h": 1000
+  },
+  {
+   "key": "cab311",
+   "ru": "Кабинет 311",
+   "en": "Office 311",
+   "d_ru": "Будущий кабинет в северо-западном углу",
+   "d_en": "Future office in the north-west corner",
+   "room": 311,
+   "file": "views/cab311.webp",
+   "thumb": "views/cab311_t.webp",
+   "w": 1600,
+   "h": 1000
+  },
+  {
+   "key": "axo",
+   "ru": "Макет этажа",
+   "en": "Floor model",
+   "d_ru": "3-й этаж сверху, без потолка",
+   "d_en": "3rd floor from above, ceiling removed",
+   "file": "views/axo.webp",
+   "thumb": "views/axo_t.webp",
+   "w": 2400,
+   "h": 1600
+  }
+ ],
+ "pdf": null,
+ "model": true,
+ "fmt": "A3",
+ "data": {},
+ "source": [
+  {
+   "ru": "Планы",
+   "en": "Plans",
+   "up_ru": "",
+   "items": [
+    {
+     "code": "elia elikos",
+     "ru": "Архитектура, цоколь",
+     "en": "Architecture, ground floor",
+     "date": "05.2024",
+     "pdf": "source/01_1.pdf",
+     "name": "ALKIRA Архитектура, цоколь.pdf",
+     "page": 1,
+     "pages": 1,
+     "file": "source/01_1.webp",
+     "thumb": "source/01_1_t.webp",
+     "w": 3400,
+     "h": 2405,
+     "floor": 0
+    },
+    {
+     "code": "elia elikos",
+     "ru": "Архитектура, 1-й этаж",
+     "en": "Architecture, 1st floor",
+     "date": "05.2024",
+     "pdf": "source/01_2.pdf",
+     "name": "ALKIRA Архитектура, 1-й этаж.pdf",
+     "page": 1,
+     "pages": 1,
+     "file": "source/01_2.webp",
+     "thumb": "source/01_2_t.webp",
+     "w": 3400,
+     "h": 2405,
+     "floor": 1
+    },
+    {
+     "code": "elia elikos",
+     "ru": "Архитектура, 2-й этаж",
+     "en": "Architecture, 2nd floor",
+     "date": "05.2024",
+     "pdf": "source/01_3.pdf",
+     "name": "ALKIRA Архитектура, 2-й этаж.pdf",
+     "page": 1,
+     "pages": 1,
+     "file": "source/01_3.webp",
+     "thumb": "source/01_3_t.webp",
+     "w": 3400,
+     "h": 2405,
+     "floor": 2
+    },
+    {
+     "code": "elia elikos",
+     "ru": "Архитектура, 3-й этаж",
+     "en": "Architecture, 3rd floor",
+     "date": "05.2024",
+     "pdf": "source/01_4.pdf",
+     "name": "ALKIRA Архитектура, 3-й этаж.pdf",
+     "page": 1,
+     "pages": 1,
+     "file": "source/01_4.webp",
+     "thumb": "source/01_4_t.webp",
+     "w": 3400,
+     "h": 2405,
+     "floor": 3
+    },
+    {
+     "code": "застройщик",
+     "ru": "План застройщика, 1-й этаж",
+     "en": "Developer's plan, 1st floor",
+     "date": "",
+     "pdf": "source/02.pdf",
+     "name": "ALKIRA план застройщика 1-й этаж.pdf",
+     "page": 1,
+     "pages": 1,
+     "file": "source/02_1.webp",
+     "thumb": "source/02_1_t.webp",
+     "w": 3400,
+     "h": 2404,
+     "floor": 1
+    }
+   ]
+  },
+  {
+   "ru": "Электрика",
+   "en": "Electrical",
+   "up_ru": "Коммуникации",
+   "items": [
+    {
+     "code": "E01A",
+     "ru": "Освещение, 1-й этаж (офис 101)",
+     "en": "Lighting, 1st floor (office 101)",
+     "date": "22.06.2026",
+     "pdf": "source/03.pdf",
+     "name": "ALKIRA E01A Освещение, 1-й этаж (офис 101) 2026-06-22.pdf",
+     "page": 1,
+     "pages": 1,
+     "file": "source/03_1.webp",
+     "thumb": "source/03_1_t.webp",
+     "w": 3400,
+     "h": 2404,
+     "floor": 1
+    },
+    {
+     "code": "E02A",
+     "ru": "Освещение, 2-й этаж (офис 201)",
+     "en": "Lighting, 2nd floor (office 201)",
+     "date": "22.06.2026",
+     "pdf": "source/04.pdf",
+     "name": "ALKIRA E02A Освещение, 2-й этаж (офис 201) 2026-06-22.pdf",
+     "page": 1,
+     "pages": 1,
+     "file": "source/04_1.webp",
+     "thumb": "source/04_1_t.webp",
+     "w": 3400,
+     "h": 2404,
+     "floor": 2
+    },
+    {
+     "code": "E03A",
+     "ru": "Освещение, 3-й этаж (офис 301)",
+     "en": "Lighting, 3rd floor (office 301)",
+     "date": "22.06.2026",
+     "pdf": "source/05.pdf",
+     "name": "ALKIRA E03A Освещение, 3-й этаж (офис 301) 2026-06-22.pdf",
+     "page": 1,
+     "pages": 1,
+     "file": "source/05_1.webp",
+     "thumb": "source/05_1_t.webp",
+     "w": 3400,
+     "h": 2404,
+     "floor": 3
+    },
+    {
+     "code": "E01B",
+     "ru": "Розетки и силовые линии, 1-й этаж (офис 101)",
+     "en": "Sockets and power, 1st floor (office 101)",
+     "date": "22.06.2026",
+     "pdf": "source/06.pdf",
+     "name": "ALKIRA E01B Розетки и силовые линии, 1-й этаж (офис 101) 2026-06-22.pdf",
+     "page": 1,
+     "pages": 1,
+     "file": "source/06_1.webp",
+     "thumb": "source/06_1_t.webp",
+     "w": 3400,
+     "h": 2404,
+     "floor": 1
+    },
+    {
+     "code": "E02B",
+     "ru": "Розетки и силовые линии, 2-й этаж (офис 201)",
+     "en": "Sockets and power, 2nd floor (office 201)",
+     "date": "22.06.2026",
+     "pdf": "source/07.pdf",
+     "name": "ALKIRA E02B Розетки и силовые линии, 2-й этаж (офис 201) 2026-06-22.pdf",
+     "page": 1,
+     "pages": 1,
+     "file": "source/07_1.webp",
+     "thumb": "source/07_1_t.webp",
+     "w": 3400,
+     "h": 2404,
+     "floor": 2
+    },
+    {
+     "code": "E03B",
+     "ru": "Розетки и силовые линии, 3-й этаж (офис 301)",
+     "en": "Sockets and power, 3rd floor (office 301)",
+     "date": "22.06.2026",
+     "pdf": "source/08.pdf",
+     "name": "ALKIRA E03B Розетки и силовые линии, 3-й этаж (офис 301) 2026-06-22.pdf",
+     "page": 1,
+     "pages": 1,
+     "file": "source/08_1.webp",
+     "thumb": "source/08_1_t.webp",
+     "w": 3400,
+     "h": 2404,
+     "floor": 3
+    },
+    {
+     "code": "DB-P101",
+     "ru": "Главный щит, 1-й этаж: однолинейная схема",
+     "en": "Main board, 1st floor: single-line diagram",
+     "date": "16.04.2026",
+     "pdf": "source/09.pdf",
+     "name": "ALKIRA DB-P101 Главный щит, 1-й этаж — однолинейная схема 2026-04-16.pdf",
+     "page": 1,
+     "pages": 1,
+     "file": "source/09_1.webp",
+     "thumb": "source/09_1_t.webp",
+     "w": 2403,
+     "h": 3400,
+     "floor": 1
+    },
+    {
+     "code": "DB-P201",
+     "ru": "Главный щит, 2-й этаж: однолинейная схема",
+     "en": "Main board, 2nd floor: single-line diagram",
+     "date": "16.04.2026",
+     "pdf": "source/10.pdf",
+     "name": "ALKIRA DB-P201 Главный щит, 2-й этаж — однолинейная схема 2026-04-16.pdf",
+     "page": 1,
+     "pages": 1,
+     "file": "source/10_1.webp",
+     "thumb": "source/10_1_t.webp",
+     "w": 2403,
+     "h": 3400,
+     "floor": 2
+    },
+    {
+     "code": "DB-P301",
+     "ru": "Главный щит, 3-й этаж: однолинейная схема",
+     "en": "Main board, 3rd floor: single-line diagram",
+     "date": "16.04.2026",
+     "pdf": "source/11.pdf",
+     "name": "ALKIRA DB-P301 Главный щит, 3-й этаж — однолинейная схема 2026-04-16.pdf",
+     "page": 1,
+     "pages": 1,
+     "file": "source/11_1.webp",
+     "thumb": "source/11_1_t.webp",
+     "w": 2403,
+     "h": 3400,
+     "floor": 3
+    },
+    {
+     "code": "DB-L101",
+     "ru": "Щит освещения, 1-й этаж: однолинейная схема",
+     "en": "Lighting board, 1st floor: single-line diagram",
+     "date": "16.04.2026",
+     "pdf": "source/12.pdf",
+     "name": "ALKIRA DB-L101 Щит освещения, 1-й этаж — однолинейная схема 2026-04-16.pdf",
+     "page": 1,
+     "pages": 1,
+     "file": "source/12_1.webp",
+     "thumb": "source/12_1_t.webp",
+     "w": 3400,
+     "h": 2407,
+     "floor": 1
+    },
+    {
+     "code": "DB-L201",
+     "ru": "Щит освещения, 2-й этаж: однолинейная схема",
+     "en": "Lighting board, 2nd floor: single-line diagram",
+     "date": "16.04.2026",
+     "pdf": "source/13.pdf",
+     "name": "ALKIRA DB-L201 Щит освещения, 2-й этаж — однолинейная схема 2026-04-16.pdf",
+     "page": 1,
+     "pages": 1,
+     "file": "source/13_1.webp",
+     "thumb": "source/13_1_t.webp",
+     "w": 3400,
+     "h": 2407,
+     "floor": 2
+    },
+    {
+     "code": "DB-L301",
+     "ru": "Щит освещения, 3-й этаж: однолинейная схема",
+     "en": "Lighting board, 3rd floor: single-line diagram",
+     "date": "16.04.2026",
+     "pdf": "source/14.pdf",
+     "name": "ALKIRA DB-L301 Щит освещения, 3-й этаж — однолинейная схема 2026-04-16.pdf",
+     "page": 1,
+     "pages": 1,
+     "file": "source/14_1.webp",
+     "thumb": "source/14_1_t.webp",
+     "w": 3400,
+     "h": 2407,
+     "floor": 3
+    },
+    {
+     "code": "E01 DWG",
+     "ru": "Электрика в AutoCAD, 1-й этаж: свет и розетки",
+     "en": "Electrical in AutoCAD, 1st floor: lighting and sockets",
+     "date": "",
+     "pdf": "source/15.dwg",
+     "name": "ALKIRA E01 Электрика в AutoCAD, 1-й этаж — свет и розетки.dwg",
+     "floor": 1
+    },
+    {
+     "code": "E02 DWG",
+     "ru": "Электрика в AutoCAD, 2-й этаж: свет и розетки",
+     "en": "Electrical in AutoCAD, 2nd floor: lighting and sockets",
+     "date": "",
+     "pdf": "source/16.dwg",
+     "name": "ALKIRA E02 Электрика в AutoCAD, 2-й этаж — свет и розетки.dwg",
+     "floor": 2
+    },
+    {
+     "code": "E03 DWG",
+     "ru": "Электрика в AutoCAD, 3-й этаж: свет и розетки",
+     "en": "Electrical in AutoCAD, 3rd floor: lighting and sockets",
+     "date": "",
+     "pdf": "source/17.dwg",
+     "name": "ALKIRA E03 Электрика в AutoCAD, 3-й этаж — свет и розетки.dwg",
+     "floor": 3
+    }
+   ]
+  },
+  {
+   "ru": "Кондиционеры и вентиляция",
+   "en": "Air conditioning and ventilation",
+   "up_ru": "Коммуникации",
+   "items": [
+    {
+     "code": "M-03",
+     "ru": "Кондиционеры, 1-й этаж (офис 101)",
+     "en": "Air conditioning, 1st floor (office 101)",
+     "date": "09.2026",
+     "pdf": "source/18.pdf",
+     "name": "ALKIRA M-03 Кондиционеры, 1-й этаж (офис 101) 2026-09.pdf",
+     "page": 1,
+     "pages": 1,
+     "file": "source/18_1.webp",
+     "thumb": "source/18_1_t.webp",
+     "w": 3400,
+     "h": 2405,
+     "floor": 1
+    },
+    {
+     "code": "M-04",
+     "ru": "Кондиционеры, 2-й этаж (офис 201)",
+     "en": "Air conditioning, 2nd floor (office 201)",
+     "date": "09.2026",
+     "pdf": "source/19.pdf",
+     "name": "ALKIRA M-04 Кондиционеры, 2-й этаж (офис 201) 2026-09.pdf",
+     "page": 1,
+     "pages": 1,
+     "file": "source/19_1.webp",
+     "thumb": "source/19_1_t.webp",
+     "w": 3400,
+     "h": 2405,
+     "floor": 2
+    },
+    {
+     "code": "M-05",
+     "ru": "Кондиционеры, 3-й этаж (офис 301)",
+     "en": "Air conditioning, 3rd floor (office 301)",
+     "date": "09.2026",
+     "pdf": "source/20.pdf",
+     "name": "ALKIRA M-05 Кондиционеры, 3-й этаж (офис 301) 2026-09.pdf",
+     "page": 1,
+     "pages": 1,
+     "file": "source/20_1.webp",
+     "thumb": "source/20_1_t.webp",
+     "w": 3400,
+     "h": 2405,
+     "floor": 3
+    },
+    {
+     "code": "M-03 HVAC",
+     "ru": "Воздуховоды вентиляции, типовой этаж (офисы 101, 201, 301)",
+     "en": "Ventilation ducts, typical floor (offices 101, 201, 301)",
+     "date": "",
+     "pdf": "source/21.pdf",
+     "name": "ALKIRA M-03 Воздуховоды вентиляции, типовой этаж (офисы 101, 201, 301).pdf",
+     "page": 1,
+     "pages": 2,
+     "file": "source/21_1.webp",
+     "thumb": "source/21_1_t.webp",
+     "w": 3400,
+     "h": 2402,
+     "floor": 0
+    },
+    {
+     "code": "M-03 HVAC",
+     "ru": "Воздуховоды вентиляции, типовой этаж (офисы 101, 201, 301)",
+     "en": "Ventilation ducts, typical floor (offices 101, 201, 301)",
+     "date": "",
+     "pdf": "source/21.pdf",
+     "name": "ALKIRA M-03 Воздуховоды вентиляции, типовой этаж (офисы 101, 201, 301).pdf",
+     "page": 2,
+     "pages": 2,
+     "file": "source/21_2.webp",
+     "thumb": "source/21_2_t.webp",
+     "w": 3400,
+     "h": 2402,
+     "floor": 0
+    }
+   ]
+  }
+ ],
+ "source_set": null,
+ "floors": [
+  {
+   "n": 1,
+   "ru": "1-й этаж",
+   "en": "1st floor",
+   "work": {
+    "file": "sheets/floor1.pdf",
+    "name": "ALKIRA рабочие чертежи — 1-й этаж.pdf",
+    "mb": 0.3
+   },
+   "src": {
+    "file": "source/set1.pdf",
+    "name": "ALKIRA чертежи здания — 1-й этаж.pdf",
+    "mb": 1.5
+   }
+  },
+  {
+   "n": 2,
+   "ru": "2-й этаж",
+   "en": "2nd floor",
+   "work": {
+    "file": "sheets/floor2.pdf",
+    "name": "ALKIRA рабочие чертежи — 2-й этаж.pdf",
+    "mb": 0.3
+   },
+   "src": {
+    "file": "source/set2.pdf",
+    "name": "ALKIRA чертежи здания — 2-й этаж.pdf",
+    "mb": 1.3
+   }
+  },
+  {
+   "n": 3,
+   "ru": "3-й этаж",
+   "en": "3rd floor",
+   "work": {
+    "file": "sheets/floor3.pdf",
+    "name": "ALKIRA рабочие чертежи — 3-й этаж.pdf",
+    "mb": 1.8
+   },
+   "src": {
+    "file": "source/set3.pdf",
+    "name": "ALKIRA чертежи здания — 3-й этаж.pdf",
+    "mb": 1.3
+   }
+  },
+  {
+   "n": 0,
+   "ru": "Общие",
+   "en": "General",
+   "work": null,
+   "src": {
+    "file": "source/set0.pdf",
+    "name": "ALKIRA чертежи здания — Общие.pdf",
+    "mb": 2.2
+   }
+  }
+ ],
+ "has": {
+  "lights": false,
+  "booths": false
+ }
+}
