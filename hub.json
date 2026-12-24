@@ -1,1 +1,481 @@
-{"ver": "202612231624", "url": "https://projects.prime1.cy/", "updated": "23.12.2026", "projects": [{"slug": "medcentr", "code": "MDR", "url": "https://medcentr.prime1.cy/", "year": 2026, "updated": "23.12.2026", "title": {"ru": "Реконструкция медцентра", "en": "Medical centre reconstruction"}, "h": {"ru": "Реконструкция медцентра", "en": "Medical centre reconstruction"}, "floor": {"ru": "1-й этаж", "en": "1st floor"}, "desc": {"ru": "Перепланировка офиса под клинику: кабинеты врачей, процедурная, лаунж со стальной стеной, кухня и Zoom-кабинки.", "en": "An office floor refitted into a clinic: doctors’ rooms, a treatment room, a lounge with a brushed-steel wall, a kitchen and Zoom booths."}, "kind": {"ru": "Клиника", "en": "Clinic"}, "status": {"ru": "Проект интерьера", "en": "Interior design"}, "place": {}, "tags": {"ru": ["медцентр", "клиника", "интерьер", "перепланировка", "стеклянные перегородки", "ГКЛ", "мебель", "свет"], "en": ["medical centre", "clinic", "interior", "replanning", "glass partitions", "drywall", "furniture", "lighting"]}, "links": [{"ru": "Вариант 2", "en": "Option 2", "href": "https://medcentr.prime1.cy/v2/"}], "area": 268.46, "facts": [{"v": "268", "ru": "м² клиники", "en": "m² clinic"}, {"v": "5", "ru": "кабинетов", "en": "medical rooms"}], "n_views": 13, "n_sheets": 12, "cover": "lounge", "hero": ["lounge", "kitchen", "hall_lounge"], "views": [{"key": "lounge", "ru": "Лаунж", "en": "Lounge", "d_ru": "Стена из шлифованной стали, модульный диван, кресла и оливы в белых кашпо", "d_en": "Brushed-steel wall, modular sofa, armchairs and olive trees in white planters", "l": "img/medcentr/lounge_l.webp", "m": "img/medcentr/lounge_m.webp", "t": "img/medcentr/lounge_t.webp"}, {"key": "hall_lounge", "ru": "Холл и лаунж", "en": "Hall and lounge", "d_ru": "Холл клиники: лаунж у стальной стены, кухня вдоль ядра, матовые перегородки в чёрных рамах", "d_en": "Clinic hall: lounge by the steel wall, kitchen along the core, frosted partitions in black frames", "l": "img/medcentr/hall_lounge_l.webp", "m": "img/medcentr/hall_lounge_m.webp", "t": "img/medcentr/hall_lounge_t.webp"}, {"key": "kitchen", "ru": "Кухня", "en": "Kitchen", "d_ru": "Белые шкафы до потолка и стальная ниша с подсветкой", "d_en": "Floor-to-ceiling white cabinets and a lit brushed-steel niche", "l": "img/medcentr/kitchen_l.webp", "m": "img/medcentr/kitchen_m.webp", "t": "img/medcentr/kitchen_t.webp"}, {"key": "booths_lounge", "ru": "Zoom-кабинки", "en": "Zoom booths", "d_ru": "Две одноместные кабинки для видеозвонков у фасада, рядом с лаунжем; отделка тёмно-серая", "d_en": "Two single video-call booths by the façade, next to the lounge; dark grey finish", "l": "img/medcentr/booths_lounge_l.webp", "m": "img/medcentr/booths_lounge_m.webp", "t": "img/medcentr/booths_lounge_t.webp"}, {"key": "booths", "ru": "Zoom-кабинки вблизи", "en": "Zoom booths close-up", "d_ru": "Тёмная отделка, внутри войлок, столешница сбоку, офисное кресло и свет; подсветка двери: красная — занята, зелёная — свободна", "d_en": "Dark finish, felt lining, side desk, office chair and light; door light: red — occupied, green — free", "l": "img/medcentr/booths_l.webp", "m": "img/medcentr/booths_m.webp", "t": "img/medcentr/booths_t.webp"}, {"key": "hall_right", "ru": "Холл — вид вправо", "en": "Hall — looking right", "d_ru": "Кухня и перегородка Физиотерапевта: матовое стекло, стеклянная дверь; фальшпол 600 × 600", "d_en": "Kitchen and the physiotherapy partition: frosted glass, glass door; raised floor 600 × 600", "l": "img/medcentr/hall_right_l.webp", "m": "img/medcentr/hall_right_m.webp", "t": "img/medcentr/hall_right_t.webp"}, {"key": "hall_left", "ru": "Холл — вид влево", "en": "Hall — looking left", "d_ru": "Матовые стеклянные перегородки в чёрных рамах, слева — Zoom-кабинки", "d_en": "Frosted glass partitions in black frames, Zoom booths on the left", "l": "img/medcentr/hall_left_l.webp", "m": "img/medcentr/hall_left_m.webp", "t": "img/medcentr/hall_left_t.webp"}, {"key": "corridor", "ru": "Проход к Процедурной", "en": "Passage to the treatment room", "d_ru": "Перегородка с дверью между холлом и коридором к Процедурной и Терапевту", "d_en": "Partition with a door between the hall and the corridor to the treatment room and the therapist", "l": "img/medcentr/corridor_l.webp", "m": "img/medcentr/corridor_m.webp", "t": "img/medcentr/corridor_t.webp"}, {"key": "gyn", "ru": "Гинеколог", "en": "Gynecologist", "d_ru": "Гинекологическое кресло за ширмой, рабочее место врача, кушетка и шкафы", "d_en": "Gynecological chair behind a screen, doctor’s desk, couch and cabinets", "l": "img/medcentr/gyn_l.webp", "m": "img/medcentr/gyn_m.webp", "t": "img/medcentr/gyn_t.webp"}, {"key": "physio", "ru": "Физиотерапевт", "en": "Physiotherapist", "d_ru": "Три стола физиотерапии с ширмами и аппаратами, рабочее место врача", "d_en": "Three physiotherapy tables with screens and devices, doctor’s desk", "l": "img/medcentr/physio_l.webp", "m": "img/medcentr/physio_m.webp", "t": "img/medcentr/physio_t.webp"}, {"key": "ter1", "ru": "Терапевт", "en": "Therapist", "d_ru": "Рабочее место у окна, кушетка за ширмой, мойка и шкаф", "d_en": "Desk by the window, couch behind a screen, sink and cabinet", "l": "img/medcentr/ter1_l.webp", "m": "img/medcentr/ter1_m.webp", "t": "img/medcentr/ter1_t.webp"}, {"key": "ter2", "ru": "Терапевт 2", "en": "Therapist 2", "d_ru": "Рабочее место, кушетка за ширмой, шкаф и мойка", "d_en": "Desk, couch behind a screen, cabinet and sink", "l": "img/medcentr/ter2_l.webp", "m": "img/medcentr/ter2_m.webp", "t": "img/medcentr/ter2_t.webp"}, {"key": "proc", "ru": "Процедурная", "en": "Treatment room", "d_ru": "Кушетка, процедурные столики, шкафы; в окне — стальная связь здания", "d_en": "Couch, treatment trolleys, cabinets; the building’s steel bracing in the window", "l": "img/medcentr/proc_l.webp", "m": "img/medcentr/proc_m.webp", "t": "img/medcentr/proc_t.webp"}]}, {"slug": "alkira", "code": "ALK", "url": "https://alkira.prime1.cy/", "year": 2026, "updated": "23.12.2026", "title": {"ru": "Новый офис ALKIRA", "en": "ALKIRA new office"}, "h": {"ru": "Новый офис ALKIRA", "en": "ALKIRA new office"}, "floor": {"ru": "3-й этаж", "en": "3rd floor"}, "desc": {"ru": "3-й этаж здания ALKIRA: открытый офис с ресепшн, офис, кухня, санузлы, серверная и открытая терраса; будущие кабинеты за стеклянными перегородками и помещение у вентшахты. Пол — ковровая плитка 50 × 50.", "en": "3rd floor of the ALKIRA building: open-plan office with reception, an office, kitchen, WCs, server room and an open terrace; future offices behind glass partitions and a room by the ventilation shaft. Floor — 50 × 50 carpet tiles."}, "kind": {"ru": "Офис", "en": "Office"}, "status": {"ru": "3D-модель и рабочие чертежи", "en": "3D model and working drawings"}, "place": {"ru": "Agios Athanasios, Лимассол", "en": "Agios Athanasios, Limassol"}, "tags": {"ru": ["офис", "ковровая плитка", "стеклянные перегородки", "ГКЛ", "терраса", "витраж", "Лимассол"], "en": ["office", "carpet tiles", "glass partitions", "drywall", "terrace", "curtain wall", "Limassol"]}, "links": [], "area": 141.67, "facts": [{"v": "142", "ru": "м² в помещениях", "en": "m² indoors"}, {"v": "39,92", "ru": "м² терраса", "en": "m² terrace"}], "n_views": 8, "n_sheets": 12, "cover": "office", "hero": ["office", "terrace", "axo"], "views": [{"key": "office", "ru": "Открытый офис", "en": "Open-plan office", "d_ru": "Ресепшн и рабочая зона: косой витраж, круглые колонны, стеклянные перегородки будущих кабинетов", "d_en": "Reception and work area: slanted glazing, round columns, glass partitions of future offices", "l": "img/alkira/office_l.webp", "m": "img/alkira/office_m.webp", "t": "img/alkira/office_t.webp"}, {"key": "cab312", "ru": "Кабинет 312", "en": "Office 312", "d_ru": "Будущий кабинет у косого витража", "d_en": "Future office by the slanted glazing", "l": "img/alkira/cab312_l.webp", "m": "img/alkira/cab312_m.webp", "t": "img/alkira/cab312_t.webp"}, {"key": "office302", "ru": "Офис 302", "en": "Office 302", "d_ru": "Южный витраж от пола до потолка", "d_en": "Floor-to-ceiling south glazing", "l": "img/alkira/office302_l.webp", "m": "img/alkira/office302_m.webp", "t": "img/alkira/office302_t.webp"}, {"key": "terrace", "ru": "Терраса", "en": "Terrace", "d_ru": "Открытая терраса со стеклянным ограждением", "d_en": "Open terrace with glass balustrade", "l": "img/alkira/terrace_l.webp", "m": "img/alkira/terrace_m.webp", "t": "img/alkira/terrace_t.webp"}, {"key": "office_n", "ru": "Офис — северная сторона", "en": "Office — north side", "d_ru": "Окна северного фасада и ядро здания", "d_en": "North facade windows and the building core", "l": "img/alkira/office_n_l.webp", "m": "img/alkira/office_n_m.webp", "t": "img/alkira/office_n_t.webp"}, {"key": "oleg", "ru": "Помещение у вентшахты", "en": "Room by the shaft", "d_ru": "Перегородка ГКЛ, дверь 900", "d_en": "Drywall partition, 900 door", "l": "img/alkira/oleg_l.webp", "m": "img/alkira/oleg_m.webp", "t": "img/alkira/oleg_t.webp"}, {"key": "cab311", "ru": "Кабинет 311", "en": "Office 311", "d_ru": "Будущий кабинет в северо-западном углу", "d_en": "Future office in the north-west corner", "l": "img/alkira/cab311_l.webp", "m": "img/alkira/cab311_m.webp", "t": "img/alkira/cab311_t.webp"}, {"key": "axo", "ru": "Макет этажа", "en": "Floor model", "d_ru": "3-й этаж сверху, без потолка", "d_en": "3rd floor from above, ceiling removed", "l": "img/alkira/axo_l.webp", "m": "img/alkira/axo_m.webp", "t": "img/alkira/axo_t.webp"}]}, {"slug": "parking", "code": "PAC", "url": "parking/", "year": 2026, "updated": "14.12.2026", "title": {"ru": "Кондиционирование паркинга", "en": "Car park air conditioning"}, "h": {"ru": "Кондиционирование паркинга", "en": "Car park air conditioning"}, "floor": {"ru": "Паркинг", "en": "Car park"}, "desc": {"ru": "Электропитание кондиционеров паркинга: план трасс, схемы трёх щитов, подключение блоков.", "en": "Power supply of the car park air conditioning: cable routes, three panel diagrams, unit wiring."}, "kind": {"ru": "Технический проект", "en": "Technical project"}, "status": {}, "place": {}, "tags": {"ru": ["паркинг", "кондиционеры", "электрика", "щиты"], "en": ["car park", "air conditioning", "electrical", "panels"]}, "links": [], "area": 0, "facts": [], "n_views": 0, "n_sheets": 5, "cover": "s1", "hero": [], "views": [{"key": "s1", "ru": "План щитов и трасс", "en": "Panels and cable routes", "d_ru": "", "d_en": "", "l": "img/parking/s1_l.webp", "m": "img/parking/s1_m.webp", "t": "img/parking/s1_t.webp"}, {"key": "s2", "ru": "Щит MDB-AC-1", "en": "Panel MDB-AC-1", "d_ru": "", "d_en": "", "l": "img/parking/s2_l.webp", "m": "img/parking/s2_m.webp", "t": "img/parking/s2_t.webp"}, {"key": "s3", "ru": "Щит MDB-AC-2", "en": "Panel MDB-AC-2", "d_ru": "", "d_en": "", "l": "img/parking/s3_l.webp", "m": "img/parking/s3_m.webp", "t": "img/parking/s3_t.webp"}, {"key": "s4", "ru": "Щит MDB-AC-3", "en": "Panel MDB-AC-3", "d_ru": "", "d_en": "", "l": "img/parking/s4_l.webp", "m": "img/parking/s4_m.webp", "t": "img/parking/s4_t.webp"}, {"key": "s5", "ru": "Подключение линии C1.4", "en": "Line C1.4 wiring", "d_ru": "", "d_en": "", "l": "img/parking/s5_l.webp", "m": "img/parking/s5_m.webp", "t": "img/parking/s5_t.webp"}]}], "slides": [{"p": "medcentr", "v": "lounge"}, {"p": "alkira", "v": "office"}, {"p": "medcentr", "v": "kitchen"}, {"p": "alkira", "v": "terrace"}, {"p": "medcentr", "v": "hall_lounge"}, {"p": "alkira", "v": "axo"}]}
+{
+ "ver": "202612231624",
+ "updated": "23.12.2026",
+ "projects": [
+  {
+   "slug": "medcentr",
+   "code": "MDR",
+   "url": "https://medcentr.prime1.cy/",
+   "year": 2026,
+   "updated": "23.12.2026",
+   "title": {
+    "ru": "Реконструкция медцентра",
+    "en": "Medical centre reconstruction"
+   },
+   "h": {
+    "ru": "Реконструкция медцентра",
+    "en": "Medical centre reconstruction"
+   },
+   "floor": {
+    "ru": "1-й этаж",
+    "en": "1st floor"
+   },
+   "desc": {
+    "ru": "Перепланировка офиса под клинику: кабинеты врачей, процедурная, лаунж со стальной стеной, кухня и Zoom-кабинки.",
+    "en": "An office floor refitted into a clinic: doctors’ rooms, a treatment room, a lounge with a brushed-steel wall, a kitchen and Zoom booths."
+   },
+   "kind": {
+    "ru": "Клиника",
+    "en": "Clinic"
+   },
+   "status": {
+    "ru": "Проект интерьера",
+    "en": "Interior design"
+   },
+   "place": {},
+   "tags": {
+    "ru": [
+     "медцентр",
+     "клиника",
+     "интерьер",
+     "перепланировка",
+     "стеклянные перегородки",
+     "ГКЛ",
+     "мебель",
+     "свет"
+    ],
+    "en": [
+     "medical centre",
+     "clinic",
+     "interior",
+     "replanning",
+     "glass partitions",
+     "drywall",
+     "furniture",
+     "lighting"
+    ]
+   },
+   "links": [
+    {
+     "ru": "Вариант 2",
+     "en": "Option 2",
+     "href": "https://medcentr.prime1.cy/v2/"
+    }
+   ],
+   "area": 268.46,
+   "facts": [
+    {
+     "v": "268",
+     "ru": "м² клиники",
+     "en": "m² clinic"
+    },
+    {
+     "v": "5",
+     "ru": "кабинетов",
+     "en": "medical rooms"
+    }
+   ],
+   "n_views": 13,
+   "n_sheets": 12,
+   "cover": "lounge",
+   "hero": [
+    "lounge",
+    "kitchen",
+    "hall_lounge"
+   ],
+   "views": [
+    {
+     "key": "lounge",
+     "ru": "Лаунж",
+     "en": "Lounge",
+     "d_ru": "Стена из шлифованной стали, модульный диван, кресла и оливы в белых кашпо",
+     "d_en": "Brushed-steel wall, modular sofa, armchairs and olive trees in white planters",
+     "l": "img/medcentr/lounge_l.webp",
+     "m": "img/medcentr/lounge_m.webp",
+     "t": "img/medcentr/lounge_t.webp"
+    },
+    {
+     "key": "hall_lounge",
+     "ru": "Холл и лаунж",
+     "en": "Hall and lounge",
+     "d_ru": "Холл клиники: лаунж у стальной стены, кухня вдоль ядра, матовые перегородки в чёрных рамах",
+     "d_en": "Clinic hall: lounge by the steel wall, kitchen along the core, frosted partitions in black frames",
+     "l": "img/medcentr/hall_lounge_l.webp",
+     "m": "img/medcentr/hall_lounge_m.webp",
+     "t": "img/medcentr/hall_lounge_t.webp"
+    },
+    {
+     "key": "kitchen",
+     "ru": "Кухня",
+     "en": "Kitchen",
+     "d_ru": "Белые шкафы до потолка и стальная ниша с подсветкой",
+     "d_en": "Floor-to-ceiling white cabinets and a lit brushed-steel niche",
+     "l": "img/medcentr/kitchen_l.webp",
+     "m": "img/medcentr/kitchen_m.webp",
+     "t": "img/medcentr/kitchen_t.webp"
+    },
+    {
+     "key": "booths_lounge",
+     "ru": "Zoom-кабинки",
+     "en": "Zoom booths",
+     "d_ru": "Две одноместные кабинки для видеозвонков у фасада, рядом с лаунжем; отделка тёмно-серая",
+     "d_en": "Two single video-call booths by the façade, next to the lounge; dark grey finish",
+     "l": "img/medcentr/booths_lounge_l.webp",
+     "m": "img/medcentr/booths_lounge_m.webp",
+     "t": "img/medcentr/booths_lounge_t.webp"
+    },
+    {
+     "key": "booths",
+     "ru": "Zoom-кабинки вблизи",
+     "en": "Zoom booths close-up",
+     "d_ru": "Тёмная отделка, внутри войлок, столешница сбоку, офисное кресло и свет; подсветка двери: красная — занята, зелёная — свободна",
+     "d_en": "Dark finish, felt lining, side desk, office chair and light; door light: red — occupied, green — free",
+     "l": "img/medcentr/booths_l.webp",
+     "m": "img/medcentr/booths_m.webp",
+     "t": "img/medcentr/booths_t.webp"
+    },
+    {
+     "key": "hall_right",
+     "ru": "Холл — вид вправо",
+     "en": "Hall — looking right",
+     "d_ru": "Кухня и перегородка Физиотерапевта: матовое стекло, стеклянная дверь; фальшпол 600 × 600",
+     "d_en": "Kitchen and the physiotherapy partition: frosted glass, glass door; raised floor 600 × 600",
+     "l": "img/medcentr/hall_right_l.webp",
+     "m": "img/medcentr/hall_right_m.webp",
+     "t": "img/medcentr/hall_right_t.webp"
+    },
+    {
+     "key": "hall_left",
+     "ru": "Холл — вид влево",
+     "en": "Hall — looking left",
+     "d_ru": "Матовые стеклянные перегородки в чёрных рамах, слева — Zoom-кабинки",
+     "d_en": "Frosted glass partitions in black frames, Zoom booths on the left",
+     "l": "img/medcentr/hall_left_l.webp",
+     "m": "img/medcentr/hall_left_m.webp",
+     "t": "img/medcentr/hall_left_t.webp"
+    },
+    {
+     "key": "corridor",
+     "ru": "Проход к Процедурной",
+     "en": "Passage to the treatment room",
+     "d_ru": "Перегородка с дверью между холлом и коридором к Процедурной и Терапевту",
+     "d_en": "Partition with a door between the hall and the corridor to the treatment room and the therapist",
+     "l": "img/medcentr/corridor_l.webp",
+     "m": "img/medcentr/corridor_m.webp",
+     "t": "img/medcentr/corridor_t.webp"
+    },
+    {
+     "key": "gyn",
+     "ru": "Гинеколог",
+     "en": "Gynecologist",
+     "d_ru": "Гинекологическое кресло за ширмой, рабочее место врача, кушетка и шкафы",
+     "d_en": "Gynecological chair behind a screen, doctor’s desk, couch and cabinets",
+     "l": "img/medcentr/gyn_l.webp",
+     "m": "img/medcentr/gyn_m.webp",
+     "t": "img/medcentr/gyn_t.webp"
+    },
+    {
+     "key": "physio",
+     "ru": "Физиотерапевт",
+     "en": "Physiotherapist",
+     "d_ru": "Три стола физиотерапии с ширмами и аппаратами, рабочее место врача",
+     "d_en": "Three physiotherapy tables with screens and devices, doctor’s desk",
+     "l": "img/medcentr/physio_l.webp",
+     "m": "img/medcentr/physio_m.webp",
+     "t": "img/medcentr/physio_t.webp"
+    },
+    {
+     "key": "ter1",
+     "ru": "Терапевт",
+     "en": "Therapist",
+     "d_ru": "Рабочее место у окна, кушетка за ширмой, мойка и шкаф",
+     "d_en": "Desk by the window, couch behind a screen, sink and cabinet",
+     "l": "img/medcentr/ter1_l.webp",
+     "m": "img/medcentr/ter1_m.webp",
+     "t": "img/medcentr/ter1_t.webp"
+    },
+    {
+     "key": "ter2",
+     "ru": "Терапевт 2",
+     "en": "Therapist 2",
+     "d_ru": "Рабочее место, кушетка за ширмой, шкаф и мойка",
+     "d_en": "Desk, couch behind a screen, cabinet and sink",
+     "l": "img/medcentr/ter2_l.webp",
+     "m": "img/medcentr/ter2_m.webp",
+     "t": "img/medcentr/ter2_t.webp"
+    },
+    {
+     "key": "proc",
+     "ru": "Процедурная",
+     "en": "Treatment room",
+     "d_ru": "Кушетка, процедурные столики, шкафы; в окне — стальная связь здания",
+     "d_en": "Couch, treatment trolleys, cabinets; the building’s steel bracing in the window",
+     "l": "img/medcentr/proc_l.webp",
+     "m": "img/medcentr/proc_m.webp",
+     "t": "img/medcentr/proc_t.webp"
+    }
+   ]
+  },
+  {
+   "slug": "alkira",
+   "code": "ALK",
+   "url": "alkira/",
+   "year": 2026,
+   "updated": "24.12.2026",
+   "title": {
+    "ru": "Новый офис ALKIRA",
+    "en": "ALKIRA new office"
+   },
+   "h": {
+    "ru": "Новый офис ALKIRA",
+    "en": "ALKIRA new office"
+   },
+   "floor": {
+    "ru": "3 этажа",
+    "en": "3 floors"
+   },
+   "desc": {
+    "ru": "3 этажа здания ALKIRA. На каждом: открытый офис с ресепшн, офис, кухня, санузлы, серверная и открытая терраса; будущие кабинеты за стеклянными перегородками. Пол — ковровая плитка 50 × 50.",
+    "en": "3 floors of the ALKIRA building. Each has an open-plan office with reception, an office, kitchen, WCs, server room and an open terrace; future offices behind glass partitions. Floor finish — 50 × 50 carpet tiles."
+   },
+   "kind": {
+    "ru": "Офис",
+    "en": "Office"
+   },
+   "status": {
+    "ru": "3D-модель и рабочие чертежи",
+    "en": "3D model and working drawings"
+   },
+   "place": {
+    "ru": "Agios Athanasios, Лимассол",
+    "en": "Agios Athanasios, Limassol"
+   },
+   "tags": {
+    "ru": [
+     "офис",
+     "ковровая плитка",
+     "стеклянные перегородки",
+     "ГКЛ",
+     "терраса",
+     "витраж",
+     "Лимассол"
+    ],
+    "en": [
+     "office",
+     "carpet tiles",
+     "glass partitions",
+     "drywall",
+     "terrace",
+     "curtain wall",
+     "Limassol"
+    ]
+   },
+   "links": [],
+   "area": 141.67,
+   "facts": [
+    {
+     "v": "142",
+     "ru": "м² на каждом этаже",
+     "en": "m² on each floor"
+    },
+    {
+     "v": "39,92",
+     "ru": "м² терраса на этаже",
+     "en": "m² terrace per floor"
+    }
+   ],
+   "n_views": 8,
+   "n_sheets": 37,
+   "cover": "office",
+   "hero": [
+    "office",
+    "terrace",
+    "axo"
+   ],
+   "views": [
+    {
+     "key": "office",
+     "ru": "Открытый офис",
+     "en": "Open-plan office",
+     "d_ru": "Ресепшн и рабочая зона: косой витраж, круглые колонны, стеклянные перегородки будущих кабинетов",
+     "d_en": "Reception and work area: slanted glazing, round columns, glass partitions of future offices",
+     "l": "img/alkira/office_l.webp",
+     "m": "img/alkira/office_m.webp",
+     "t": "img/alkira/office_t.webp"
+    },
+    {
+     "key": "cab312",
+     "ru": "Кабинет 312",
+     "en": "Office 312",
+     "d_ru": "Будущий кабинет у косого витража",
+     "d_en": "Future office by the slanted glazing",
+     "l": "img/alkira/cab312_l.webp",
+     "m": "img/alkira/cab312_m.webp",
+     "t": "img/alkira/cab312_t.webp"
+    },
+    {
+     "key": "office302",
+     "ru": "Офис 302",
+     "en": "Office 302",
+     "d_ru": "Южный витраж от пола до потолка",
+     "d_en": "Floor-to-ceiling south glazing",
+     "l": "img/alkira/office302_l.webp",
+     "m": "img/alkira/office302_m.webp",
+     "t": "img/alkira/office302_t.webp"
+    },
+    {
+     "key": "terrace",
+     "ru": "Терраса",
+     "en": "Terrace",
+     "d_ru": "Открытая терраса со стеклянным ограждением",
+     "d_en": "Open terrace with glass balustrade",
+     "l": "img/alkira/terrace_l.webp",
+     "m": "img/alkira/terrace_m.webp",
+     "t": "img/alkira/terrace_t.webp"
+    },
+    {
+     "key": "office_n",
+     "ru": "Офис — северная сторона",
+     "en": "Office — north side",
+     "d_ru": "Окна северного фасада и ядро здания",
+     "d_en": "North facade windows and the building core",
+     "l": "img/alkira/office_n_l.webp",
+     "m": "img/alkira/office_n_m.webp",
+     "t": "img/alkira/office_n_t.webp"
+    },
+    {
+     "key": "shaft",
+     "ru": "Помещение у вентшахты",
+     "en": "Room by the shaft",
+     "d_ru": "Перегородка ГКЛ, дверь 900",
+     "d_en": "Drywall partition, 900 door",
+     "l": "img/alkira/shaft_l.webp",
+     "m": "img/alkira/shaft_m.webp",
+     "t": "img/alkira/shaft_t.webp"
+    },
+    {
+     "key": "cab311",
+     "ru": "Кабинет 311",
+     "en": "Office 311",
+     "d_ru": "Будущий кабинет в северо-западном углу",
+     "d_en": "Future office in the north-west corner",
+     "l": "img/alkira/cab311_l.webp",
+     "m": "img/alkira/cab311_m.webp",
+     "t": "img/alkira/cab311_t.webp"
+    },
+    {
+     "key": "axo",
+     "ru": "Макет этажа",
+     "en": "Floor model",
+     "d_ru": "3-й этаж сверху, без потолка",
+     "d_en": "3rd floor from above, ceiling removed",
+     "l": "img/alkira/axo_l.webp",
+     "m": "img/alkira/axo_m.webp",
+     "t": "img/alkira/axo_t.webp"
+    }
+   ]
+  },
+  {
+   "slug": "parking",
+   "code": "PAC",
+   "url": "parking/",
+   "year": 2026,
+   "updated": "14.12.2026",
+   "title": {
+    "ru": "Кондиционирование паркинга",
+    "en": "Car park air conditioning"
+   },
+   "h": {
+    "ru": "Кондиционирование паркинга",
+    "en": "Car park air conditioning"
+   },
+   "floor": {
+    "ru": "Паркинг",
+    "en": "Car park"
+   },
+   "desc": {
+    "ru": "Электропитание кондиционеров паркинга: план трасс, схемы трёх щитов, подключение блоков.",
+    "en": "Power supply of the car park air conditioning: cable routes, three panel diagrams, unit wiring."
+   },
+   "kind": {
+    "ru": "Технический проект",
+    "en": "Technical project"
+   },
+   "status": {},
+   "place": {},
+   "tags": {
+    "ru": [
+     "паркинг",
+     "кондиционеры",
+     "электрика",
+     "щиты"
+    ],
+    "en": [
+     "car park",
+     "air conditioning",
+     "electrical",
+     "panels"
+    ]
+   },
+   "links": [],
+   "area": 0,
+   "facts": [],
+   "n_views": 0,
+   "n_sheets": 5,
+   "cover": "s1",
+   "hero": [],
+   "views": [
+    {
+     "key": "s1",
+     "ru": "План щитов и трасс",
+     "en": "Panels and cable routes",
+     "d_ru": "",
+     "d_en": "",
+     "l": "img/parking/s1_l.webp",
+     "m": "img/parking/s1_m.webp",
+     "t": "img/parking/s1_t.webp"
+    },
+    {
+     "key": "s2",
+     "ru": "Щит MDB-AC-1",
+     "en": "Panel MDB-AC-1",
+     "d_ru": "",
+     "d_en": "",
+     "l": "img/parking/s2_l.webp",
+     "m": "img/parking/s2_m.webp",
+     "t": "img/parking/s2_t.webp"
+    },
+    {
+     "key": "s3",
+     "ru": "Щит MDB-AC-2",
+     "en": "Panel MDB-AC-2",
+     "d_ru": "",
+     "d_en": "",
+     "l": "img/parking/s3_l.webp",
+     "m": "img/parking/s3_m.webp",
+     "t": "img/parking/s3_t.webp"
+    },
+    {
+     "key": "s4",
+     "ru": "Щит MDB-AC-3",
+     "en": "Panel MDB-AC-3",
+     "d_ru": "",
+     "d_en": "",
+     "l": "img/parking/s4_l.webp",
+     "m": "img/parking/s4_m.webp",
+     "t": "img/parking/s4_t.webp"
+    },
+    {
+     "key": "s5",
+     "ru": "Подключение линии C1.4",
+     "en": "Line C1.4 wiring",
+     "d_ru": "",
+     "d_en": "",
+     "l": "img/parking/s5_l.webp",
+     "m": "img/parking/s5_m.webp",
+     "t": "img/parking/s5_t.webp"
+    }
+   ]
+  }
+ ]
+}
