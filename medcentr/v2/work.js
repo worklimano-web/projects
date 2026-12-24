@@ -3,7 +3,7 @@
 // plan:    {end:'2027-01-31', works:[{kind, name, who, due:'2026-12-31', done:'2026-09-03'|null, pct:60}]}
 // finance: {budget, done, paid, due, next:{who, month:'2027-01', sum}, payments:[{month:'2027-01'|null, who, sum}]|null,
 //           invoices:[{no, date, sum, url}], docs:[{name, date, url, by}]}
-// files:   {folders:{drawings:{files:[{id, name, size, date, url, by}]}, finance:{…}}} — загруженное (Олег 24.12): чертежи — во вкладке «Чертежи»,
+// files:   {folders:{drawings:{files:[{id, name, size, date, url, by}]}, finance:{…}}} — загруженное (Олег 24.12): чертежи — во вкладке «Документы»,
 //           финансовые — в «Документах» финансов; by — кто загрузил, ярлычок у файла; нет папки — нет права, на экране ничего
 // Надписи kind, name, who — строка или {ru, en}. Суммы — в целых евро (правило Олега для управленческой отчётности).
 const MON = { ru: ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'],
