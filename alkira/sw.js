@@ -1,7 +1,7 @@
 // Сайт объекта как приложение (TECH-OM HH DESIGN): сначала сеть, без сети — что уже открывали.
 // Кэш — по версии сборки: новая сборка удаляет старый.
-const PRE = 'hh-site-ALKalkira-', CACHE = PRE + '202612241500';      // свой кэш у каждого варианта сайта (v2/ — подпапка)
-const V = '?v=202612241500', CDN = 'https://cdn.jsdelivr.net';
+const PRE = 'hh-site-ALKalkira-', CACHE = PRE + '202612241512';      // свой кэш у каждого варианта сайта (v2/ — подпапка)
+const V = '?v=202612241512', CDN = 'https://cdn.jsdelivr.net';
 self.addEventListener('install', e => {                         // оболочка страницы — сразу: со значка откроется без сети и после первого захода
   self.skipWaiting();
   e.waitUntil(caches.open(CACHE).then(c => Promise.allSettled(['./', ...['app.js', 'work.js', 'walk.js', 'skin.css', 'skin.js', 'site.json', 'web.json'].map(f => f + V)].map(u => c.add(u)))));

@@ -4,8 +4,8 @@
 // 3D-прогулка (модель грузится при первом открытии), чертежи (листы и PDF).
 // Надписи — сразу на двух языках в одной ячейке (видна одна): смена языка ничего не сдвигает и не обрезает.
 // Приложение: manifest.webmanifest + sw.js — «Установить» (Android, ПК) или «На экран „Домой“» (iPhone): открывается без адресной строки.
-import { createWork } from './work.js?v=202612241500';
-const VER = '202612241500';                       // версия сборки: браузер не берёт старые файлы из кэша
+import { createWork } from './work.js?v=202612241512';
+const VER = '202612241512';                       // версия сборки: браузер не берёт старые файлы из кэша
 
 const pl = (n, a, b, c) => n % 10 === 1 && n % 100 !== 11 ? a : n % 10 > 1 && n % 10 < 5 && (n % 100 < 11 || n % 100 > 14) ? b : c;   // 1 лист, 2 листа, 5 листов
 const T = {
@@ -183,7 +183,8 @@ function buildGallery() {
   const fr = tl('ru', 'facts') || [], fe = tl('en', 'facts') || [];
   const facts = fr.map((f, k) => [f.v === 'area' ? (sum ? sum.toFixed(0) : '—') : String(f.v), f.label, (fe[k] || f).label]);
   facts.push([String(n), T.ru.f_views, T.en.f_views]);
-  if (site.sheets.length) facts.push([String(site.sheets.length), T.ru.f_sheets, T.en.f_sheets]);
+  const ns = site.sheets.length + (FL().length ? srcF().reduce((q, x) => q + x.items.length, 0) : 0);       // папки этажей: рабочие и чертежи здания вместе — тот же счёт, что в «Чертежах»
+  if (ns) facts.push([String(ns), T.ru.f_sheets, T.en.f_sheets]);
   for (const [v, ru, en] of facts) { const d = el('div'), s = el('span'); dual(s, ru, en); d.append(el('b', '', v), s); F.append(d); }
   // плашки: картинка, поверх неё название и площадь
   const g = $('ggrid'); g.textContent = '';
@@ -337,7 +338,7 @@ async function start3d() {
       $('loadbar').style.width = Math.min(100, got / (total || EST) * 100) + '%';
       $('loadtxt').textContent = `${t('loading')} · ${fmtA((got / 1e6).toFixed(1), lang)} ${t('mb')}`;
     });
-    const { createWalk } = await import('./walk.js?v=202612241500');       // three.js — только здесь: без связи с его адресом чертежи всё равно открываются
+    const { createWalk } = await import('./walk.js?v=202612241512');       // three.js — только здесь: без связи с его адресом чертежи всё равно открываются
     walk = createWalk(stage, web, model, {
       start: site.start,
       joy: $('joy'), labels: $('labels'), mini: $('mini'),
