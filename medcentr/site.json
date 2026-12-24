@@ -1,0 +1,427 @@
+{
+ "code": "MDR",
+ "project": {
+  "ru": {
+   "title": "Реконструкция медцентра",
+   "short": "Медцентр",
+   "floor": "1-й этаж",
+   "hero_kick": "Проект интерьера · 1-й этаж",
+   "hero_h": "Реконструкция <i>медцентра</i>",
+   "hero_p": "Перепланировка офиса под клинику: кабинеты врачей, процедурная, лаунж со стальной стеной, кухня и Zoom-кабинки.",
+   "facts": [
+    {
+     "v": "area",
+     "label": "м² клиники"
+    },
+    {
+     "v": 5,
+     "label": "кабинетов"
+    }
+   ]
+  },
+  "en": {
+   "title": "Medical centre reconstruction",
+   "short": "Medcentre",
+   "floor": "1st floor",
+   "hero_kick": "Interior project · 1st floor",
+   "hero_h": "Medcentre <i>reconstruction</i>",
+   "hero_p": "An office floor refitted into a clinic: doctors’ rooms, a treatment room, a lounge with a brushed-steel wall, a kitchen and Zoom booths.",
+   "facts": [
+    {
+     "v": "area",
+     "label": "m² clinic"
+    },
+    {
+     "v": 5,
+     "label": "medical rooms"
+    }
+   ]
+  }
+ },
+ "start": {
+  "rooms": [
+   6,
+   11
+  ],
+  "view": "hall_lounge",
+  "walk": {
+   "pos": [
+    22.0,
+    19.25
+   ],
+   "look": [
+    21.9,
+    23.8
+   ],
+   "look_z": 1.25,
+   "note": "Олег 19.12: 3D открывать сразу в прогулке — у дивана в центральном лаунже, взгляд на кухню (координаты плана, как камеры viz.json)"
+  },
+  "note": "вход в 3D — от двери лифтового холла (11) в холл (6), взгляд на точку hall_lounge"
+ },
+ "variants": [
+  {
+   "ru": "Вариант 1",
+   "en": "Option 1",
+   "href": "./",
+   "on": true
+  },
+  {
+   "ru": "Вариант 2",
+   "en": "Option 2",
+   "href": "v2/"
+  }
+ ],
+ "sheets": [
+  {
+   "n": 1,
+   "code": "MDR-P-07",
+   "name": "План перегородок ГКЛ, ведомость площадей",
+   "title": "План перегородок ГКЛ, ведомость площадей",
+   "scale": "1:90",
+   "date": "21.12.2026",
+   "kind": "P",
+   "kind_en": "Plan",
+   "file": "sheets/01.webp",
+   "thumb": "sheets/01_t.webp",
+   "pdf": "sheets/01.pdf",
+   "w": 3400,
+   "h": 2403
+  },
+  {
+   "n": 2,
+   "code": "MDR-P-01",
+   "name": "План с размерами",
+   "title": "План с размерами",
+   "scale": "1:90",
+   "date": "21.12.2026",
+   "kind": "P",
+   "kind_en": "Plan",
+   "file": "sheets/02.webp",
+   "thumb": "sheets/02_t.webp",
+   "pdf": "sheets/02.pdf",
+   "w": 3400,
+   "h": 2403
+  },
+  {
+   "n": 3,
+   "code": "MDR-E-01",
+   "name": "Развёртка: E-01",
+   "title": "E-01. П1 и М8 над стеклом — вид из холла",
+   "scale": "1:25",
+   "date": "21.12.2026",
+   "kind": "E",
+   "kind_en": "Wall elevation",
+   "file": "sheets/03.webp",
+   "thumb": "sheets/03_t.webp",
+   "pdf": "sheets/03.pdf",
+   "w": 3400,
+   "h": 2403
+  },
+  {
+   "n": 4,
+   "code": "MDR-E-02",
+   "name": "Развёртка: E-02",
+   "title": "E-02. П4, П3 и М7 над рамами, М2 у Процедурной — вид из холла и коридора",
+   "scale": "1:40",
+   "date": "21.12.2026",
+   "kind": "E",
+   "kind_en": "Wall elevation",
+   "file": "sheets/04.webp",
+   "thumb": "sheets/04_t.webp",
+   "pdf": "sheets/04.pdf",
+   "w": 3400,
+   "h": 2403
+  },
+  {
+   "n": 5,
+   "code": "MDR-E-03",
+   "name": "Развёртка: E-03",
+   "title": "E-03. М1 — вид из Процедурной и коридора",
+   "scale": "1:25",
+   "date": "21.12.2026",
+   "kind": "E",
+   "kind_en": "Wall elevation",
+   "file": "sheets/05.webp",
+   "thumb": "sheets/05_t.webp",
+   "pdf": "sheets/05.pdf",
+   "w": 3400,
+   "h": 2403
+  },
+  {
+   "n": 6,
+   "code": "MDR-E-04, E-05",
+   "name": "Развёртки: E-04, E-05",
+   "title": "E-04. М3 — вход в Гинеколог, вид из холла; E-05. М3 и стена холла — вид из холла",
+   "scale": "1:20",
+   "date": "21.12.2026",
+   "kind": "E",
+   "kind_en": "Wall elevation",
+   "file": "sheets/06.webp",
+   "thumb": "sheets/06_t.webp",
+   "pdf": "sheets/06.pdf",
+   "w": 3400,
+   "h": 2403
+  },
+  {
+   "n": 7,
+   "code": "MDR-D-01",
+   "name": "Двери в стеклянных перегородках",
+   "title": "Двери в стеклянных перегородках",
+   "scale": "1:20",
+   "date": "21.12.2026",
+   "kind": "D",
+   "kind_en": "Doors",
+   "file": "sheets/07.webp",
+   "thumb": "sheets/07_t.webp",
+   "pdf": "sheets/07.pdf",
+   "w": 3400,
+   "h": 2403
+  },
+  {
+   "n": 8,
+   "code": "MDR-S-01",
+   "name": "Разрез: S-01",
+   "title": "S-01. Разрез 1-1 — стекло П1 (вид из холла)",
+   "scale": "1:30",
+   "date": "21.12.2026",
+   "kind": "S",
+   "kind_en": "Section",
+   "file": "sheets/08.webp",
+   "thumb": "sheets/08_t.webp",
+   "pdf": "sheets/08.pdf",
+   "w": 3400,
+   "h": 2403
+  },
+  {
+   "n": 9,
+   "code": "MDR-S-02",
+   "name": "Разрез: S-02",
+   "title": "S-02. Разрез 2-2 — стекло П3 и П4 (вид из холла)",
+   "scale": "1:40",
+   "date": "21.12.2026",
+   "kind": "S",
+   "kind_en": "Section",
+   "file": "sheets/09.webp",
+   "thumb": "sheets/09_t.webp",
+   "pdf": "sheets/09.pdf",
+   "w": 3400,
+   "h": 2403
+  },
+  {
+   "n": 10,
+   "code": "MDR-S-03",
+   "name": "Разрез: S-03",
+   "title": "S-03. Разрез 3-3 — поперёк П4: Терапевт 2 и холл",
+   "scale": "1:30",
+   "date": "21.12.2026",
+   "kind": "S",
+   "kind_en": "Section",
+   "file": "sheets/10.webp",
+   "thumb": "sheets/10_t.webp",
+   "pdf": "sheets/10.pdf",
+   "w": 3400,
+   "h": 2403
+  },
+  {
+   "n": 11,
+   "code": "MDR-S-04",
+   "name": "Разрез: S-04",
+   "title": "S-04. Разрез 4-4 — поперёк П3: Процедурная и коридор",
+   "scale": "1:25",
+   "date": "21.12.2026",
+   "kind": "S",
+   "kind_en": "Section",
+   "file": "sheets/11.webp",
+   "thumb": "sheets/11_t.webp",
+   "pdf": "sheets/11.pdf",
+   "w": 3400,
+   "h": 2403
+  },
+  {
+   "n": 12,
+   "code": "MDR-S-05",
+   "name": "Разрез: S-05",
+   "title": "S-05. Разрез 5-5 — поперёк П1: холл и Физиотерапевт",
+   "scale": "1:30",
+   "date": "21.12.2026",
+   "kind": "S",
+   "kind_en": "Section",
+   "file": "sheets/12.webp",
+   "thumb": "sheets/12_t.webp",
+   "pdf": "sheets/12.pdf",
+   "w": 3400,
+   "h": 2403
+  }
+ ],
+ "views": [
+  {
+   "key": "lounge",
+   "ru": "Лаунж",
+   "en": "Lounge",
+   "d_ru": "Стена из шлифованной стали, модульный диван, кресла и оливы в белых кашпо",
+   "d_en": "Brushed-steel wall, modular sofa, armchairs and olive trees in white planters",
+   "room": 6,
+   "file": "views/lounge.webp",
+   "thumb": "views/lounge_t.webp",
+   "w": 1600,
+   "h": 1000
+  },
+  {
+   "key": "hall_lounge",
+   "ru": "Холл и лаунж",
+   "en": "Hall & lounge",
+   "d_ru": "Холл клиники: лаунж у стальной стены, кухня вдоль ядра, матовые перегородки в чёрных рамах",
+   "d_en": "Clinic hall: lounge by the steel wall, kitchen along the core, frosted partitions in black frames",
+   "room": 6,
+   "file": "views/hall_lounge.webp",
+   "thumb": "views/hall_lounge_t.webp",
+   "w": 1600,
+   "h": 1000
+  },
+  {
+   "key": "kitchen",
+   "ru": "Кухня",
+   "en": "Kitchen",
+   "d_ru": "Белые шкафы до потолка и стальная ниша с подсветкой",
+   "d_en": "Floor-to-ceiling white cabinets and a lit brushed-steel niche",
+   "room": 6,
+   "file": "views/kitchen.webp",
+   "thumb": "views/kitchen_t.webp",
+   "w": 1600,
+   "h": 1000
+  },
+  {
+   "key": "booths_lounge",
+   "ru": "Zoom-кабинки",
+   "en": "Zoom booths",
+   "d_ru": "Две одноместные кабинки для видеозвонков у фасада, рядом с лаунжем; отделка тёмно-серая",
+   "d_en": "Two single video-call booths by the façade, next to the lounge; dark grey finish",
+   "room": 6,
+   "file": "views/booths_lounge.webp",
+   "thumb": "views/booths_lounge_t.webp",
+   "w": 1600,
+   "h": 1000
+  },
+  {
+   "key": "booths",
+   "ru": "Zoom-кабинки вблизи",
+   "en": "Zoom booths close-up",
+   "d_ru": "Тёмная отделка, внутри войлок, столешница сбоку, офисное кресло и свет; подсветка двери: красная — занята, зелёная — свободна",
+   "d_en": "Dark finish, felt lining, side desk, office chair and light; door light: red — occupied, green — free",
+   "room": 6,
+   "file": "views/booths.webp",
+   "thumb": "views/booths_t.webp",
+   "w": 1600,
+   "h": 1000
+  },
+  {
+   "key": "hall_right",
+   "ru": "Холл — вид вправо",
+   "en": "Hall — looking right",
+   "d_ru": "Кухня и перегородка Физиотерапевта: матовое стекло, стеклянная дверь; фальшпол 600 × 600",
+   "d_en": "Kitchen and the physiotherapy partition: frosted glass, glass door; raised floor 600 × 600",
+   "room": 6,
+   "file": "views/hall_right.webp",
+   "thumb": "views/hall_right_t.webp",
+   "w": 1600,
+   "h": 1000
+  },
+  {
+   "key": "hall_left",
+   "ru": "Холл — вид влево",
+   "en": "Hall — looking left",
+   "d_ru": "Матовые стеклянные перегородки в чёрных рамах, слева — Zoom-кабинки",
+   "d_en": "Frosted glass partitions in black frames, Zoom booths on the left",
+   "room": 6,
+   "file": "views/hall_left.webp",
+   "thumb": "views/hall_left_t.webp",
+   "w": 1600,
+   "h": 1000
+  },
+  {
+   "key": "corridor",
+   "ru": "Проход к Процедурной",
+   "en": "Treatment corridor",
+   "d_ru": "Перегородка с дверью между холлом и коридором к Процедурной и Терапевту",
+   "d_en": "Partition with a door between the hall and the corridor to the treatment room and the therapist",
+   "room": 6,
+   "file": "views/corridor.webp",
+   "thumb": "views/corridor_t.webp",
+   "w": 1600,
+   "h": 1000
+  },
+  {
+   "key": "gyn",
+   "ru": "Гинеколог",
+   "en": "Gynecologist",
+   "d_ru": "Гинекологическое кресло за ширмой, рабочее место врача, кушетка и шкафы",
+   "d_en": "Gynecological chair behind a screen, doctor’s desk, couch and cabinets",
+   "room": 1,
+   "file": "views/gyn.webp",
+   "thumb": "views/gyn_t.webp",
+   "w": 1600,
+   "h": 1000
+  },
+  {
+   "key": "physio",
+   "ru": "Физиотерапевт",
+   "en": "Physiotherapist",
+   "d_ru": "Три стола физиотерапии с ширмами и аппаратами, рабочее место врача",
+   "d_en": "Three physiotherapy tables with screens and devices, doctor’s desk",
+   "room": 2,
+   "file": "views/physio.webp",
+   "thumb": "views/physio_t.webp",
+   "w": 1600,
+   "h": 1000
+  },
+  {
+   "key": "ter1",
+   "ru": "Терапевт",
+   "en": "Therapist",
+   "d_ru": "Рабочее место у окна, кушетка за ширмой, мойка и шкаф",
+   "d_en": "Desk by the window, couch behind a screen, sink and cabinet",
+   "room": 3,
+   "file": "views/ter1.webp",
+   "thumb": "views/ter1_t.webp",
+   "w": 1600,
+   "h": 1000
+  },
+  {
+   "key": "ter2",
+   "ru": "Терапевт 2",
+   "en": "Therapist 2",
+   "d_ru": "Рабочее место, кушетка за ширмой, шкаф и мойка",
+   "d_en": "Desk, couch behind a screen, cabinet and sink",
+   "room": 5,
+   "file": "views/ter2.webp",
+   "thumb": "views/ter2_t.webp",
+   "w": 1600,
+   "h": 1000
+  },
+  {
+   "key": "proc",
+   "ru": "Процедурная",
+   "en": "Treatment room",
+   "d_ru": "Кушетка, процедурные столики, шкафы; в окне — стальная связь здания",
+   "d_en": "Couch, treatment trolleys, cabinets; the building’s steel bracing in the window",
+   "room": 4,
+   "file": "views/proc.webp",
+   "thumb": "views/proc_t.webp",
+   "w": 1600,
+   "h": 1000
+  }
+ ],
+ "pdf": {
+  "file": "MDR_komplekt_2026-12-21.pdf",
+  "mb": 0.8
+ },
+ "model": true,
+ "fmt": "A3",
+ "data": {},
+ "source": [],
+ "source_set": null,
+ "has": {
+  "lights": true,
+  "booths": true
+ }
+}
