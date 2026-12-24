@@ -1,11 +1,11 @@
 {
- "ver": "202612241502",
+ "ver": "202612241514",
  "updated": "24.12.2026",
  "projects": [
   {
    "slug": "medcentr",
    "code": "MDR",
-   "url": "https://medcentr.prime1.cy/",
+   "url": "medcentr/",
    "year": 2026,
    "updated": "23.12.2026",
    "title": {
@@ -59,7 +59,7 @@
     {
      "ru": "Вариант 2",
      "en": "Option 2",
-     "href": "https://medcentr.prime1.cy/v2/"
+     "href": "medcentr/v2/"
     }
    ],
    "area": 268.46,
