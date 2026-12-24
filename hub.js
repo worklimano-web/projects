@@ -5,7 +5,7 @@ const $ = id => document.getElementById(id);
 const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let H = null, P = {}, lang = 'ru';
+let H = null, P = {}, lang = 'ru', instOn = false;
 try { lang = localStorage.getItem('hh-lang') === 'en' ? 'en' : 'ru'; } catch (e) { }
 
 const pl = (n, a, b, c) => { const m = n % 100, k = n % 10; return m > 10 && m < 20 ? c : k === 1 ? a : k >= 2 && k <= 4 ? b : c; };
@@ -50,6 +50,28 @@ for (const b of document.querySelectorAll('.lang button')) b.addEventListener('c
 
 // ------------------------------------------------------------------ шапка, переходы
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+
+// «Назад» — туда, откуда открыли галерею (Олег 23.12: на каждой странице). Адрес даёт сервер: hub.json → "back": {"url": "/…"}; только свой, нет поля — нет кнопки
+const ownUrl = b => {
+  const s = b && typeof b.url === 'string' ? b.url : '';
+  try { const u = new URL(s, location.origin); return s[0] === '/' && u.origin === location.origin ? u.pathname + u.search + u.hash : ''; } catch (e) { return ''; }
+};
+function backBtn(b) {
+  const u = ownUrl(b);
+  if (!u) return;
+  const a = el('a', 'back', `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5 7.5 12l7 7"/></svg>${dual(T.ru.prev, T.en.prev)}`);
+  a.href = u;
+  $('hdr').prepend(a);
+}
+// «Загрузить» — раздел загрузки документов (Олег 24.12): только если сервер дал hub.json → "upload": {"url", "api"}; на открытом сайте кнопки нет
+function upBtn(b) {
+  const u = ownUrl(b);
+  if (!u) return;
+  const a = el('a', 'up', `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V5m0 0-4 4m4-4 4 4M4.5 15.5v4h15v-4"/></svg>${dual('Загрузить', 'Upload')}`);
+  a.href = u;
+  a.setAttribute('aria-label', 'Загрузить');
+  document.querySelector('.right').prepend(a);
+}
 
 // ------------------------------------------------------------------ галерея проектов слева направо
 const track = $('track');
@@ -294,6 +316,10 @@ addEventListener('keydown', e => {
 setLang(lang);
 fetch('hub.json', { cache: 'no-cache' }).then(r => r.json()).then(h => {
   H = h;
+  backBtn(H.back);
+  upBtn(H.upload);
+  instOn = !H.back || H.install === true;                            // на сервере PD установка — только когда он её включит
+  instShow();
   for (const p of H.projects) {
     for (const k of ['kind', 'place', 'status', 'floor', 'desc', 'title']) p[k] = p[k] || {};       // у проекта из панели части полей может не быть
     p.h = p.h || p.title; p.facts = p.facts || []; p.views = p.views || []; p.links = p.links || [];
@@ -320,16 +346,16 @@ const HOW = isIOS
   : [['Откройте меню браузера (три точки)', 'Open the browser menu (three dots)'], ['Выберите «Установить приложение» или «Добавить на главный экран»', 'Choose “Install app” or “Add to Home screen”']];
 HOW.push(['Откройте значок — сайт откроется как приложение, без адресной строки', 'Open the icon — the site opens as an app, without the address bar']);
 for (const [r, e] of HOW) $('apphint-list').append(el('li', '', dual(r, e)));
-let installEv = null;
-$('install').hidden = !(phone && !standalone);
-addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEv = e; $('install').hidden = false; });
-addEventListener('appinstalled', () => { installEv = null; $('install').hidden = true; });
+let installEv = null, installed = standalone;
+function instShow() { $('install').hidden = !instOn || installed || !(phone || installEv); }
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEv = e; instShow(); });
+addEventListener('appinstalled', () => { installEv = null; installed = true; instShow(); });
 const hint = on => { $('apphint').hidden = $('scrim').hidden = !on; if (on) $('apphint-ok').focus(); };
 $('install').addEventListener('click', async () => {
   if (!installEv) return hint(true);
   installEv.prompt();
   try { await installEv.userChoice; } catch { }
-  installEv = null; $('install').hidden = !phone;
+  installEv = null; instShow();
 });
 $('apphint-ok').addEventListener('click', () => hint(false));
 $('scrim').addEventListener('click', () => hint(false));
