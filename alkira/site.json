@@ -780,12 +780,12 @@
   },
   {
    "n": 0,
-   "ru": "Общие",
-   "en": "General",
+   "ru": "Остальные документы",
+   "en": "Other documents",
    "work": null,
    "src": {
     "file": "source/set0.pdf",
-    "name": "ALKIRA чертежи здания — Общие.pdf",
+    "name": "ALKIRA чертежи здания — Остальные документы.pdf",
     "mb": 2.2
    }
   }

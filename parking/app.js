@@ -4,14 +4,14 @@
 // 3D-прогулка (модель грузится при первом открытии), чертежи (листы и PDF).
 // Надписи — сразу на двух языках в одной ячейке (видна одна): смена языка ничего не сдвигает и не обрезает.
 // Приложение: manifest.webmanifest + sw.js — «Установить» (Android, ПК) или «На экран „Домой“» (iPhone): открывается без адресной строки.
-import { createWork } from './work.js?v=202612241501';
-const VER = '202612241501';                       // версия сборки: браузер не берёт старые файлы из кэша
+import { createWork } from './work.js?v=202612241535';
+const VER = '202612241535';                       // версия сборки: браузер не берёт старые файлы из кэша
 
 const pl = (n, a, b, c) => n % 10 === 1 && n % 100 !== 11 ? a : n % 10 > 1 && n % 10 < 5 && (n % 100 < 11 || n % 100 > 14) ? b : c;   // 1 лист, 2 листа, 5 листов
 const T = {
   ru: {
-    tab_renders: 'Визуализации', tab_walk: '3D-прогулка', tab_drawings: 'Чертежи', tab_walk_s: '3D', tab_plan: 'План работ', tab_fin: 'Финансы',
-    f_views: 'визуализаций', f_sheets: 'листов чертежей', m2: 'м²',
+    tab_renders: 'Визуализации', tab_walk: '3D-прогулка', tab_drawings: 'Документы', tab_walk_s: '3D', tab_plan: 'План работ', tab_fin: 'Финансы',
+    f_views: 'визуализаций', f_sheets: n => pl(n, 'документ', 'документа', 'документов'), m2: 'м²',
     in3d: 'Встать сюда в 3D', open: 'Открыть во весь экран',
     close: 'Закрыть', prev: 'Предыдущий', next: 'Следующий', zin: 'Увеличить', zout: 'Уменьшить',
     load_h: '3D-прогулка', loading: 'Загрузка модели', mb: 'МБ',
@@ -23,9 +23,10 @@ const T = {
     help_touch: ['Осмотреться — ведите пальцем, приблизить — двумя пальцами', 'Идти — джойстик слева внизу или нажмите на пол', 'Точки обзора внизу — встать, откуда снята визуализация'],
     booth: (i, b) => `Zoom-кабинка ${i} · ${b ? 'занята' : 'свободна'}`,
     lightOn: r => `Свет включён · ${r}`, lightOff: r => `Свет выключен · ${r}`,
-    noWebgl: 'Браузер не показывает 3D (нет WebGL). Визуализации и чертежи — в соседних вкладках.', fail: 'Модель не загрузилась. Обновите страницу.',
-    d_h: 'Рабочие чертежи', d_all: 'Чертежи', s_floors: 'Этажи', e_401: 'Вход устарел — войдите снова', e_load: 'Проект не загрузился — обновите страницу',
-    fl_n: (n, u) => [n || !u ? `${n}\u00a0${pl(n, 'лист', 'листа', 'листов')}` : '', u ? `${u}\u00a0${pl(u, 'файл', 'файла', 'файлов')}` : ''].filter(Boolean).join(', '),
+    noWebgl: 'Браузер не показывает 3D (нет WebGL). Визуализации и документы — в соседних вкладках.', fail: 'Модель не загрузилась. Обновите страницу.',
+    d_h: 'Документы', d_all: 'Документы', s_floors: 'Этажи', e_401: 'Вход устарел — войдите снова', e_load: 'Проект не загрузился — обновите страницу',
+    d_n: n => `${n}\u00a0${pl(n, 'документ', 'документа', 'документов')}`,
+    fl_n: (n, u) => [n || !u ? `${n}\u00a0${pl(n, 'чертёж', 'чертежа', 'чертежей')}` : '', u ? `${u}\u00a0${pl(u, 'файл', 'файла', 'файлов')}` : ''].filter(Boolean).join(', '),
     sheets_sub: (n, d, f) => `${n} ${pl(n, 'лист', 'листа', 'листов')}${f ? ' ' + f : ''}${d ? `, редакция ${d}` : ''}`, dl_sheet: 'Скачать лист', dl_file: 'Скачать файл',
     dsw_work: 'Рабочие чертежи', dsw_src: 'Чертежи здания', dsw_up: 'Загруженные', dsw_work_s: 'Рабочие', dsw_src_s: 'Здание', dsw_up_s: 'Загруженные', up_n: n => `${n}\u00a0${pl(n, 'файл', 'файла', 'файлов')}`, s_back: 'Назад', s_page: (i, n) => `стр.\u00a0${i}\u00a0из\u00a0${n}`,
     s_n: n => `${n}\u00a0${pl(n, 'чертёж', 'чертежа', 'чертежей')}`, s_all: (n, f) => `${n} ${pl(n, 'чертёж', 'чертежа', 'чертежей')} в ${f} ${f % 10 === 1 && f % 100 !== 11 ? 'папке' : 'папках'}`,
@@ -36,8 +37,8 @@ const T = {
     and: ['Откройте меню браузера (три точки)', 'Выберите «Установить приложение» или «Добавить на главный экран»', 'Откройте значок — сайт откроется как приложение, без адресной строки']
   },
   en: {
-    tab_renders: 'Renders', tab_walk: '3D walk', tab_drawings: 'Drawings', tab_walk_s: '3D', tab_plan: 'Work plan', tab_fin: 'Finance',
-    f_views: 'renders', f_sheets: 'drawing sheets', m2: 'm²',
+    tab_renders: 'Renders', tab_walk: '3D walk', tab_drawings: 'Documents', tab_walk_s: '3D', tab_plan: 'Work plan', tab_fin: 'Finance',
+    f_views: 'renders', f_sheets: n => n === 1 ? 'document' : 'documents', m2: 'm²',
     in3d: 'Stand here in 3D', open: 'Open full screen',
     close: 'Close', prev: 'Previous', next: 'Next', zin: 'Zoom in', zout: 'Zoom out',
     load_h: '3D walk', loading: 'Loading model', mb: 'MB',
@@ -49,9 +50,10 @@ const T = {
     help_touch: ['Look around — slide a finger, zoom — two fingers', 'Walk — the joystick at bottom left, or tap the floor', 'Viewpoints at the bottom — stand where a render was taken'],
     booth: (i, b) => `Zoom booth ${i} · ${b ? 'occupied' : 'free'}`,
     lightOn: r => `Light on · ${r}`, lightOff: r => `Light off · ${r}`,
-    noWebgl: 'This browser cannot show 3D (no WebGL). Renders and drawings are in the other tabs.', fail: 'The model did not load. Please reload the page.',
-    d_h: 'Working drawings', d_all: 'Drawings', s_floors: 'Floors', e_401: 'Session expired — sign in again', e_load: 'The project did not load — refresh the page',
-    fl_n: (n, u) => [n || !u ? `${n}\u00a0${n === 1 ? 'sheet' : 'sheets'}` : '', u ? `${u}\u00a0${u === 1 ? 'file' : 'files'}` : ''].filter(Boolean).join(', '),
+    noWebgl: 'This browser cannot show 3D (no WebGL). Renders and documents are in the other tabs.', fail: 'The model did not load. Please reload the page.',
+    d_h: 'Documents', d_all: 'Documents', s_floors: 'Floors', e_401: 'Session expired — sign in again', e_load: 'The project did not load — refresh the page',
+    d_n: n => `${n}\u00a0${n === 1 ? 'document' : 'documents'}`,
+    fl_n: (n, u) => [n || !u ? `${n}\u00a0${n === 1 ? 'drawing' : 'drawings'}` : '', u ? `${u}\u00a0${u === 1 ? 'file' : 'files'}` : ''].filter(Boolean).join(', '),
     sheets_sub: (n, d, f) => `${n} ${f ? f + ' ' : ''}${n === 1 ? 'sheet' : 'sheets'}${d ? `, revision ${d}` : ''}`, dl_sheet: 'Download sheet', dl_file: 'Download file',
     dsw_work: 'Working drawings', dsw_src: 'Building drawings', dsw_up: 'Uploaded', dsw_work_s: 'Working', dsw_src_s: 'Building', dsw_up_s: 'Uploaded', up_n: n => `${n}\u00a0${n === 1 ? 'file' : 'files'}`, s_back: 'Back', s_page: (i, n) => `page\u00a0${i}\u00a0of\u00a0${n}`,
     s_n: n => `${n}\u00a0${n === 1 ? 'drawing' : 'drawings'}`, s_all: (n, f) => `${n} ${n === 1 ? 'drawing' : 'drawings'} in ${f} ${f === 1 ? 'folder' : 'folders'}`,
@@ -183,7 +185,8 @@ function buildGallery() {
   const fr = tl('ru', 'facts') || [], fe = tl('en', 'facts') || [];
   const facts = fr.map((f, k) => [f.v === 'area' ? (sum ? sum.toFixed(0) : '—') : String(f.v), f.label, (fe[k] || f).label]);
   facts.push([String(n), T.ru.f_views, T.en.f_views]);
-  if (site.sheets.length) facts.push([String(site.sheets.length), T.ru.f_sheets, T.en.f_sheets]);
+  const ns = site.sheets.length + (FL().length ? srcF().reduce((q, x) => q + x.items.length, 0) : 0);       // папки этажей: рабочие и чертежи здания вместе — тот же счёт, что в «Чертежах»
+  if (ns) facts.push([String(ns), T.ru.f_sheets(ns), T.en.f_sheets(ns)]);
   for (const [v, ru, en] of facts) { const d = el('div'), s = el('span'); dual(s, ru, en); d.append(el('b', '', v), s); F.append(d); }
   // плашки: картинка, поверх неё название и площадь
   const g = $('ggrid'); g.textContent = '';
@@ -337,7 +340,7 @@ async function start3d() {
       $('loadbar').style.width = Math.min(100, got / (total || EST) * 100) + '%';
       $('loadtxt').textContent = `${t('loading')} · ${fmtA((got / 1e6).toFixed(1), lang)} ${t('mb')}`;
     });
-    const { createWalk } = await import('./walk.js?v=202612241501');       // three.js — только здесь: без связи с его адресом чертежи всё равно открываются
+    const { createWalk } = await import('./walk.js?v=202612241535');       // three.js — только здесь: без связи с его адресом чертежи всё равно открываются
     walk = createWalk(stage, web, model, {
       start: site.start,
       joy: $('joy'), labels: $('labels'), mini: $('mini'),
@@ -373,7 +376,7 @@ let dmode = 'work', fold = -1;
 const DHASH = { work: 'drawings', src: 'building', up: 'uploaded' };
 let upF = [], upFit = null;                                // загруженные чертежи — только с сервера PD, за входом (site.json → data.files; Олег 24.12)
 // папки этажей (site.json → floors; Олег 24.12: «под папки первый этаж, второй и третий… чертежи должны быть рассортированы по этажам», вариант 1):
-// «Чертежи» → этаж → рабочие, здание, загруженные. fl — открытая папка, −1 — список папок; у чертежа — floor, без него — «Общие» (0)
+// «Чертежи» → этаж → рабочие, здание, загруженные. fl — открытая папка, −1 — список папок; у чертежа — floor, без него — «Остальные документы» (0)
 let fl = -1, work = null;
 const FL = () => (site && site.floors) || [];
 const onFl = (x, n) => (FL().some(f => f.n === x.floor) ? x.floor : 0) === n;
@@ -409,11 +412,11 @@ function headFloors() {                                    // папки эта�
   $('dsw').hidden = M.length < 2;
   for (const b of $('dsw').children) { const k = b.dataset.m, q = 'dsw_' + k + (narrow.matches ? '_s' : ''); b.hidden = !M.includes(k); b.setAttribute('aria-pressed', k === dmode); dual(b, T.ru[q], T.en[q]); }
   box.textContent = '';
-  const info = el('span', f ? 'fln' : '');
+  const info = el('span', f ? f.n ? 'fln' : 'fln fl0' : '');
   if (f) {
     const b = el('button', 'dback'), s = el('span'); b.type = 'button'; b.innerHTML = ICON.back; dual(s, T.ru.s_floors, T.en.s_floors); b.append(s);
     b.addEventListener('click', () => upStep('fl')); box.append(b); dual(info, f.ru, f.en);
-  } else { const n = site.sheets.length + srcFlat().length; dual(info, T.ru.fl_n(n, upF.length), T.en.fl_n(n, upF.length)); }
+  } else { const n = site.sheets.length + srcFlat().length; dual(info, T.ru.d_n(n + upF.length), T.en.d_n(n + upF.length)); }
   box.append(info);
   a.hidden = !(set && set.file); if (!a.hidden) pdfBtn(a, set);
 }
@@ -475,7 +478,7 @@ function buildSheets() {
   layoutGallery();
 }
 
-function buildFloors(key) {                               // список папок: этажи и «Общие»
+function buildFloors(key) {                               // список папок: этажи и остальные документы
   sheetEls = Object.assign([], { key });
   const g = $('sgrid'); g.textContent = ''; g.removeAttribute('style');
   FL().forEach((f, i) => {
@@ -483,7 +486,8 @@ function buildFloors(key) {                               // список пап
     if (!f.n && !w.length && !s.length && !u) return;      // общих чертежей нет — папки нет
     const b = el('button', 'card sheetc flc'), ph = el('span', 'ph'), c = el('span', 'cap'), h = el('b'), n = el('span'), k = el('span', 'fli'), pic = [...w, ...s].find(x => x.thumb); b.type = 'button';
     if (pic) { const m = el('img'); m.src = pic.thumb; m.alt = ''; m.decoding = 'async'; ph.append(m); }
-    dual(h, f.ru, f.en); dual(n, T.ru.fl_n(w.length + s.length, u), T.en.fl_n(w.length + s.length, u)); c.append(h, n); k.innerHTML = ICON.folder;
+    dual(h, f.ru, f.en); const q = w.length + s.length; dual(n, f.n ? T.ru.fl_n(q, u) : T.ru.d_n(q + u), f.n ? T.en.fl_n(q, u) : T.en.d_n(q + u));       // этажи — чертежи, последняя папка — остальные документы (Олег 24.12)
+    c.append(h, n); k.innerHTML = ICON.folder;
     b.append(ph, c, k); b.addEventListener('click', () => goFloor(i)); g.append(b);
   });
 }
