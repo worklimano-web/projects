@@ -1,0 +1,31 @@
+/* Два скина — «Песочный» и «Морской» (Олег 24.12: «два скина сделай, такой песочный и морской»; «шрифт внутри синих полей… прямо
+   снежно-белого цвета, чтобы было четко видно все»). Один файл цветов для всех страниц: галерея, проекты, загрузка. Подключается последним.
+   Фон — светлый, панельки и кнопки — тёмно-синие, текст в них только белый, нажатая кнопка — золотая с тёмным текстом. */
+:root{
+  --bg:#F3EEE3;--ink:#1B2A4A;--gold:#7A5710;--panel:#2A3F6B;--soft:#40568A;--line:rgba(27,42,74,.2);--frame:rgba(27,42,74,.5);
+  --fill:#E2BD6B;--onfill:#1B2A4A;--accent:#FF9A3D
+}
+html[data-skin=sea]{--bg:#E6EBF2}
+html{background:var(--bg)}
+
+/* внутри синих полей и поверх картинок — белое */
+.seg,.lang,.dsw,.tabs button,.hb,.btn,.hbtn,.ib,.dback,.back,.up,.arr,.uarr,.uic,.up-ic,.lb-btn,.pv-x,
+.sheetc,.wr,.fg div,.bx,.ur,.up-r,.pc,.search,.up-sel,.glass,.vgrid button,.card .ov,.lb-info,.pv-cap,.media{
+  --ink:#fff;--gold:#fff;--line:rgba(255,255,255,.3);--frame:rgba(255,255,255,.7);color:#fff}
+.seg,.lang,.dsw,.tabs button,.hb,.btn,.hbtn,.ib,.dback,.back,.up,.arr,.uarr,.lb-btn,.pv-x,.wr,.fg div,.bx,.ur,.up-r,.pc,.search,.up-sel select{background:var(--panel);border-color:var(--panel)}
+/* кнопка на синем поле или на картинке — в белой рамке */
+.bx .btn,.pc .btn,.media .arr,.pv-stage .arr,.pv-x,.uic,.up-ic,.vgrid button,.lb-btn,.stage .ib,.stage .seg,.lb-info .btn{border-color:rgba(255,255,255,.7)}
+.uic,.up-ic{background:none}
+/* нажатое и главное — золотое с тёмным текстом */
+.tabs button[aria-selected=true],.seg button.on,.lang button.on,.var a.on,.dsw button[aria-pressed=true],.btn.solid,.lb-dl,.up-go,.chipc{background:var(--fill);border-color:var(--fill);color:var(--onfill)}
+.pc .btn.solid,.lb-info .btn.solid{border-color:var(--fill)}
+.who{background:var(--soft);color:#fff}
+.scrim{background:rgba(27,42,74,.55)}
+.hbtn.glass{border-color:var(--accent)}
+
+/* кнопка «скин»: кружок из двух цветов */
+.skinb{flex:none;display:grid;place-items:center;width:44px;height:44px;min-height:0;padding:0;border:1px solid var(--panel);border-radius:50%;background:var(--panel);cursor:pointer}
+.skinb svg{width:24px;height:24px}
+@media (hover:hover){.skinb:hover{filter:brightness(1.14)}}
+@media (max-width:900px),(max-height:520px){.skinb{width:40px;height:40px}}
+@media (max-width:340px){.hdr:has(#install:not([hidden])) .skinb{display:none}}
