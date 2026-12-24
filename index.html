@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#F3EEE3">
 <title>Проекты — TECH-OM HH DESIGN</title>
 <meta name="description" content="Проекты TECH-OM HH DESIGN: визуализации, 3D-прогулки и рабочие чертежи объектов.">
-<meta name="claude:search" content="Общий сайт проектов TECH-OM HH DESIGN (tools/site/hub): поиск по ключевым словам, галерея проектов слева направо, просмотр визуализаций проекта, ссылки на сайты объектов.">
+<meta name="claude:search" content="Общий сайт проектов TECH-OM HH DESIGN (tools/site/gallery): поиск по ключевым словам, галерея проектов слева направо, просмотр визуализаций проекта, ссылки на сайты объектов.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Проекты — TECH-OM HH DESIGN">
 <meta property="og:description" content="Визуализации, 3D-прогулки и чертежи объектов.">
@@ -23,9 +23,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="hub.css?v=202612241349">
-<link rel="stylesheet" href="skin.css?v=202612241349">
-<script src="skin.js?v=202612241349"></script>
+<link rel="stylesheet" href="hub.css?v=202612241502">
+<link rel="stylesheet" href="skin.css?v=202612241502">
+<script src="skin.js?v=202612241502"></script>
 </head>
 <body>
 <header class="hdr" id="hdr">
@@ -60,6 +60,7 @@
   <section class="gal" id="gallery">
     <div class="track" id="track" tabindex="0" aria-label="Проекты"></div>
     <div class="rail"><span id="rail"></span></div>
+    <div class="empty" id="none" hidden><b class="dual"><span data-l="ru">Проектов пока нет</span><span data-l="en">No projects yet</span></b></div>
     <div class="empty" id="empty" hidden>
       <b class="dual"><span data-l="ru">Ничего не нашлось</span><span data-l="en">Nothing found</span></b>
       <span class="dual"><span data-l="ru">Попробуйте другое слово или сбросьте поиск</span><span data-l="en">Try another word or clear the search</span></span>
@@ -77,7 +78,7 @@
       <img id="pv-img" alt="">
       <button class="arr pv-prev" type="button" id="pv-prev" aria-label="Назад"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
       <button class="arr pv-next" type="button" id="pv-next" aria-label="Вперёд"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
-      <div class="pv-cap"><span class="pv-n" id="pv-n"></span><b id="pv-vt"></b><span id="pv-vd"></span></div>
+      <div class="pv-cap"><span class="pv-n" id="pv-n"></span><b id="pv-vt"></b><span class="pv-u" id="pv-u"></span><span id="pv-vd"></span></div>
     </div>
     <div class="pv-thumbs" id="pv-thumbs"></div>
     <aside class="pv-info" id="pv-info"></aside>
@@ -93,6 +94,6 @@
   <button id="apphint-ok" type="button" class="btn solid"><span class="dual"><span data-l="ru">Понятно</span><span data-l="en">Got it</span></span></button>
 </div>
 
-<script src="hub.js?v=202612241349"></script>
+<script src="hub.js?v=202612241502"></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-// Общий сайт проектов TECH-OM HH DESIGN — шаблон tools/site/hub, данные — hub.json (tools/site/build_hub.py)
+// Общий сайт проектов TECH-OM HH DESIGN — шаблон tools/site/gallery, данные — hub.json
 // Сразу галерея проектов слева направо (Олег 23.12: без заставки) и поиск; у карточки — свои кадры стрелками; просмотр проекта.
 'use strict';
 const $ = id => document.getElementById(id);
@@ -42,6 +42,7 @@ function setLang(l) {
   document.documentElement.lang = l;
   try { localStorage.setItem('hh-lang', l); } catch (e) { }
   for (const b of document.querySelectorAll('.lang button')) b.classList.toggle('on', b.dataset.lang === l);
+  document.title = `${l === 'en' ? 'Projects' : 'Проекты'} — TECH-OM HH DESIGN`;
   $('q').placeholder = t('ph');
   $('q').setAttribute('aria-label', t('search'));
   if (H) apply(false);
@@ -56,6 +57,7 @@ const ownUrl = b => {
   const s = b && typeof b.url === 'string' ? b.url : '';
   try { const u = new URL(s, location.origin); return s[0] === '/' && u.origin === location.origin ? u.pathname + u.search + u.hash : ''; } catch (e) { return ''; }
 };
+const goUrl = u => { try { const x = new URL(String(u || ''), location.href); return x.origin === location.origin || x.protocol === 'https:' ? x.href : ''; } catch (e) { return ''; } };       // адреса проектов — свои или https
 function backBtn(b) {
   const u = ownUrl(b);
   if (!u) return;
@@ -95,18 +97,18 @@ function cards() {
     const cov = p.views.find(v => v.key === p.cover) || p.views[0];
     a.innerHTML = `<div class="media">
         <img src="${esc(cov ? cov.m : 'icons/icon-512.png')}" alt="${esc(p.title.ru)}" decoding="async" draggable="false">
-        <span class="chipc">${esc(p.code)}</span>${p.views.length > 1 ? `<span class="glass n"></span>
+        ${p.views.length > 1 ? `<span class="glass n"></span>
         <button class="arr vp" type="button" aria-label="${T.ru.prev}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
         <button class="arr vn" type="button" aria-label="${T.ru.next}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>` : ''}
       </div>
       <div class="body">
         <div class="k">${kick(p)}</div>
-        <h3>${dual(p.h.ru, p.h.en)}</h3>
+        <h3>${dual(esc(p.h.ru), esc(p.h.en))}</h3>
         ${p.desc.ru ? dual(esc(p.desc.ru), esc(p.desc.en), 'p') : ''}
         <div class="pfacts">${factsHTML(p)}</div>
         <div class="act">
           ${cov ? `<button class="btn" type="button" data-look>${dual(T.ru.look, T.en.look)}</button>` : ''}
-          <a class="btn solid" href="${esc(p.url)}">${dual(T.ru.open, T.en.open)}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <a class="btn solid" href="${esc(p.url)}"${p.url ? '' : ' hidden'}>${dual(T.ru.open, T.en.open)}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
         </div>
       </div>`;
     a.querySelector('.media').classList.toggle('none', !cov);            // чертежей ещё нет — значок компании, листать и смотреть нечего
@@ -195,7 +197,8 @@ function apply(url = true) {
     if (ok) { n++; p.card.classList.add('in'); }
   }
   $('count').innerHTML = T[lang].found(n, H.projects.length);
-  $('empty').hidden = n > 0;
+  $('empty').hidden = n > 0 || !H.projects.length;
+  $('none').hidden = H.projects.length > 0;
   track.hidden = n === 0;
   track.scrollTo({ left: 0 });
   rail();
@@ -214,17 +217,16 @@ function open(slug, i = 0, push = true) {
   pv = p;
   lastFocus = document.activeElement;
   const info = $('pv-info');
-  const lnk = h => `${esc(p.url)}${h}`;
-  const year = p.year ? `<span class="glass">${esc(p.year)}</span>` : '';
-  info.innerHTML = `<div class="row"><span class="chipc">${esc(p.code)}</span>${year}<span class="glass">${dual(`${T.ru.updated} ${esc(p.updated)}`, `${T.en.updated} ${esc(p.updated)}`)}</span></div>
-    <div class="k">${kick(p)}</div>
-    <h2 id="pv-h">${dual(p.h.ru, p.h.en)}</h2>
+  const lnk = h => `${esc(p.url)}${h}`, go = p.url ? '' : ' hidden';
+  $('pv-u').innerHTML = p.updated ? dual(`${T.ru.updated} ${esc(p.updated)}`, `${T.en.updated} ${esc(p.updated)}`) : '';       // дата — сбоку на кадре, без отдельной строки (Олег 24.12)
+  info.innerHTML = `<div class="k">${kick(p)}</div>
+    <h2 id="pv-h">${dual(esc(p.h.ru), esc(p.h.en))}</h2>
     ${p.status && p.status.ru ? `<div class="k" style="color:var(--ink)">${dual(esc(p.status.ru), esc(p.status.en))}</div>` : ''}
     <p>${dual(esc(p.desc.ru), esc(p.desc.en))}</p>
     <div class="pfacts">${factsHTML(p)}</div>
     <div class="pv-go">
-      <a class="btn solid" href="${lnk('')}">${dual(T.ru.open, T.en.open)}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-      <div class="two">
+      <a class="btn solid" href="${lnk('')}"${go}>${dual(T.ru.open, T.en.open)}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      <div class="two"${go}>
         ${p.n_views ? `<a class="btn" href="${lnk('#renders')}">${dual(T.ru.renders, T.en.renders)}</a>` : ''}
         ${p.n_views && p.walk !== false ? `<a class="btn" href="${lnk('#walk')}">${dual(T.ru.walk, T.en.walk)}</a>` : ''}
         ${p.n_sheets ? `<a class="btn" href="${lnk('#drawings')}">${dual(T.ru.drawings, T.en.drawings)}</a>` : ''}
@@ -297,6 +299,7 @@ $('pv-prev').addEventListener('click', e => { e.stopPropagation(); show(pvi - 1)
 $('pv-next').addEventListener('click', e => { e.stopPropagation(); show(pvi + 1); });
 $('pv-stage').addEventListener('click', e => { if (!e.target.closest('button')) show(pvi + 1); });
 addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !$('apphint').hidden) return hint(false);
   if ($('pv').hidden) return;
   if (e.key === 'Escape') close();
   else if (e.key === 'ArrowRight') show(pvi + 1);
@@ -314,7 +317,8 @@ addEventListener('keydown', e => {
 
 // ------------------------------------------------------------------ старт
 setLang(lang);
-fetch('hub.json', { cache: 'no-cache' }).then(r => r.json()).then(h => {
+fetch('hub.json', { cache: 'no-cache', credentials: 'same-origin' }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(h => {
+  if (!Array.isArray(h.projects)) throw new Error('hub.json');
   H = h;
   backBtn(H.back);
   upBtn(H.upload);
@@ -322,7 +326,7 @@ fetch('hub.json', { cache: 'no-cache' }).then(r => r.json()).then(h => {
   instShow();
   for (const p of H.projects) {
     for (const k of ['kind', 'place', 'status', 'floor', 'desc', 'title']) p[k] = p[k] || {};       // у проекта из панели части полей может не быть
-    p.h = p.h || p.title; p.facts = p.facts || []; p.views = p.views || []; p.links = p.links || [];
+    p.h = p.h || p.title; p.facts = p.facts || []; p.views = p.views || []; p.links = (p.links || []).map(l => ({ ...l, href: goUrl(l.href) })).filter(l => l.href); p.url = goUrl(p.url);
     p.tags = p.tags && p.tags.ru ? p.tags : { ru: [], en: [] };
     p.hay = norm([p.code, p.slug, p.title.ru, p.title.en, p.h.ru, p.h.en, p.desc.ru, p.desc.en, p.floor.ru, p.floor.en,
       p.kind.ru, p.kind.en, p.place.ru, p.place.en, p.status.ru, p.status.en, p.year, ...p.tags.ru, ...p.tags.en,
@@ -335,7 +339,11 @@ fetch('hub.json', { cache: 'no-cache' }).then(r => r.json()).then(h => {
   apply(false);
   const ps = u.searchParams.get('p');
   if (ps && P[ps]) { history.replaceState({ pv: ps }, '', u); pushed = false; open(ps, 0, false); }
-}).catch(err => { $('count').textContent = 'hub.json: ' + err.message; });
+}).catch(err => {
+  console.warn(err.message);
+  $('count').textContent = ''; track.hidden = true; $('none').hidden = false;
+  $('none').innerHTML = `<b>${err.message === '401' ? dual('Вход устарел — войдите снова', 'Session expired — sign in again') : dual('Список проектов не загрузился — обновите страницу', 'The project list did not load — refresh the page')}</b>`;
+});
 
 // ------------------------------------------------------------------ как приложение: установка (то же, что на сайтах объектов)
 const standalone = matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches || navigator.standalone === true;
