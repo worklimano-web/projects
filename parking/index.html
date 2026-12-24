@@ -259,8 +259,8 @@ html[lang=ru] .dual>[data-l=en],html[lang=en] .dual>[data-l=ru]{visibility:hidde
 .rs{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--fill) var(--panel)}
 .r{min-height:52px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) max(110px,var(--sum,0px));align-items:center;gap:14px;border-top:1px solid var(--line)}.r b{text-align:right;white-space:nowrap}
 .r.q{grid-template-columns:1fr auto}.r.i{grid-template-columns:1fr 100px 100px 128px}.r.o{grid-template-columns:1fr 100px 128px}.dl{min-height:40px;padding:0 10px}
-@media (min-width:901px){.many .tabs{gap:8px}.many .tabs button{padding:0 15px}.many .var .vfull{display:none}.many .var .vshort{display:inline}.many .var a{padding:0 14px}}
-@media (min-width:901px) and (max-width:1180px){.many .tabs{gap:6px}.many .tabs button{padding:0 11px}.wr{grid-template-columns:150px minmax(0,1.6fr) minmax(0,1fr) 160px 100px .7fr 48px;gap:12px;padding:0 16px}.r{gap:10px}.r.i{grid-template-columns:1fr 84px 80px 100px}.r.o{grid-template-columns:1fr 84px 100px}.dl svg{display:none}}
+@media (min-width:900.1px){.many .tabs{gap:8px}.many .tabs button{padding:0 15px}.many .var .vfull{display:none}.many .var .vshort{display:inline}.many .var a{padding:0 14px}}
+@media (min-width:900.1px) and (max-width:1180px){.many .tabs{gap:6px}.many .tabs button{padding:0 11px}.wr{grid-template-columns:150px minmax(0,1.6fr) minmax(0,1fr) 160px 100px .7fr 48px;gap:12px;padding:0 16px}.r{gap:10px}.r.i{grid-template-columns:1fr 84px 80px 100px}.r.o{grid-template-columns:1fr 84px 100px}.dl svg{display:none}}
 
 /* ---------------------------------------------------------------- телефон: вкладки внизу */
 @media (max-width:900px){
@@ -320,10 +320,17 @@ html[lang=ru] .dual>[data-l=en],html[lang=en] .dual>[data-l=ru]{visibility:hidde
 @media (max-width:900px) and (max-height:700px){.mk{gap:8px}.mkl{gap:6px}.wr{min-height:50px;gap:3px 10px;padding:5px 14px}.r{min-height:38px}.dl{min-height:34px;width:40px}.r.i,.r.o{min-height:42px}.fg div{padding:7px 14px;gap:1px}}
 /* узкий телефон и переключатель вариантов: чтобы знак не упирался в кнопки */
 @media (max-width:430px){.hdr:has(.var:not([hidden])){gap:8px;padding-left:12px;padding-right:8px}.right:has(.var:not([hidden])){gap:4px}.right:has(.var:not([hidden])) .hb{width:40px;min-height:40px}}
-@media (min-width:901px) and (max-width:1535px){.many .home:not([hidden])~.brand .proj,.hdr:has(.var:not([hidden])) .home:not([hidden])~.brand .proj{display:none}}
-@media (min-width:901px) and (max-width:1180px){.many .home:not([hidden])~.brand{display:none}}
+@media (min-width:900.1px) and (max-width:1535px){.many .home:not([hidden])~.brand .proj,.hdr:has(.var:not([hidden])) .home:not([hidden])~.brand .proj{display:none}}
+@media (min-width:900.1px) and (max-width:1180px){.many .home:not([hidden])~.brand{display:none}}
 @media (max-width:950px) and (max-height:520px) and (orientation:landscape){.many .home:not([hidden])~.brand,.hdr:has(.var:not([hidden])) .home:not([hidden])~.brand{display:none}}
 @media (max-width:740px) and (max-height:520px) and (orientation:landscape){.hdr .right #fs{display:none}.hdr{gap:8px}.many .tabs{gap:3px}.many .tabs button{padding:0 5px}.many .hdr .left .home{padding:0 8px 0 3px}.many .hdr:has(.var:not([hidden])) .home span{display:none}.many .hdr:has(.var:not([hidden])) .left .home{width:40px;padding:0}}
+/* компьютер: в шапке тесно — сначала кнопка установки значком, потом без знака, на узком — «Назад» стрелкой */
+@media (min-width:900.1px) and (max-width:1299px){html:not(.noinst) .hdr:has(#install:not([hidden])) #install{width:44px;padding:0}html:not(.noinst) .hdr:has(#install:not([hidden])) #install .lbl2{display:none}}
+@media (min-width:900.1px) and (max-width:1719px){html:not(.noinst) .hdr:has(.var:not([hidden])):has(#install:not([hidden])) #install{width:44px;padding:0}html:not(.noinst) .hdr:has(.var:not([hidden])):has(#install:not([hidden])) #install .lbl2{display:none}}
+@media (min-width:900.1px) and (max-width:1259px){html:not(.noinst) .hdr:has(.var:not([hidden])):has(#install:not([hidden])) .home:not([hidden])~.brand{display:none}}
+@media (min-width:900.1px) and (max-width:1039px){.hdr:has(.var:not([hidden])) .left .home{width:44px;padding:0}.hdr:has(.var:not([hidden])) .home span{display:none}}
+@media (min-width:900.1px) and (max-width:969px){.hdr:has(.var:not([hidden])) .right #fs{display:none}}
+@media (min-width:900.1px) and (max-width:939px){.hdr .left .home{width:44px;padding:0}.hdr .home span{display:none}}
 @media (max-width:440px){.home:not([hidden])~.brand{display:none}}
 @media (max-width:525px){.hdr:has(.var:not([hidden])) .home:not([hidden])~.brand{display:none}}      /* два переключателя — вместо знака «Назад» */
 @media (max-width:389px){.right:has(.var:not([hidden])) :is(.lang button,.var a){padding:0 7px}}
@@ -360,8 +367,8 @@ html[lang=ru] .dual>[data-l=en],html[lang=en] .dual>[data-l=ru]{visibility:hidde
 @media (max-height:400px) and (orientation:landscape){.joy{width:108px;height:108px;bottom:calc(var(--dockh,52px) + 32px)}}      /* низкий экран: джойстик не касается таблички помещения */
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<link rel="stylesheet" href="skin.css?v=202612241400">
-<script src="skin.js?v=202612241400"></script>
+<link rel="stylesheet" href="skin.css?v=202612241409">
+<script src="skin.js?v=202612241409"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
 <body data-tab="renders">
@@ -498,6 +505,6 @@ html[lang=ru] .dual>[data-l=en],html[lang=en] .dual>[data-l=ru]{visibility:hidde
   <button id="apphint-ok" type="button" class="btn solid" data-t="ok">Понятно</button>
 </div>
 
-<script type="module" src="app.js?v=202612241400"></script>
+<script type="module" src="app.js?v=202612241409"></script>
 </body>
 </html>
