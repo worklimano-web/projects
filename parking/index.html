@@ -104,6 +104,12 @@ html[lang=ru] .dual>[data-l=en],html[lang=en] .dual>[data-l=ru]{visibility:hidde
 .dinfo .dual{max-width:100%}
 .dinfo .dual>span{overflow:hidden;text-overflow:ellipsis}
 .dback{flex:none;padding:0 18px 0 12px;gap:6px}
+.dact{display:flex;justify-content:flex-end;gap:10px}.dact:not(:has(>:not([hidden]))){display:none}
+#upb{gap:8px;padding:0 18px 0 14px}#upb[hidden],.waitl[hidden]{display:none}
+.waitl{flex:none;display:flex;align-items:center;gap:10px;min-height:48px;padding:0 14px 0 20px;border:2px solid var(--accent);border-radius:999px;background:var(--panel);color:#fff;text-decoration:none}
+.waitl.sub{display:none}.waitl .go{margin-left:auto}.waitl svg{flex:none;width:20px;height:20px;transform:scaleX(-1)}
+.dnone{grid-column:1/-1;padding:12px 0}
+@media (max-width:1280px){.dtop:not(.fltop) #upb{width:48px;padding:0;justify-content:center}.dtop:not(.fltop) #upb .dual{display:none}}
 #pdf{min-width:236px}
 #pdf .ps{display:none}
 .sheetc{display:flex;flex-direction:column;border-radius:12px;overflow:hidden;background:var(--panel);text-decoration:none}
@@ -121,7 +127,7 @@ html[lang=ru] .dual>[data-l=en],html[lang=en] .dual>[data-l=ru]{visibility:hidde
 .flc .ph{height:100%;min-height:0;background:#fff}.flc .ph img{position:absolute;inset:0}
 .flc .cap{height:auto;display:grid;gap:4px;padding:8px 8px 8px 22px}.flc .cap b{font-size:var(--f1);line-height:1.15;font-weight:500}
 .flc .fli{padding:0 22px 0 8px;display:grid}.flc .fli svg{width:28px;height:28px}
-.dtop h1[hidden]{display:none}.fln{font-size:var(--f1);line-height:1.08}.fln .dual>span{white-space:normal}.dtop.infl .dinfo{grid-column:1;grid-row:1}.dtop.infl .dsw{grid-column:2;grid-row:1;justify-self:start}.dtop.infl #pdf{grid-column:3;grid-row:1}
+.dtop h1[hidden]{display:none}.fln{font-size:var(--f1);line-height:1.08}.fln .dual>span{white-space:normal}.dtop.infl .dinfo{grid-column:1;grid-row:1}.dtop.infl .dsw{grid-column:2;grid-row:1;justify-self:start}.dact{grid-column:3;grid-row:1}
 .sfail{position:fixed;inset:var(--hdr) 0 0;display:grid;place-items:center;padding:24px;text-align:center;font-size:var(--f1);line-height:1.3}
 .noimg{position:absolute;inset:0;display:grid;place-items:center;color:var(--panel);font-size:var(--f1)}
 
@@ -284,14 +290,16 @@ html[lang=ru] .dual>[data-l=en],html[lang=en] .dual>[data-l=ru]{visibility:hidde
   .card .ov{padding:28px 8px 7px;line-height:1.15}
   .dtop{grid-template-columns:1fr auto;gap:8px}              /* переключатель — во всю ширину, ниже — сколько чертежей и «PDF» */
   .dtop h1,.dsw{grid-column:1/-1;grid-row:1}
-  .dtop.infl #pdf{grid-column:2}.dtop.infl .dsw{grid-column:1/-1;grid-row:2;justify-self:stretch}
+  .dtop.infl .dact{grid-row:1}.dtop.infl .dsw{grid-column:1/-1;grid-row:2;justify-self:stretch}
   .dtop.fltop h1{grid-column:1;align-self:center}.dtop.fltop .dinfo{grid-column:2;grid-row:1;padding-right:2px}
   .ggrid.fls{grid-template-columns:minmax(0,1fr);gap:10px}.flc .cap{padding:6px 6px 6px 18px}.flc .fli{padding:0 16px 0 6px}
   .dsw{min-height:48px}
   .dsw button{flex:1;padding:0 6px}
   .dinfo{grid-column:1;grid-row:2;gap:10px;height:44px;padding-left:2px}
   .dback{min-height:44px;padding:0 14px 0 8px}
-  #pdf{grid-column:2;grid-row:2;min-width:0;padding:0 16px;gap:6px}
+  .dact{grid-column:2;grid-row:2;gap:8px}.dtop.fltop .dact{grid-row:1}.dtop.fltop:has(#upb:not([hidden])) .dinfo{display:none}
+  .dtop #upb{min-height:44px}.dtop:not(.fltop) #upb{width:44px}
+  #pdf{min-width:0;padding:0 16px;gap:6px}
   #pdf .pl{display:none}#pdf .ps{display:inline}
   .sheetc,.card .ph{border-radius:10px}
   .sheetc .ph{border-radius:0}
@@ -358,10 +366,10 @@ html[lang=ru] .dual>[data-l=en],html[lang=en] .dual>[data-l=ru]{visibility:hidde
   .dtop .dsw,.dtop #pdf{min-height:40px}
   .dsw button{min-height:32px;padding:0 14px}
   .dinfo{grid-column:2;grid-row:1;height:40px}
-  .dtop.infl .dsw{grid-column:2;grid-row:1;justify-self:start}.dtop.infl #pdf{grid-column:3}
+  .dtop.infl .dsw{grid-column:2;grid-row:1;justify-self:start}.dtop.infl .dact{grid-column:3}
   .ggrid.fls{grid-template-columns:repeat(2,minmax(0,1fr))}
   .dback{min-height:40px}
-  #pdf{grid-column:3;grid-row:1}
+  .dact,.dtop.fltop .dact{grid-column:3;grid-row:1}.dtop #upb{min-height:40px}.waitl{min-height:40px}
   .lb-info{padding:40px 80px 12px 18px}
   .lb-info p{display:none}
   .lb-info .acts{margin-top:8px}
@@ -394,8 +402,8 @@ html[lang=ru] .dual>[data-l=en],html[lang=en] .dual>[data-l=ru]{visibility:hidde
 @media (max-height:400px) and (orientation:landscape){.joy{width:108px;height:108px;bottom:calc(var(--dockh,52px) + 32px)}}      /* низкий экран: джойстик не касается таблички помещения */
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<link rel="stylesheet" href="skin.css?v=202612241535">
-<script src="skin.js?v=202612241535"></script>
+<link rel="stylesheet" href="skin.css?v=202612241645">
+<script src="skin.js?v=202612241645"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
 <body data-tab="renders">
@@ -403,19 +411,13 @@ html[lang=ru] .dual>[data-l=en],html[lang=en] .dual>[data-l=ru]{visibility:hidde
 <header class="hdr">
   <div class="left">
   <a class="hb home" id="home" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5 7.5 12l7 7"/></svg><span data-t="s_back">Назад</span></a>
-  <a class="brand" href="#renders" aria-label="TECH-OM HH DESIGN">
+  <a class="brand" href="#drawings" aria-label="TECH-OM HH DESIGN">
     <span class="mark">TECH-OM <b>HH</b> DESIGN</span>
     <span class="proj"><b data-t="title">Кондиционирование паркинга</b><span data-t="floor">Технический проект</span></span>
   </a>
   </div>
   <nav class="tabs" role="tablist" aria-label="Разделы">
-    <button role="tab" id="t-renders" data-tab="renders" aria-selected="true" aria-controls="tab-renders">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="m3 16 5-5 4 4 3-3 6 6"/><circle cx="16.5" cy="8.5" r="1.5"/></svg>
-      <span data-t="tab_renders">Визуализации</span></button>
-    <button role="tab" id="t-walk" data-tab="walk" aria-selected="false" aria-controls="tab-walk">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2.8 20 7.4v9.2l-8 4.6-8-4.6V7.4z"/><path d="M4 7.4l8 4.6 8-4.6M12 12v9.2"/></svg>
-      <span data-t="tab_walk">3D-прогулка</span></button>
-    <button role="tab" id="t-drawings" data-tab="drawings" aria-selected="false" aria-controls="tab-drawings">
+    <button role="tab" id="t-drawings" data-tab="drawings" aria-selected="true" aria-controls="tab-drawings">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 3.5h11l5 5v12H4z"/><path d="M15 3.5v5h5M8 13h8M8 16.5h8M8 9.5h4"/></svg>
       <span data-t="tab_drawings">Документы</span></button>
     <button role="tab" id="t-plan" data-tab="plan" aria-selected="false" aria-controls="tab-plan" hidden>
@@ -424,6 +426,12 @@ html[lang=ru] .dual>[data-l=en],html[lang=en] .dual>[data-l=ru]{visibility:hidde
     <button role="tab" id="t-fin" data-tab="fin" aria-selected="false" aria-controls="tab-fin" hidden>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M18 6.5A7 7 0 1 0 18 17.5M4 10.5h9M4 13.5h9"/></svg>
       <span data-t="tab_fin">Финансы</span></button>
+    <button role="tab" id="t-renders" data-tab="renders" aria-selected="false" aria-controls="tab-renders">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="m3 16 5-5 4 4 3-3 6 6"/><circle cx="16.5" cy="8.5" r="1.5"/></svg>
+      <span data-t="tab_renders">Визуализации</span></button>
+    <button role="tab" id="t-walk" data-tab="walk" aria-selected="false" aria-controls="tab-walk">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2.8 20 7.4v9.2l-8 4.6-8-4.6V7.4z"/><path d="M4 7.4l8 4.6 8-4.6M12 12v9.2"/></svg>
+      <span data-t="tab_walk">3D-прогулка</span></button>
   </nav>
   <div class="right">
     <button id="install" class="hb" type="button" hidden>
@@ -438,7 +446,7 @@ html[lang=ru] .dual>[data-l=en],html[lang=en] .dual>[data-l=ru]{visibility:hidde
 </header>
 
 <main>
-<section id="tab-renders" class="tab page in" role="tabpanel" aria-labelledby="t-renders">
+<section id="tab-renders" class="tab page" role="tabpanel" aria-labelledby="t-renders" hidden>
   <div class="gfit">
     <div class="gtop">
       <div>
@@ -486,14 +494,15 @@ html[lang=ru] .dual>[data-l=en],html[lang=en] .dual>[data-l=ru]{visibility:hidde
   </div>
 </section>
 
-<section id="tab-drawings" class="tab page" role="tabpanel" aria-labelledby="t-drawings" hidden>
+<section id="tab-drawings" class="tab page in" role="tabpanel" aria-labelledby="t-drawings">
   <div class="gfit">
     <div class="gtop dtop">
       <h1 id="d-h" data-t="d_h" data-html="1">Документы</h1>
       <div id="dsw" class="dsw" role="group" hidden><button type="button" data-m="work"></button><button type="button" data-m="src"></button><button type="button" data-m="up"></button></div>
       <div id="dinfo" class="dinfo"></div>
-      <a id="pdf" class="btn solid" href="#" download></a>
+      <div class="dact"><a id="upb" class="btn" href="#" hidden></a><a id="pdf" class="btn solid" href="#" download></a></div>
     </div>
+    <a id="wait" class="waitl" href="#" hidden></a>
     <div id="sgrid" class="ggrid"></div>
     <div id="ulist" class="ulist" hidden></div>
   </div>
@@ -532,6 +541,6 @@ html[lang=ru] .dual>[data-l=en],html[lang=en] .dual>[data-l=ru]{visibility:hidde
   <button id="apphint-ok" type="button" class="btn solid" data-t="ok">Понятно</button>
 </div>
 
-<script type="module" src="app.js?v=202612241535"></script>
+<script type="module" src="app.js?v=202612241645"></script>
 </body>
 </html>

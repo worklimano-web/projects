@@ -9,10 +9,10 @@ html[data-skin=sea]{--bg:#E6EBF2}
 html{background:var(--bg)}
 
 /* внутри синих полей и поверх картинок — белое */
-.seg,.lang,.dsw,.tabs button,.hb,.btn,.hbtn,.ib,.dback,.back,.up,.arr,.uarr,.uic,.up-ic,.lb-btn,.pv-x,
-.sheetc,.wr,.fg div,.bx,.ur,.up-r,.pc,.search,.up-sel,.glass,.vgrid button,.card .ov,.lb-info,.pv-cap,.media{
+.seg,.lang,.dsw,.tabs button,.hb,.btn,.hbtn,.ib,.dback,.waitl,.back,.arr,.uarr,.uic,.up-ic,.lb-btn,.pv-x,
+.sheetc,.wr,.fg div,.bx,.ur,.up-r,.pc,.pr,.search,.up-sel,.glass,.vgrid button,.card .ov,.lb-info,.pv-cap,.media{
   --ink:#fff;--gold:#fff;--line:rgba(255,255,255,.3);--frame:rgba(255,255,255,.7);color:#fff}
-.seg,.lang,.dsw,.tabs button,.hb,.btn,.hbtn,.ib,.dback,.back,.up,.arr,.uarr,.lb-btn,.pv-x,.wr,.fg div,.bx,.ur,.up-r,.pc,.search,.up-sel select{background:var(--panel);border-color:var(--panel)}
+.seg,.lang,.dsw,.tabs button,.hb,.btn,.hbtn,.ib,.dback,.waitl,.back,.arr,.uarr,.lb-btn,.pv-x,.wr,.fg div,.bx,.ur,.up-r,.pc,.pr,.search,.up-sel select{background:var(--panel);border-color:var(--panel)}
 /* кнопка на синем поле или на картинке — в белой рамке */
 .bx .btn,.pc .btn,.media .arr,.pv-stage .arr,.pv-x,.uic,.up-ic,.vgrid button,.lb-btn,.stage .ib,.stage .seg,.lb-info .btn{border-color:rgba(255,255,255,.7)}
 .uic,.up-ic{background:none}
@@ -21,7 +21,19 @@ html{background:var(--bg)}
 .pc .btn.solid,.lb-info .btn.solid{border-color:var(--fill)}
 .who{background:var(--soft);color:#fff}
 .scrim{background:rgba(27,42,74,.55)}
-.hbtn.glass{border-color:var(--accent)}
+.hbtn.glass,.waitl,.pr.wait,.pc.wait{border-color:var(--accent)}
+
+/* окно «Оформление»: фон и вид списка */
+.skd-bg{position:fixed;inset:0;z-index:118;background:rgba(27,42,74,.55)}
+.skd{position:fixed;z-index:119;left:50%;top:50%;transform:translate(-50%,-50%);width:min(420px,92vw);max-height:94vh;box-sizing:border-box;padding:20px;border:1px solid var(--line);border-radius:18px;background:var(--bg);color:var(--ink);display:grid;gap:10px}
+.skd-bg[hidden],.skd[hidden]{display:none}
+.skd-h:not(:first-child){margin-top:8px}
+.skd-g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.skd button{min-height:52px;padding:0 10px;border:1px solid var(--panel);border-radius:999px;background:var(--panel);color:#fff;font:inherit;text-transform:inherit;letter-spacing:inherit;cursor:pointer;display:grid;place-items:center;text-align:center}
+.skd button .dual{justify-items:center}
+.skd button[aria-pressed=true]{background:var(--fill);border-color:var(--fill);color:var(--onfill)}
+.skd .skd-ok{margin-top:10px}
+@media (max-height:380px){.skd{padding:12px;gap:6px}.skd button{min-height:42px}.skd-h:not(:first-child){margin-top:2px}.skd .skd-ok{margin-top:4px}}
 
 /* кнопка «скин»: кружок из двух цветов */
 .skinb{flex:none;display:grid;place-items:center;width:44px;height:44px;min-height:0;padding:0;border:1px solid var(--panel);border-radius:50%;background:var(--panel);cursor:pointer}
