@@ -12,20 +12,20 @@ const pl = (n, a, b, c) => { const m = n % 100, k = n % 10; return m > 10 && m <
 const T = {
   ru: {
     projects: n => pl(n, 'проект', 'проекта', 'проектов'), views: n => pl(n, 'визуализация', 'визуализации', 'визуализаций'),
-    sheets: n => pl(n, 'лист чертежей', 'листа чертежей', 'листов чертежей'), area: 'м² в проектах',
+    sheets: n => pl(n, 'документ', 'документа', 'документов'), area: 'м² в проектах',
     works: n => pl(n, 'работа', 'работы', 'работ'), end: 'окончание',
     found: (n, all) => n === all ? `<b>${n}</b> ${pl(n, 'проект', 'проекта', 'проектов')}` : `найдено <b>${n}</b> из ${all}`,
     ph: 'Введите ключевое слово для поиска', open: 'Открыть проект', look: 'Просмотр', renders: 'Визуализации', walk: '3D-прогулка',
-    drawings: 'Чертежи', updated: 'обновлено', year: 'год', close: 'Закрыть', prev: 'Назад', next: 'Вперёд',
+    drawings: 'Документы', updated: 'обновлено', year: 'год', close: 'Закрыть', prev: 'Назад', next: 'Вперёд',
     nviews: 'визуализаций', nsheets: 'листов', search: 'Поиск по проектам'
   },
   en: {
     projects: n => n === 1 ? 'project' : 'projects', views: n => n === 1 ? 'render' : 'renders',
-    sheets: n => n === 1 ? 'drawing sheet' : 'drawing sheets', area: 'm² designed',
+    sheets: n => n === 1 ? 'document' : 'documents', area: 'm² designed',
     works: n => n === 1 ? 'job' : 'jobs', end: 'completion',
     found: (n, all) => n === all ? `<b>${n}</b> ${n === 1 ? 'project' : 'projects'}` : `<b>${n}</b> of ${all} found`,
     ph: 'Enter a keyword to search', open: 'Open project', look: 'Preview', renders: 'Renders', walk: '3D walk',
-    drawings: 'Drawings', updated: 'updated', year: 'year', close: 'Close', prev: 'Back', next: 'Next',
+    drawings: 'Documents', updated: 'updated', year: 'year', close: 'Close', prev: 'Back', next: 'Next',
     nviews: 'renders', nsheets: 'sheets', search: 'Search projects'
   }
 };
