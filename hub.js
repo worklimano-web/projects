@@ -15,6 +15,7 @@ const T = {
     sheets: n => pl(n, 'документ', 'документа', 'документов'), area: 'м² в проектах',
     works: n => pl(n, 'работа', 'работы', 'работ'), end: 'окончание',
     found: (n, all) => n === all ? `<b>${n}</b> ${pl(n, 'проект', 'проекта', 'проектов')}` : `найдено <b>${n}</b> из ${all}`,
+    docs: (p, d) => `${p ? `<b>${p}</b> ${pl(p, 'проект', 'проекта', 'проектов')}, ` : ''}<b>${d}</b> ${pl(d, 'документ', 'документа', 'документов')}`,
     ph: 'Введите ключевое слово для поиска', open: 'Открыть проект', look: 'Просмотр', renders: 'Визуализации', walk: '3D-прогулка',
     drawings: 'Документы', updated: 'обновлено', year: 'год', close: 'Закрыть', prev: 'Назад', next: 'Вперёд',
     nviews: 'визуализаций', nsheets: 'листов', search: 'Поиск по проектам'
@@ -24,6 +25,7 @@ const T = {
     sheets: n => n === 1 ? 'document' : 'documents', area: 'm² designed',
     works: n => n === 1 ? 'job' : 'jobs', end: 'completion',
     found: (n, all) => n === all ? `<b>${n}</b> ${n === 1 ? 'project' : 'projects'}` : `<b>${n}</b> of ${all} found`,
+    docs: (p, d) => `${p ? `<b>${p}</b> ${p === 1 ? 'project' : 'projects'}, ` : ''}<b>${d}</b> ${d === 1 ? 'document' : 'documents'}`,
     ph: 'Enter a keyword to search', open: 'Open project', look: 'Preview', renders: 'Renders', walk: '3D walk',
     drawings: 'Documents', updated: 'updated', year: 'year', close: 'Close', prev: 'Back', next: 'Next',
     nviews: 'renders', nsheets: 'sheets', search: 'Search projects'
@@ -65,15 +67,6 @@ function backBtn(b) {
   a.href = u;
   $('hdr').prepend(a);
 }
-// «Загрузить» — раздел загрузки документов (Олег 24.12): только если сервер дал hub.json → "upload": {"url", "api"}; на открытом сайте кнопки нет
-function upBtn(b) {
-  const u = ownUrl(b);
-  if (!u) return;
-  const a = el('a', 'up', `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V5m0 0-4 4m4-4 4 4M4.5 15.5v4h15v-4"/></svg>${dual('Загрузить', 'Upload')}`);
-  a.href = u;
-  a.setAttribute('aria-label', 'Загрузить');
-  document.querySelector('.right').prepend(a);
-}
 
 // ------------------------------------------------------------------ галерея проектов слева направо
 const track = $('track');
@@ -88,11 +81,11 @@ function factsHTML(p) {
 function kick(p) {
   const r = [p.kind.ru, p.floor.ru, p.place.ru].filter(Boolean).join(' · ');
   const e = [p.kind.en, p.floor.en, p.place.en].filter(Boolean).join(' · ');
-  return dual(esc(r), esc(e));
+  return dual((p.wait ? 'Ждёт решения · ' : '') + esc(r), (p.wait ? 'Awaiting decision · ' : '') + esc(e));
 }
 function cards() {
   for (const p of H.projects) {
-    const a = el('article', 'pc rv');
+    const a = el('article', 'pc rv' + (p.wait ? ' wait' : ''));
     a.dataset.slug = p.slug;
     const cov = p.views.find(v => v.key === p.cover) || p.views[0];
     a.innerHTML = `<div class="media">
@@ -138,25 +131,92 @@ function cards() {
   }
   $('gprev').addEventListener('click', () => page(-1));
   $('gnext').addEventListener('click', () => page(1));
-  track.addEventListener('scroll', rail, { passive: true });
+  for (const t of [track, rows]) t.addEventListener('scroll', rail, { passive: true });
+  rows.addEventListener('keydown', e => { if (e.key === 'ArrowRight') page(1); if (e.key === 'ArrowLeft') page(-1); });
   addEventListener('resize', rail);
   track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') page(1); if (e.key === 'ArrowLeft') page(-1); });
   rail();
 }
+// ------------------------------------------------------------------ вид «строки» (рабочая панель, Олег 24.12) и найденные документы
+const rows = $('rows'), SVG = (d, w = 2) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+const NEXT = SVG('m9 5 7 7-7 7'), DOC = SVG('M5 3.5h10l4 4.5v12.5H5zM14.5 3.5V8H19M8.5 12.5h7M8.5 16h7', 1.7);
+const sc = () => rows.hidden ? track : rows;                          // что сейчас листаем
+const nDoc = n => [`${n}\u00a0${T.ru.sheets(n)}`, `${n}\u00a0${T.en.sheets(n)}`];
+const line = a => a.filter(Boolean).join(' · ');
+function row(href, pic, ru, en, s1, s2, cls = '') {
+  const a = el('a', 'pr ' + cls, `<span class="pi">${pic}</span><span class="pt"><b>${dual(ru, en)}</b><span>${dual(s1, s2)}</span></span>${NEXT}`);
+  if (href) a.href = href;
+  return a;
+}
+function projectRow(p) {                                             // название, ждёт ли решения, сколько документов, когда обновлён
+  const cov = p.views.find(v => v.key === p.cover) || p.views[0], d = p.n_sheets ? nDoc(p.n_sheets) : ['', ''];
+  const w = p.works ? [`${p.works}\u00a0${T.ru.works(p.works)}`, `${p.works}\u00a0${T.en.works(p.works)}`] : ['', ''];
+  return row(p.url, `<img src="${esc(cov ? cov.t : 'icons/icon-192.png')}" alt="" decoding="async">`, esc(p.h.ru), esc(p.h.en || p.h.ru),
+    line([p.wait && 'Ждёт решения', d[0], w[0], !p.wait && esc(p.updated)]), line([p.wait && 'Awaiting decision', d[1], w[1], !p.wait && esc(p.updated)]), p.wait ? 'wait' : '');
+}
+function layoutRows() {
+  if (rows.hidden) return;
+  const cs = getComputedStyle(rows), g = parseFloat(cs.rowGap) || 10, H0 = rows.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom), W0 = rows.clientWidth;
+  const low = parseFloat(cs.getPropertyValue('--low')) || 84, n = Math.max(1, Math.floor((H0 + g) / (low + g))), c = W0 >= 1150 ? 3 : W0 >= 700 ? 2 : 1;
+  rows.style.setProperty('--rh', Math.min(parseFloat(cs.getPropertyValue('--top')) || 116, Math.floor((H0 - (n - 1) * g) / n)) + 'px');
+  rows.style.setProperty('--rn', n); rows.style.setProperty('--rc', c);
+  rail();
+}
+// документы по названию во всех проектах: листы — из site.json проектов, загруженные файлы — сервер (hub.json → upload.search: true)
+let DOCS = null, UP = { q: '', list: [] };
+const day = s => String(s || '').slice(0, 10).split('-').reverse().join('.');
+function loadDocs() {
+  return DOCS = DOCS || Promise.all(H.projects.filter(p => p.url && new URL(p.url).origin === location.origin).map(async p => {
+    try {
+      const r = await fetch(new URL('site.json', p.url), { cache: 'no-cache', credentials: 'same-origin' }); if (!r.ok) return [];
+      const s = await r.json(), F = s.floors || [], fl = x => F.find(f => f.n === (x.floor ?? 0));
+      const one = (set, x, i) => { const f = fl(x), pg = x.pages > 1 ? ` · ${x.page} / ${x.pages}` : '', en = (x.en || (x.kind_en ? `${x.kind_en} ${x.code}` : x.name)) + pg; return { href: `${p.url}?doc=${set}-${i}`, ru: (set === 's' ? x.name : x.ru) + pg, en, code: x.code || '', p, f, date: x.date || '', hay: norm([x.code, set === 's' ? x.name : x.ru, en, p.h.ru, p.h.en, f && f.ru, f && f.en].join(' ')) }; };
+      let k = 0;
+      return [...(s.sheets || []).map((x, i) => one('s', x, i)), ...(s.source || []).flatMap(g => g.items).filter(x => x.thumb).map(x => one('b', x, k++))];
+    } catch (e) { return []; }
+  })).then(a => a.flat());
+}
+async function serverDocs(q) {
+  const U = H.upload || {}, api = U.search === true ? ownUrl({ url: U.api }) : '';
+  if (!api) return [];
+  try { const r = await fetch(`${api.replace(/\/$/, '')}/files?q=${encodeURIComponent(q)}`, { credentials: 'same-origin', cache: 'no-store' }); if (!r.ok) return []; const d = await r.json(); return Array.isArray(d) ? d : d.files || []; } catch (e) { return []; }
+}
+const docRow = x => { const s = L => line([x.code, x.p.h[L] || x.p.h.ru, x.f && x.f[L], x.date].map(esc)); return row(x.href, DOC, esc(x.ru), esc(x.en), s('ru'), s('en'), 'doc'); };
+function fileRow(x) {
+  const p = P[x.slug], u = ownUrl(x); if (!p || !u) return null;
+  const f = (p.floors || []).find(q => q.n === x.floor), s = L => line([p.h[L] || p.h.ru, x.folder === 'finance' ? (L === 'ru' ? 'Финансовые документы' : 'Financial documents') : f && f[L], day(x.date), x.by].map(esc));
+  const a = row(u, DOC, esc(x.name), esc(x.name), s('ru'), s('en'), 'doc'); a.setAttribute('download', ''); return a;
+}
+let turnNo = 0;
+async function drawRows(words, q) {
+  const me = ++turnNo, list = H.projects.filter(p => !p.card.hidden).map(projectRow);
+  rows.replaceChildren(...list); rows.scrollTo({ left: 0 }); layoutRows();
+  if (!words.length || norm(q).length < 2) return 0;
+  const [D, S] = await Promise.all([loadDocs(), serverDocs(q)]);
+  if (me !== turnNo) return 0;                                        // уже набрали другое
+  const nq = norm(q).trim(), whole = x => x.hay.includes(nq), all = D.filter(x => words.every(w => x.hay.includes(w))), code = !/\s/.test(q.trim()) && all.some(whole);      // набран код листа — только он; иначе точные совпадения первыми
+  const hit = code ? all.filter(whole) : [...all.filter(whole), ...all.filter(x => !whole(x))];
+  const found = [...hit.slice(0, 60).map(docRow), ...S.slice(0, 50).map(fileRow).filter(Boolean)];
+  rows.append(...found); layoutRows();
+  return found.length;
+}
+document.addEventListener('hh-list', () => H && apply(false));
+new ResizeObserver(layoutRows).observe(rows);
 function page(d) {
+  if (!rows.hidden) return rows.scrollBy({ left: d * (rows.clientWidth - 2 * parseFloat(getComputedStyle(rows).paddingLeft) + 10), behavior: reduce ? 'auto' : 'smooth' });
   const c = [...track.children].find(x => !x.hidden);
   const step = c ? c.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 24) : track.clientWidth * .8;
   track.scrollBy({ left: d * step, behavior: reduce ? 'auto' : 'smooth' });
 }
 function rail() {
-  const max = track.scrollWidth - track.clientWidth;
-  const w = track.scrollWidth ? Math.min(1, track.clientWidth / track.scrollWidth) : 1;
+  const t = sc(), max = t.scrollWidth - t.clientWidth;
+  const w = t.scrollWidth ? Math.min(1, t.clientWidth / t.scrollWidth) : 1;
   const r = $('rail');
   r.style.width = (w * 100) + '%';
-  r.style.left = (max > 0 ? (track.scrollLeft / max) * (1 - w) * 100 : 0) + '%';
+  r.style.left = (max > 0 ? (t.scrollLeft / max) * (1 - w) * 100 : 0) + '%';
   $('gnav').hidden = max < 4;                                        // все проекты уже видны — листать нечего
-  $('gprev').disabled = track.scrollLeft < 4;
-  $('gnext').disabled = track.scrollLeft > max - 4;
+  $('gprev').disabled = t.scrollLeft < 4;
+  $('gnext').disabled = t.scrollLeft > max - 4;
 }
 // перетаскивание мышью
 let dragged = false;
@@ -196,12 +256,15 @@ function apply(url = true) {
     p.card.hidden = !ok;
     if (ok) { n++; p.card.classList.add('in'); }
   }
-  $('count').innerHTML = T[lang].found(n, H.projects.length);
-  $('empty').hidden = n > 0 || !H.projects.length;
-  $('none').hidden = H.projects.length > 0;
-  track.hidden = n === 0;
+  const rowsOn = document.documentElement.dataset.list !== 'cards' || words.length > 0;       // поиск — всегда строками: проекты, за ними документы
+  const total = (k, q) => {
+    $('count').innerHTML = k ? T[lang].docs(q, k) : T[lang].found(q, H.projects.length);
+    $('empty').hidden = q + k > 0 || !H.projects.length; $('none').hidden = H.projects.length > 0;
+    rows.hidden = !rowsOn || !(q + k); track.hidden = rowsOn || !q; layoutRows(); rail();
+  };
+  total(0, n);
   track.scrollTo({ left: 0 });
-  rail();
+  if (rowsOn) drawRows(words, $('q').value).then(k => { if (k) total(k, n); });
   if (url) {
     const u = new URL(location.href);
     if ($('q').value) u.searchParams.set('q', $('q').value); else u.searchParams.delete('q');
@@ -227,9 +290,9 @@ function open(slug, i = 0, push = true) {
     <div class="pv-go">
       <a class="btn solid" href="${lnk('')}"${go}>${dual(T.ru.open, T.en.open)}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
       <div class="two"${go}>
+        ${p.n_sheets ? `<a class="btn" href="${lnk('#drawings')}">${dual(T.ru.drawings, T.en.drawings)}</a>` : ''}
         ${p.n_views ? `<a class="btn" href="${lnk('#renders')}">${dual(T.ru.renders, T.en.renders)}</a>` : ''}
         ${p.n_views && p.walk !== false ? `<a class="btn" href="${lnk('#walk')}">${dual(T.ru.walk, T.en.walk)}</a>` : ''}
-        ${p.n_sheets ? `<a class="btn" href="${lnk('#drawings')}">${dual(T.ru.drawings, T.en.drawings)}</a>` : ''}
       </div>
       ${(p.links || []).map(l => `<a class="btn" href="${esc(l.href)}">${dual(esc(l.ru), esc(l.en))}</a>`).join('')}
     </div>`;
@@ -321,7 +384,6 @@ fetch('hub.json', { cache: 'no-cache', credentials: 'same-origin' }).then(r => {
   if (!Array.isArray(h.projects)) throw new Error('hub.json');
   H = h;
   backBtn(H.back);
-  upBtn(H.upload);
   instOn = !H.back || H.install === true;                            // на сервере PD установка — только когда он её включит
   instShow();
   for (const p of H.projects) {
@@ -333,6 +395,9 @@ fetch('hub.json', { cache: 'no-cache', credentials: 'same-origin' }).then(r => {
       ...p.views.flatMap(v => [v.ru, v.en, v.d_ru, v.d_en])].join(' '));
     P[p.slug] = p;
   }
+  const when = p => String(p.updated || '').split('.').reverse().join('');          // ждут решения — первыми, дальше свежие сверху
+  H.projects.forEach((p, i) => { p.i = i; });
+  H.projects.sort((a, b) => !!b.wait - !!a.wait || when(b).localeCompare(when(a)) || a.i - b.i);
   cards();
   const u = new URL(location.href);
   if (u.searchParams.get('q')) $('q').value = u.searchParams.get('q');

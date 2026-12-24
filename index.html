@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-list="rows">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -23,9 +23,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="hub.css?v=202612241536">
-<link rel="stylesheet" href="skin.css?v=202612241536">
-<script src="skin.js?v=202612241536"></script>
+<link rel="stylesheet" href="hub.css?v=202612241645">
+<link rel="stylesheet" href="skin.css?v=202612241645">
+<script src="skin.js?v=202612241645"></script>
 </head>
 <body>
 <header class="hdr" id="hdr">
@@ -59,6 +59,7 @@
   <!-- галерея проектов слева направо -->
   <section class="gal" id="gallery">
     <div class="track" id="track" tabindex="0" aria-label="Проекты"></div>
+    <div class="rows" id="rows" tabindex="0" aria-label="Проекты" hidden></div>
     <div class="rail"><span id="rail"></span></div>
     <div class="empty" id="none" hidden><b class="dual"><span data-l="ru">Проектов пока нет</span><span data-l="en">No projects yet</span></b></div>
     <div class="empty" id="empty" hidden>
@@ -94,6 +95,6 @@
   <button id="apphint-ok" type="button" class="btn solid"><span class="dual"><span data-l="ru">Понятно</span><span data-l="en">Got it</span></span></button>
 </div>
 
-<script src="hub.js?v=202612241536"></script>
+<script src="hub.js?v=202612241645"></script>
 </body>
 </html>
