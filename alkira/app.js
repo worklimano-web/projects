@@ -4,8 +4,8 @@
 // 3D-прогулка (модель грузится при первом открытии), чертежи (листы и PDF).
 // Надписи — сразу на двух языках в одной ячейке (видна одна): смена языка ничего не сдвигает и не обрезает.
 // Приложение: manifest.webmanifest + sw.js — «Установить» (Android, ПК) или «На экран „Домой“» (iPhone): открывается без адресной строки.
-import { createWork } from './work.js?v=202612241644';
-const VER = '202612241644';                       // версия сборки: браузер не берёт старые файлы из кэша
+import { createWork } from './work.js?v=202612250810';
+const VER = '202612250810';                       // версия сборки: браузер не берёт старые файлы из кэша
 
 const pl = (n, a, b, c) => n % 10 === 1 && n % 100 !== 11 ? a : n % 10 > 1 && n % 10 < 5 && (n % 100 < 11 || n % 100 > 14) ? b : c;   // 1 лист, 2 листа, 5 листов
 const T = {
@@ -28,7 +28,7 @@ const T = {
     d_n: n => `${n}\u00a0${pl(n, 'документ', 'документа', 'документов')}`,
     fl_n: (n, u) => [n || !u ? `${n}\u00a0${pl(n, 'чертёж', 'чертежа', 'чертежей')}` : '', u ? `${u}\u00a0${pl(u, 'файл', 'файла', 'файлов')}` : ''].filter(Boolean).join(', '),
     sheets_sub: (n, d, f) => `${n} ${pl(n, 'лист', 'листа', 'листов')}${f ? ' ' + f : ''}${d ? `, редакция ${d}` : ''}`, dl_sheet: 'Скачать лист', dl_file: 'Скачать файл',
-    dsw_work: 'Рабочие чертежи', dsw_src: 'Чертежи здания', dsw_up: 'Загруженные', dsw_work_s: 'Рабочие', dsw_src_s: 'Здание', dsw_up_s: 'Загруженные', up_n: n => `${n}\u00a0${pl(n, 'файл', 'файла', 'файлов')}`, s_back: 'Назад', s_page: (i, n) => `стр.\u00a0${i}\u00a0из\u00a0${n}`,
+    dsw_work: 'Рабочие чертежи', dsw_src: 'Чертежи здания', dsw_up: 'Загруженные', dsw_work_s: 'Рабочие', dsw_src_s: 'Здание', dsw_up_s: 'Загруженные', dsw_con: 'От подрядчика', dsw_con_s: 'Подрядчик', up_n: n => `${n}\u00a0${pl(n, 'файл', 'файла', 'файлов')}`, s_back: 'Назад', s_page: (i, n) => `стр.\u00a0${i}\u00a0из\u00a0${n}`,
     s_n: n => `${n}\u00a0${pl(n, 'чертёж', 'чертежа', 'чертежей')}`, s_all: (n, f) => `${n} ${pl(n, 'чертёж', 'чертежа', 'чертежей')} в ${f} ${f % 10 === 1 && f % 100 !== 11 ? 'папке' : 'папках'}`,
     sheetOf: (i, n) => `Лист ${i} / ${n}`, pdf: 'Скачать PDF', foot: d => `редакция ${d}`, gfoot: n => `${n} визуализаций`,
     install: 'Установить', fs: 'Во весь экран', fsx: 'Выйти из полноэкранного режима',
@@ -55,7 +55,7 @@ const T = {
     d_n: n => `${n}\u00a0${n === 1 ? 'document' : 'documents'}`,
     fl_n: (n, u) => [n || !u ? `${n}\u00a0${n === 1 ? 'drawing' : 'drawings'}` : '', u ? `${u}\u00a0${u === 1 ? 'file' : 'files'}` : ''].filter(Boolean).join(', '),
     sheets_sub: (n, d, f) => `${n} ${f ? f + ' ' : ''}${n === 1 ? 'sheet' : 'sheets'}${d ? `, revision ${d}` : ''}`, dl_sheet: 'Download sheet', dl_file: 'Download file',
-    dsw_work: 'Working drawings', dsw_src: 'Building drawings', dsw_up: 'Uploaded', dsw_work_s: 'Working', dsw_src_s: 'Building', dsw_up_s: 'Uploaded', up_n: n => `${n}\u00a0${n === 1 ? 'file' : 'files'}`, s_back: 'Back', s_page: (i, n) => `page\u00a0${i}\u00a0of\u00a0${n}`,
+    dsw_work: 'Working drawings', dsw_src: 'Building drawings', dsw_up: 'Uploaded', dsw_work_s: 'Working', dsw_src_s: 'Building', dsw_up_s: 'Uploaded', dsw_con: 'From contractor', dsw_con_s: 'Contractor', up_n: n => `${n}\u00a0${n === 1 ? 'file' : 'files'}`, s_back: 'Back', s_page: (i, n) => `page\u00a0${i}\u00a0of\u00a0${n}`,
     s_n: n => `${n}\u00a0${n === 1 ? 'drawing' : 'drawings'}`, s_all: (n, f) => `${n} ${n === 1 ? 'drawing' : 'drawings'} in ${f} ${f === 1 ? 'folder' : 'folders'}`,
     sheetOf: (i, n) => `Sheet ${i} / ${n}`, pdf: 'Download PDF', foot: d => `revision ${d}`, gfoot: n => `${n} renders`,
     install: 'Install app', fs: 'Full screen', fsx: 'Exit full screen',
@@ -137,7 +137,7 @@ function tabRow() {                                         // больше тр
   const w = $('t-walk').querySelector('[data-t]'); w.dataset.t = many ? 'tab_walk_s' : 'tab_walk';
 }
 function setTab(name, fromHash) {
-  if (name === 'building' || name === 'uploaded') { dmode = name === 'building' ? 'src' : 'up'; name = 'drawings'; if (site) buildSheets(); }
+  if (name === 'building' || name === 'uploaded' || name === 'contractor') { dmode = { building: 'src', uploaded: 'up', contractor: 'con' }[name]; name = 'drawings'; if (site) buildSheets(); }
   if (!tabOn(name)) name = TABS.find(tabOn) || '';               // раздела ещё нет (данные идут) — пустая страница, без ошибки
   const changed = name !== tab;
   if (lb.open) closeLB(changed);                // нажали вкладку при открытом просмотре — назад к галерее
@@ -189,7 +189,7 @@ function buildGallery() {
   facts.push([String(n), T.ru.f_views, T.en.f_views]);
   const ns = site.sheets.length + (FL().length ? srcF().reduce((q, x) => q + x.items.length, 0) : 0);       // папки этажей: рабочие и чертежи здания вместе — тот же счёт, что в «Чертежах»
   if (ns) facts.push([String(ns), T.ru.f_sheets(ns), T.en.f_sheets(ns)]);
-  for (const [v, ru, en] of facts) { const d = el('div'), s = el('span'); dual(s, ru, en); d.append(el('b', '', v), s); F.append(d); }
+  for (const [v, ru, en] of facts) { const d = el('div'), s = el('span'); dual(s, ru, en); d.append(el('b', '', v), s); F.append(d); if (ns && ru === T.ru.f_sheets(ns)) d.id = 'fsh'; }
   // плашки: картинка, поверх неё название и площадь
   const g = $('ggrid'); g.textContent = '';
   V.forEach((v, i) => {
@@ -276,7 +276,7 @@ function fitSheets(g, n, ar, caps) {
 }
 function layoutGallery() {                               // у объекта может не быть листов (ALKIRA 22.12: PDF не выпускали)
   if (cards && site && site.views.length) fitGrid($('ggrid'), cards.length, site.views[0].w / site.views[0].h);
-  if (dmode === 'up' && upFit) upFit();
+  if (isUp() && upFit) upFit();
   else if (sheetEls && sheetEls.length) fitSheets($('sgrid'), sheetEls.length, sheetEls.ratio, sheetEls.caps);
 }
 new ResizeObserver(layoutGallery).observe($('ggrid'));
@@ -342,7 +342,7 @@ async function start3d() {
       $('loadbar').style.width = Math.min(100, got / (total || EST) * 100) + '%';
       $('loadtxt').textContent = `${t('loading')} · ${fmtA((got / 1e6).toFixed(1), lang)} ${t('mb')}`;
     });
-    const { createWalk } = await import('./walk.js?v=202612241644');       // three.js — только здесь: без связи с его адресом чертежи всё равно открываются
+    const { createWalk } = await import('./walk.js?v=202612250810');       // three.js — только здесь: без связи с его адресом чертежи всё равно открываются
     walk = createWalk(stage, web, model, {
       start: site.start,
       joy: $('joy'), labels: $('labels'), mini: $('mini'),
@@ -375,17 +375,18 @@ function sheetTitle(s, L) {
 let sheetEls = null;
 // чертежи здания от собственника (site.json → source: папки с файлами; Олег 23.12) — второй раздел вкладки «Чертежи»
 let dmode = 'work', fold = -1;
-const DHASH = { work: 'drawings', src: 'building', up: 'uploaded' };
+const DHASH = { work: 'drawings', src: 'building', up: 'uploaded', con: 'contractor' };
 let upF = [], upFit = null;                                // загруженные чертежи — только с сервера PD, за входом (site.json → data.files; Олег 24.12)
 // папки этажей (site.json → floors; Олег 24.12: «под папки первый этаж, второй и третий… чертежи должны быть рассортированы по этажам», вариант 1):
 // «Чертежи» → этаж → рабочие, здание, загруженные. fl — открытая папка, −1 — список папок; у чертежа — floor, без него — «Остальные документы» (0)
 let fl = -1, work = null;
-const FL = () => (site && site.floors) || [];
+const CON = { n: -1, ru: 'От подрядчика', en: 'From contractor' };        // папка подрядчика (Олег 24.12): у проекта с этажами — ещё одна папка, без этажей — кнопка в переключателе
+const FL = () => { const F = (site && site.floors) || []; return F.length && upF.some(x => x.con) ? [...F, CON] : F; };
 const onFl = (x, n) => (FL().some(f => f.n === x.floor) ? x.floor : 0) === n;
 const inFl = x => fl < 0 || !FL().length || onFl(x, FL()[fl].n);
-const workL = () => site.sheets.filter(inFl), upL = () => upF.filter(inFl), srcFlat = () => srcF().flatMap(F => F.items).filter(inFl);
-const dhas = m => !!site && (m === 'work' ? workL().length > 0 : m === 'src' ? srcFlat().length > 0 : upL().length > 0);
-const dmodes = () => ['work', 'src', 'up'].filter(dhas);
+const workL = () => site.sheets.filter(inFl), upL = (m = dmode) => FL().length ? upF.filter(inFl) : upF.filter(x => !!x.con === (m === 'con')), srcFlat = () => srcF().flatMap(F => F.items).filter(inFl);
+const dhas = m => !!site && (m === 'work' ? workL().length > 0 : m === 'src' ? srcFlat().length > 0 : m === 'con' ? !FL().length && upL('con').length > 0 : upL('up').length > 0);
+const dmodes = () => ['work', 'src', 'up', 'con'].filter(dhas), isUp = () => dmode === 'up' || dmode === 'con';
 const narrow = matchMedia('(max-width:900px)');
 const srcF = () => (site && site.source) || [];
 const srcLB = () => (FL().length ? srcFlat() : fold < 0 ? [] : srcF()[fold].items).filter(x => x.thumb);          // просмотр — только то, что есть картинкой (DWG — скачать)
@@ -436,13 +437,14 @@ function drawUp() {
   const b = $('upb'); b.hidden = !UP; if (!UP) return;
   const u = new URL(UP.url), f = FL()[fl];
   u.searchParams.set('p', UP.slug); u.searchParams.set('from', '1');
-  if (f && UP.dr) { u.searchParams.set('f', 'drawings'); u.searchParams.set('fl', f.n); }
+  if (UP.one || (f && f.n < 0) || dmode === 'con' && !f) u.searchParams.set('f', UP.one || 'contractor');      // можно загружать в одну папку (подрядчик) — сразу она
+  else if (f && UP.dr) { u.searchParams.set('f', 'drawings'); u.searchParams.set('fl', f.n); }
   b.href = u.href; b.innerHTML = ICON.up; const s = el('span'); dual(s, T.ru.upl, T.en.upl); b.append(s); b.setAttribute('aria-label', t('upl'));
 }
 function drawHead() {                                      // переключатель и «Скачать» стоят на местах, меняется только текст между ними
   drawUp(); $('wait').classList.toggle('sub', fl >= 0 || fold >= 0);
   if (FL().length) return headFloors();
-  const M = dmodes(), src = M.includes('src') || M.includes('up'), up = dmode === 'up', on = dmode === 'src', F = fold >= 0 ? srcF()[fold] : null, box = $('dinfo'), info = el('span');
+  const M = dmodes(), src = M.some(m => m !== 'work'), up = isUp(), on = dmode === 'src', F = fold >= 0 ? srcF()[fold] : null, box = $('dinfo'), info = el('span');
   $('dsw').hidden = !src; $('d-h').hidden = src;           // разделов нет — вместо переключателя заголовок
   for (const b of $('dsw').children) { const k = b.dataset.m, q = 'dsw_' + k + (M.length > 2 && narrow.matches ? '_s' : ''); b.hidden = !dhas(k); b.setAttribute('aria-pressed', k === dmode); dual(b, T.ru[q], T.en[q]); }      // три кнопки на телефоне — короткие слова
   box.textContent = '';
@@ -453,7 +455,7 @@ function drawHead() {                                      // переключа
     box.append(b);
   }
   const ymd = s => s.split('.').reverse().join('-'), n = site.sheets.length, d = site.sheets.map(s => s.date || '').sort((a, b) => ymd(a).localeCompare(ymd(b))).pop() || '';   // редакция — по самому свежему листу
-  const sub = L => up ? T[L].up_n(upF.length) : F ? `${F[L]}, ${T[L].s_n(F.items.length)}` : on ? T[L].s_all(srcF().reduce((a, x) => a + x.items.length, 0), srcF().length) : T[L].sheets_sub(n, d, site.fmt);   // счёт — по листам: сколько плашек, столько и чертежей
+  const sub = L => up ? T[L].up_n(upL().length) : F ? `${F[L]}, ${T[L].s_n(F.items.length)}` : on ? T[L].s_all(srcF().reduce((a, x) => a + x.items.length, 0), srcF().length) : T[L].sheets_sub(n, d, site.fmt);   // счёт — по листам: сколько плашек, столько и чертежей
   if (up || F || on || n) { dual(info, sub('ru'), sub('en')); box.append(info); }
   const f = up ? null : F ? F.set : on ? site.source_set : site.pdf, a = $('pdf');       // рабочие — комплект, здание — все чертежи или папка
   a.hidden = !(f && f.file); if (!a.hidden) pdfBtn(a, f);
@@ -465,14 +467,14 @@ function buildSheets() {
   if (!site) return;
   const top = FL().length > 0 && fl < 0;
   if (!top && !dhas(dmode)) { dmode = dmodes()[0] || 'work'; fold = -1; }
-  $('sgrid').hidden = !top && dmode === 'up'; $('ulist').hidden = top || dmode !== 'up';
+  $('sgrid').hidden = !top && isUp(); $('ulist').hidden = top || !isUp();
   $('sgrid').classList.toggle('fls', top);
-  const key = top ? 'floors' + upF.length : `${dmode}${fold}/${fl}/${dmode === 'up' ? upL().length : ''}`;
+  const key = top ? 'floors' + upF.length : `${dmode}${fold}/${fl}/${isUp() ? upL().length : ''}`;
   if (sheetEls && sheetEls.key === key) return;
   drawHead();
   if (top) return buildFloors(key);
   if (dmode === 'src') return buildSource(key);
-  if (dmode === 'up') { sheetEls = Object.assign([], { key }); upFit = work.uploaded($('ulist'), upL()); return layoutGallery(); }
+  if (isUp()) { sheetEls = Object.assign([], { key }); upFit = work.uploaded($('ulist'), upL()); return layoutGallery(); }
   const S = workL();
   if (!S.length) { sheetEls = Object.assign([], { key }); const n = el('div', 'dnone'); dual(n, T.ru.d_no, T.en.d_no); $('sgrid').replaceChildren(n); $('sgrid').removeAttribute('style'); return; }
   sheetEls = Object.assign([], { key, ratio: S.length ? S[0].w / S[0].h : 1.41, caps: S.flatMap(s => capOf(code1(s.code), sheetShort(s, 'ru'), sheetShort(s, 'en'))) });
@@ -501,6 +503,7 @@ function buildFloors(key) {                               // список пап
     if (!f.n && !w.length && !s.length && !u) return;      // общих чертежей нет — папки нет
     const b = el('button', 'card sheetc flc'), ph = el('span', 'ph'), c = el('span', 'cap'), h = el('b'), n = el('span'), k = el('span', 'fli'), pic = [...w, ...s].find(x => x.thumb); b.type = 'button';
     if (pic) { const m = el('img'); m.src = pic.thumb; m.alt = ''; m.decoding = 'async'; ph.append(m); }
+    else { const m = el('span', 'noimg'); m.innerHTML = ICON.folder; ph.append(m); }
     dual(h, f.ru, f.en); const q = w.length + s.length; dual(n, f.n ? T.ru.fl_n(q, u) : T.ru.d_n(q + u), f.n ? T.en.fl_n(q, u) : T.en.d_n(q + u));       // этажи — чертежи, последняя папка — остальные документы (Олег 24.12)
     c.append(h, n); k.innerHTML = ICON.folder;
     b.append(ph, c, k); b.addEventListener('click', () => goFloor(i)); g.append(b);
@@ -530,7 +533,7 @@ function buildSource(key) {                               // папки → фа
     for (const s of items) {
       const x = tile(s.thumb ? 'button' : 'a', s.thumb, [code1(s.code), code1(s.code)], srcTitle(s, 'ru', true), srcTitle(s, 'en', true));
       if (s.thumb) { const i = k++; x.b.addEventListener('click', () => openLB('source', i)); sheetEls.splice(i, 0, x); }
-      else { x.b.href = s.pdf; x.b.setAttribute('download', s.name); sheetEls.push(x); }
+      else { if (s.pdf) { x.b.href = s.pdf; x.b.setAttribute('download', s.name); } sheetEls.push(x); }
     }
   }
   layoutGallery();
@@ -605,7 +608,7 @@ function fillInfo() {
     const tail = [it.scale, it.date].filter(Boolean).map(x => ' · ' + x).join('');
     dual(b, T.ru.sheetOf(lb.i + 1, n) + tail, T.en.sheetOf(lb.i + 1, n) + tail);
     cap.append(a, b);
-    const dl = $('lb-dl'); dl.href = it.pdf || site.pdf?.file || '#';
+    const dl = $('lb-dl'); dl.style.display = src && !it.pdf ? 'none' : ''; dl.href = it.pdf || site.pdf?.file || '#';
     dl.setAttribute('download', src ? it.name : (it.pdf ? it.code.replace(/[^\w.-]+/g, '_') : (site.pdf?.file || 'sheets')) + (it.pdf ? '.pdf' : ''));
     dual($('lb-dl-t'), T.ru[src ? 'dl_file' : 'dl_sheet'], T.en[src ? 'dl_file' : 'dl_sheet']);
   }
@@ -833,12 +836,29 @@ addEventListener('pageshow', e => { if (e.persisted && site && site.data) locati
     get('plan', D.plan).then(d => show('plan', work.plan, d)),
     Promise.all([get('fin', D.finance), files]).then(([d, F]) => { const up = filesOf(F, 'finance'); show('fin', work.finance, up.length ? { ...d, docs: [...up, ...(d && d.docs || [])] } : d); }),
     files.then(F => {
-      upF = filesOf(F, 'drawings'); if (!upF.length) return;
+      let D0 = filesOf(F, 'drawings');                         // чертежи здания лежат на сервере за входом: сопоставление — по src, имени файла на прежнем сайте; нет в списке: перенос ещё не выполнен (moved не true) — прежняя ссылка, выполнен — лист без ссылки, убран нарочно (gone_src) — листа нет
+      const base = p => decodeURIComponent(String(p || '').split(/[?#]/)[0].split('/').pop()), by = new Map(D0.filter(x => x.src && x.url).map(x => [x.src, x])), used = new Set(), moved = new Set();
+      const done = !!F && F.moved === true, gone = new Set(F && Array.isArray(F.gone_src) ? F.gone_src : []), now = lb.open && lb.set === 'source' ? itemLB() : null;
+      if (by.size || done || gone.size) {
+        for (const G of srcF()) G.items = G.items.filter(it => { if (!gone.has(base(it.pdf))) return true; moved.add(it.floor ?? 0); it.pdf = ''; return it === now; });      // открытый сейчас лист не выдёргиваем: останется без ссылки до выхода
+        for (const it of srcF().flatMap(q => q.items)) {
+          const f = by.get(base(it.pdf)); if (!f) { if (done) it.pdf = ''; continue; }
+          used.add(f.src); it.pdf = f.url;
+          if ((site.floors || []).some(q => q.n === f.floor) && f.floor !== (it.floor ?? 0)) { moved.add(f.floor).add(it.floor ?? 0); it.floor = f.floor; }
+        }
+        for (const q of [...(site.floors || []).map(f => f.src), ...srcF().map(f => f.set), site.source_set]) { const f = q && by.get(base(q.file)); if (f) { used.add(f.src); q.file = f.url; } else if (q && (done || gone.has(base(q.file)))) q.file = ''; }
+        for (const f of site.floors || []) if (moved.has(f.n)) f.src = null;      // лист перенесли на другой этаж или убрали — прежний общий PDF этажа уже не тот
+        D0 = D0.filter(x => !used.has(x.src));
+        sheetEls = null; buildSheets(); drawHead();
+        const fs = gone.size && FL().length && $('fsh'); if (fs) { const n = site.sheets.length + srcF().flatMap(q => q.items).length; fs.firstChild.textContent = n; dual(fs.lastChild, T.ru.f_sheets(n), T.en.f_sheets(n)); }
+        if (now) { lb.i = Math.max(0, setItems('source').indexOf(now)); fillInfo(); }
+      }
+      upF = [...D0, ...filesOf(F, 'contractor').map(x => ({ ...x, con: true, floor: -1 }))]; if (!upF.length) return;
       $('t-drawings').hidden = false; buildSheets(); drawHead();
     }),
     Promise.all([hub, files]).then(([h, F]) => {              // право на загрузку — из ответа files, решение — hub.json → projects[].wait
       const p = h && (h.projects || []).find(q => q.slug === slug), L = F && F.folders || {}, u = h && h.upload && own(h.upload.url); if (!p) return;
-      if (u && Object.values(L).some(q => q && q.can_upload)) { UP = { url: u, slug, dr: !!(L.drawings && L.drawings.can_upload) }; $('t-drawings').hidden = false; buildSheets(); drawHead(); }
+      if (u && Object.values(L).some(q => q && q.can_upload)) { UP = { url: u, slug, dr: !!(L.drawings && L.drawings.can_upload), one: (k => k.length === 1 ? k[0] : '')(Object.keys(L).filter(k => L[k] && L[k].can_upload)) }; $('t-drawings').hidden = false; buildSheets(); drawHead(); }
       const b = h.back && own(h.back.url), w = $('wait');
       if (p.wait && b && p.pd) { const k = new URL(b); k.searchParams.set('p', p.pd); w.href = k.href; const s = el('span'), g = el('span', 'go'); dual(s, T.ru.wait, T.en.wait); dual(g, T.ru.panel, T.en.panel); w.append(s, g); w.insertAdjacentHTML('beforeend', ICON.back); w.hidden = false; layoutGallery(); }
     })
