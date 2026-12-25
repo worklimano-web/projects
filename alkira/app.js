@@ -4,8 +4,8 @@
 // 3D-прогулка (модель грузится при первом открытии), чертежи (листы и PDF).
 // Надписи — сразу на двух языках в одной ячейке (видна одна): смена языка ничего не сдвигает и не обрезает.
 // Приложение: manifest.webmanifest + sw.js — «Установить» (Android, ПК) или «На экран „Домой“» (iPhone): открывается без адресной строки.
-import { createWork } from './work.js?v=202612250810';
-const VER = '202612250810';                       // версия сборки: браузер не берёт старые файлы из кэша
+import { createWork } from './work.js?v=202612251237';
+const VER = '202612251237';                       // версия сборки: браузер не берёт старые файлы из кэша
 
 const pl = (n, a, b, c) => n % 10 === 1 && n % 100 !== 11 ? a : n % 10 > 1 && n % 10 < 5 && (n % 100 < 11 || n % 100 > 14) ? b : c;   // 1 лист, 2 листа, 5 листов
 const T = {
@@ -342,7 +342,7 @@ async function start3d() {
       $('loadbar').style.width = Math.min(100, got / (total || EST) * 100) + '%';
       $('loadtxt').textContent = `${t('loading')} · ${fmtA((got / 1e6).toFixed(1), lang)} ${t('mb')}`;
     });
-    const { createWalk } = await import('./walk.js?v=202612250810');       // three.js — только здесь: без связи с его адресом чертежи всё равно открываются
+    const { createWalk } = await import('./walk.js?v=202612251237');       // three.js — только здесь: без связи с его адресом чертежи всё равно открываются
     walk = createWalk(stage, web, model, {
       start: site.start,
       joy: $('joy'), labels: $('labels'), mini: $('mini'),
